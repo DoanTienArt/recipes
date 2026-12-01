@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Súp hải sản Bouillabaisse & Sốt tỏi nghệ tây</title>
+  <title>Súp hải sản Bouillabaisse & Sốt tỏi nghệ tây - Chuẩn V6.4</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -997,15 +997,12 @@
     // Copy to clipboard with fallback for Zalo/Messenger WebView
     function copyIngredients() {
       const t = uiText[currentLang];
-      const header = `${t.title} (${masterKg.toFixed(1)} kg)
-` + '-'.repeat(28) + '
-';
+      const header = `${t.title} (${masterKg.toFixed(1)} kg)\n` + '-'.repeat(28) + '\n';
       const lines = recipeData.map(item => {
         const name = item[currentLang].name;
         const val = currentAmounts[item.id].toFixed(item.dec);
         return `• ${name}: ${val} ${item.unit}`;
-      }).join('
-');
+      }).join('\n');
       const fullText = header + lines;
 
       if (navigator.clipboard && window.isSecureContext) {
