@@ -266,11 +266,32 @@
 
     /* Steps Section */
     .section-card { padding: 20px; }
+    .section-heading-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
     .section-heading {
       font-size: 16px;
       font-weight: 800;
       color: #0f172a;
       margin-bottom: 14px;
+    }
+    .section-heading-row .section-heading {
+      margin-bottom: 0;
+    }
+    .swipe-hint {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid #bfdbfe;
     }
     .steps-grid {
       display: grid;
@@ -346,23 +367,23 @@
       margin-bottom: 4px;
     }
 
-    /* Multi-Track Sequence Diagram (Bottom Section) */
+    /* Multi-Track Sequence Diagram */
     .tracks-container {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
     .track-box {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 12px;
-      padding: 16px;
+      padding: 14px 16px;
     }
     .track-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px dashed #cbd5e1;
     }
@@ -377,14 +398,15 @@
       display: flex;
       flex-wrap: wrap;
       align-items: flex-start;
-      row-gap: 18px;
+      row-gap: 16px;
     }
     .seq-step {
       display: flex;
       align-items: flex-start;
+      flex-shrink: 0;
     }
     .seq-node {
-      width: 112px;
+      width: 108px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -437,8 +459,8 @@
       font-size: 12px;
       font-weight: 700;
       color: #0f172a;
-      line-height: 1.3;
-      padding: 0 4px;
+      line-height: 1.25;
+      padding: 0 3px;
     }
     .seq-sub {
       margin-top: 2px;
@@ -446,7 +468,7 @@
       font-weight: 700;
       font-family: monospace;
       color: #2563eb;
-      line-height: 1.25;
+      line-height: 1.2;
     }
     .seq-sub.is-action-sub {
       font-family: inherit;
@@ -529,6 +551,7 @@
     @media (max-width: 720px) {
       .steps-grid { grid-template-columns: 1fr; }
     }
+
     @media (max-width: 640px) {
       .grid-head { display: none; }
       .grid-row {
@@ -542,14 +565,38 @@
         border-top: 1px dashed #e2e8f0;
         padding-top: 6px;
       }
-      .seq-node { width: 96px; }
+      .section-card { padding: 14px 12px; }
+      .swipe-hint { display: inline-block; }
+      .track-box { padding: 12px 10px; }
+      .track-name { font-size: 12px; }
+      .track-flow {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+        scrollbar-width: thin;
+      }
+      .seq-node { width: 74px; }
+      .seq-top-time { font-size: 10px; height: 18px; margin-bottom: 4px; }
+      .seq-top-time.has-time { padding: 1px 4px; }
+      .seq-circle { width: 36px; height: 36px; font-size: 12px; border-width: 1.8px; }
+      .seq-circle.is-action { border-radius: 11px; }
+      .seq-circle.is-output { width: 38px; height: 38px; font-size: 15px; }
+      .seq-circle svg { width: 19px; height: 19px; }
+      .fire-row { font-size: 11px; }
+      .seq-label { font-size: 11px; margin-top: 5px; padding: 0 2px; }
+      .seq-sub { font-size: 10.5px; }
+      .seq-arrow { height: 36px; margin-top: 22px; padding: 0; }
+      .seq-arrow svg { width: 14px; height: 10px; }
     }
+
     @media print {
       body { background: #fff; padding: 0; }
-      .slider-panel input[type="range"], .presets-bar, .copy-btn, .print-btn, .lang-group, .modal-overlay { display: none !important; }
+      .slider-panel input[type="range"], .presets-bar, .copy-btn, .print-btn, .lang-group, .modal-overlay, .swipe-hint { display: none !important; }
       .slider-panel { background: #fff !important; color: #000 !important; border: 1px solid #000; padding: 12px; }
       .kg-num, .slider-title, .kg-unit { color: #000 !important; }
       .card { box-shadow: none; border: 1px solid #ccc; }
+      .track-flow { flex-wrap: wrap !important; overflow: visible !important; }
     }
   </style>
 </head>
@@ -613,7 +660,10 @@
 
     <!-- Multi-Track Sequence Diagram -->
     <div class="card section-card">
-      <div class="section-heading" id="seqHeading">Sơ đồ chuỗi thao tác thực hành tại bếp</div>
+      <div class="section-heading-row">
+        <div class="section-heading" id="seqHeading">Sơ đồ chuỗi thao tác thực hành tại bếp</div>
+        <span class="swipe-hint" id="swipeHint">Vuốt ngang để xem tiếp ➔</span>
+      </div>
       <div class="tracks-container" id="tracksContainer"></div>
     </div>
   </div>
@@ -867,6 +917,7 @@
         stepsHeading: 'Quy trình chế biến chuẩn hóa 4 giai đoạn',
         notesHeading: 'Ghi chú kỹ thuật & Lưu ý quan trọng',
         seqHeading: 'Sơ đồ chuỗi thao tác thực hành tại bếp',
+        swipeHint: 'Vuốt ngang để xem tiếp ➔',
         copiedMsg: '✅ Đã sao chép danh sách nguyên liệu!',
         modalTitle: 'In phiếu hoặc Lưu PDF',
         modalDesc: 'Nếu trình duyệt trong ứng dụng chặn lệnh in, hãy mở bằng trình duyệt ngoài hoặc chọn In ngay bên dưới.',
@@ -931,6 +982,7 @@
         stepsHeading: 'Пошаговая технология приготовления (4 этапа)',
         notesHeading: 'Технические примечания и советы шефа',
         seqHeading: 'Схема последовательности операций на кухне',
+        swipeHint: 'Листайте вправо ➔',
         copiedMsg: '✅ Список ингредиентов скопирован!',
         modalTitle: 'Печать или сохранение в PDF',
         modalDesc: 'Если встроенный браузер блокирует печать, откройте страницу во внешнем браузере или нажмите Печать.',
@@ -1073,6 +1125,7 @@
       document.getElementById('stepsHeading').textContent = t.stepsHeading;
       document.getElementById('notesHeading').textContent = t.notesHeading;
       document.getElementById('seqHeading').textContent = t.seqHeading;
+      document.getElementById('swipeHint').textContent = t.swipeHint;
       document.getElementById('modalTitle').textContent = t.modalTitle;
       document.getElementById('modalDesc').textContent = t.modalDesc;
       document.getElementById('modalClose').textContent = t.modalClose;
