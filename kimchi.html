@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Công thức và qui trình làm kimchi</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 16px 12px 48px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Card */
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .header {
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .controls-top {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .lang-group {
+      display: flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lang-btn.active {
+      background: #ffffff;
+      color: #2563eb;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    .btn-print {
+      border: none;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-print:hover { opacity: 0.9; }
+
+    /* Master Slider Panel */
+    .slider-panel {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 24px;
+      border-radius: 16px;
+    }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .slider-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kg-display {
+      font-size: 40px;
+      font-weight: 900;
+      color: #fbbf24;
+      font-family: monospace;
+      line-height: 1;
+    }
+    .kg-unit {
+      font-size: 18px;
+      color: #e2e8f0;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    input[type="range"] {
+      width: 100%;
+      margin: 18px 0 12px;
+      height: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      accent-color: #f59e0b;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .preset-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .preset-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-family: monospace;
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 800;
+    }
+    .reset-link {
+      background: none;
+      border: none;
+      color: #93c5fd;
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Ingredients Div Grid */
+    .table-head-bar {
+      padding: 16px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .table-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .table-title-main {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .table-title-hint {
+      font-size: 14px;
+      font-weight: 400;
+      font-style: italic;
+      color: #475569;
+    }
+    .btn-copy {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-copy:hover { background: #1d4ed8; }
+
+    .div-grid-header, .div-grid-row {
+      display: grid;
+      grid-template-columns: 2.2fr 1.2fr 2.4fr;
+      align-items: center;
+      padding: 12px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      gap: 10px;
+    }
+    .div-grid-header {
+      background: #f1f5f9;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #64748b;
+      letter-spacing: 0.03em;
+    }
+    .div-grid-row:last-child { border-bottom: none; }
+    .div-grid-row:hover { background: #f8fafc; }
+
+    @media (max-width: 640px) {
+      .div-grid-header, .div-grid-row {
+        grid-template-columns: 1.6fr 1.1fr;
+        padding: 12px 14px;
+      }
+      .col-prep {
+        grid-column: 1 / -1;
+        font-size: 12px;
+        color: #64748b;
+        padding-top: 2px;
+      }
+    }
+
+    .ing-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .ing-tag {
+      display: inline-block;
+      font-size: 11px;
+      background: #f1f5f9;
+      color: #64748b;
+      padding: 1px 7px;
+      border-radius: 5px;
+      margin-top: 3px;
+    }
+    .val-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .scrub-box {
+      min-width: 76px;
+      text-align: center;
+      padding: 6px 10px;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: #2563eb;
+      cursor: ns-resize;
+      user-select: none;
+      touch-action: none;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .scrub-box:hover {
+      border-color: #2563eb;
+      background: #dbeafe;
+    }
+    .scrub-box.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+      transform: scale(1.06);
+    }
+    .unit-txt {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      width: 26px;
+    }
+    .prep-txt {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    /* 4 Stages Section */
+    .section-box { padding: 20px; }
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    .step-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .step-item h3 {
+      font-size: 12px;
+      font-weight: 800;
+      color: #2563eb;
+      text-transform: uppercase;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 8px;
+    }
+    .tech-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+    }
+    .step-desc {
+      font-size: 13px;
+      color: #334155;
+    }
+    .cue-line {
+      font-size: 12px;
+      color: #0f766e;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .warn-line {
+      font-size: 12px;
+      color: #b45309;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Notes List */
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .note-item {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .note-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400e;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* Mobile Print Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    }
+    .modal-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .modal-card p {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 16px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .btn-sec {
+      background: #f1f5f9;
+      color: #334155;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; }
+      .slider-panel { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- HEADER -->
+  <div class="card header">
+    <h1 id="uiTitle">Công thức và qui trình làm kimchi</h1>
+    <div class="controls-top no-print">
+      <div class="lang-group">
+        <button class="lang-btn active" id="btn-vi" onclick="setLang('vi')">VI</button>
+        <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
+      </div>
+      <button class="btn-print" id="uiPrintBtn" onclick="handlePrint()">🖨️ In phiếu</button>
+    </div>
+  </div>
+
+  <!-- MASTER SLIDER PANEL -->
+  <div class="slider-panel">
+    <div class="slider-top">
+      <div class="slider-title" id="uiSliderTitle">Khối lượng cải thảo tươi (Nguyên liệu gốc)</div>
+      <div>
+        <span class="kg-display" id="kgDisplay">2.7</span><span class="kg-unit">kg</span>
+      </div>
+    </div>
+    <input type="range" id="masterSlider" min="0.5" max="15.0" step="0.1" value="2.7">
+    <div class="presets no-print">
+      <div class="preset-list" id="presetList"></div>
+      <button class="reset-link" id="uiResetBtn" onclick="recalculateAll()">Đặt lại tỷ lệ gốc</button>
+    </div>
+  </div>
+
+  <!-- INGREDIENTS TABLE -->
+  <div class="card">
+    <div class="table-head-bar">
+      <div class="table-title-wrap">
+        <span class="table-title-main" id="uiTableTitle">Bảng định lượng nguyên liệu</span>
+        <span class="table-title-hint" id="uiTableHint">(Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)</span>
+      </div>
+      <button class="btn-copy no-print" id="btnCopy" onclick="copyList()">📋 Danh sách nguyên liệu</button>
+    </div>
+    <div class="div-grid-header">
+      <div id="colIng">Nguyên liệu</div>
+      <div style="text-align:center;" id="colQty">Định lượng</div>
+      <div class="col-prep" id="colPrep">Quy cách sơ chế</div>
+    </div>
+    <div id="ingTableBody"></div>
+  </div>
+
+  <!-- 4 STAGES -->
+  <div class="card section-box">
+    <h2 class="section-title" id="uiStepsTitle">Quy trình thực hiện (4 giai đoạn)</h2>
+    <div class="steps-grid" id="stepsGrid"></div>
+  </div>
+
+  <!-- CHEF NOTES -->
+  <div class="card section-box">
+    <h2 class="section-title" id="uiNotesTitle">Ghi chú & Lưu ý quan trọng</h2>
+    <div class="notes-list" id="notesList"></div>
+  </div>
+</div>
+
+<!-- PRINT MODAL FOR MOBILE / EMBEDDED BROWSERS -->
+<div class="modal-backdrop no-print" id="printModal" onclick="closePrintModal(event)">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <h3 id="modalTitle">In hoặc Lưu PDF phiếu công thức</h3>
+    <p id="modalDesc">Nếu trình duyệt trên điện thoại (Zalo/Messenger) chặn lệnh in tự động, bạn có thể nhấn nút bên dưới hoặc dùng tính năng Chia sẻ → In / Lưu PDF của trình duyệt.</p>
+    <div class="modal-actions">
+      <button class="btn-sec" id="modalCloseBtn" onclick="document.getElementById('printModal').classList.remove('open')">Đóng</button>
+      <button class="btn-copy" id="modalPrintBtn" onclick="triggerSystemPrint()">🖨️ Mở hộp thoại In</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var lang = 'vi';
+  var cabbageKg = 2.7;
+  var currentItems = [];
+  var scrubIdx = null;
+  var startY = 0;
+  var startVal = 0;
+
+  var UI = {
+    title: { vi: 'Công thức và qui trình làm kimchi', ru: 'Рецепт и технология приготовления кимчи' },
+    printBtn: { vi: '🖨️ In phiếu', ru: '🖨️ Печать' },
+    sliderTitle: { vi: 'Khối lượng cải thảo tươi (Nguyên liệu gốc)', ru: 'Вес свежей пекинской капусты (База)' },
+    resetBtn: { vi: 'Đặt lại tỷ lệ gốc', ru: 'Сбросить ручные правки' },
+    tableTitle: { vi: 'Bảng định lượng nguyên liệu', ru: 'Таблица ингредиентов' },
+    tableHint: { vi: '(Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)', ru: '(Тяните числа вверх/вниз для настройки по вкусу)' },
+    copyBtn: { vi: '📋 Danh sách nguyên liệu', ru: '📋 Список ингредиентов' },
+    copiedBtn: { vi: '✅ Đã chép danh sách!', ru: '✅ Скопировано!' },
+    colIng: { vi: 'Nguyên liệu', ru: 'Ингредиент' },
+    colQty: { vi: 'Định lượng', ru: 'Количество' },
+    colPrep: { vi: 'Quy cách sơ chế', ru: 'Способ подготовки' },
+    stepsTitle: { vi: 'Quy trình thực hiện (4 giai đoạn)', ru: 'Пошаговая технология (4 этапа)' },
+    notesTitle: { vi: 'Ghi chú & Lưu ý quan trọng', ru: 'Важные примечания и советы шефа' },
+    modalTitle: { vi: 'In hoặc Lưu PDF phiếu công thức', ru: 'Печать или сохранение в PDF' },
+    modalDesc: { vi: 'Nhấn nút bên dưới để mở trình in của thiết bị (hoặc chọn Chia sẻ → In / Lưu PDF trong trình duyệt).', ru: 'Нажмите кнопку ниже для печати или сохранения документа в PDF.' },
+    modalClose: { vi: 'Đóng', ru: 'Закрыть' },
+    modalPrint: { vi: '🖨️ Mở hộp thoại In', ru: '🖨️ Печать' }
+  };
+
+  var ITEMS_DATA = [
+    {
+      group: { vi: 'Ướp muối', ru: 'Засолка' },
+      name: { vi: 'Muối biển hạt thô (không i-ốt)', ru: 'Морская соль крупная (без йода)' },
+      perKg: 47, step: 2, dec: 0, unit: 'g',
+      prep: { vi: 'Xát đều từng bẹ lá sau khi nhúng ướt nước lạnh, tập trung phần cuống trắng', ru: 'Натереть каждый лист после смачивания водой, упор на белое основание' }
+    },
+    {
+      group: { vi: 'Hồ nếp nền', ru: 'Рисовый клейстер' },
+      name: { vi: 'Bột gạo nếp (Mochiko)', ru: 'Клейкая рисовая мука (Мотико)' },
+      perKg: 7.4, step: 0.5, dec: 1, unit: 'g',
+      prep: { vi: 'Hòa tan hoàn toàn với nước lạnh trước khi bật bếp đun', ru: 'Растворить в холодной воде перед включением плиты' }
+    },
+    {
+      group: { vi: 'Hồ nếp nền', ru: 'Рисовый клейстер' },
+      name: { vi: 'Nước lọc nấu hồ', ru: 'Вода для клейстера' },
+      perKg: 177.8, step: 10, dec: 0, unit: 'ml',
+      prep: { vi: 'Đun cùng bột nếp 10 phút, để nguội 100% trước khi trộn ớt', ru: 'Варить с мукой 10 мин, полностью остудить до комнатной t°' }
+    },
+    {
+      group: { vi: 'Hồ nếp nền', ru: 'Рисовый клейстер' },
+      name: { vi: 'Đường nâu (Brown sugar)', ru: 'Коричневый сахар' },
+      perKg: 9.3, step: 1, dec: 0, unit: 'g',
+      prep: { vi: 'Khuấy tan vào hồ nếp vừa sôi chín rồi tắt bếp', ru: 'Добавить в кипящий клейстер, размешать и снять с огня' }
+    },
+    {
+      group: { vi: 'Rau củ giòn', ru: 'Овощной наполнитель' },
+      name: { vi: 'Củ cải trắng Hàn Quốc', ru: 'Корейская редька (Дайкон)' },
+      perKg: 92.6, step: 5, dec: 0, unit: 'g',
+      prep: { vi: 'Gọt vỏ, rửa sạch, thái que sợi chỉ 2–3 mm', ru: 'Очистить, нарезать тонкой соломкой (спичками 2–3 мм)' }
+    },
+    {
+      group: { vi: 'Rau thơm cổ truyền', ru: 'Зелень и травы' },
+      name: { vi: 'Hành boa-rô / Hành lá', ru: 'Зеленый лук / Лук-батун' },
+      perKg: 37.0, step: 5, dec: 0, unit: 'g',
+      prep: { vi: 'Rửa sạch, cắt khúc dài 4–5 cm', ru: 'Промыть, нарезать брусочками 4–5 см' }
+    },
+    {
+      group: { vi: 'Rau thơm cổ truyền', ru: 'Зелень и травы' },
+      name: { vi: 'Hẹ lá châu Á (Buchu)', ru: 'Азиатский лук-джусай (Бучу)' },
+      perKg: 22.2, step: 2, dec: 0, unit: 'g',
+      prep: { vi: 'Cắt khúc 4–5 cm (có thể tăng thêm hành lá nếu thiếu)', ru: 'Нарезать по 4–5 см (можно заменить зеленым луком)' }
+    },
+    {
+      group: { vi: 'Rau thơm cổ truyền', ru: 'Зелень и травы' },
+      name: { vi: 'Rau cần nước (Minari)', ru: 'Омежник японский (Минари)' },
+      perKg: 14.8, step: 2, dec: 0, unit: 'g',
+      prep: { vi: 'Nhặt bỏ cọng già, cắt khúc 4–5 cm (tùy chọn theo mùa)', ru: 'Удалить жесткие стебли, нарезать 4–5 см (опционально)' }
+    },
+    {
+      group: { vi: 'Gia vị xay nhuyễn', ru: 'Ароматическое пюре' },
+      name: { vi: 'Tỏi khô bóc vỏ', ru: 'Чеснок очищенный' },
+      perKg: 22.2, step: 2, dec: 0, unit: 'g',
+      prep: { vi: 'Xay nhuyễn mịn cùng hành tây và gừng tươi', ru: 'Измельчить в блендере вместе с луком и имбирем' }
+    },
+    {
+      group: { vi: 'Gia vị xay nhuyễn', ru: 'Ароматическое пюре' },
+      name: { vi: 'Hành tây trắng/vàng', ru: 'Репчатый лук' },
+      perKg: 44.4, step: 5, dec: 0, unit: 'g',
+      prep: { vi: 'Cắt múi cau nhỏ rồi xay nhuyễn tạo ngọt tự nhiên', ru: 'Нарезать дольками и пюрировать для ферментации' }
+    },
+    {
+      group: { vi: 'Gia vị xay nhuyễn', ru: 'Ароматическое пюре' },
+      name: { vi: 'Gừng tươi', ru: 'Корень имбиря свежий' },
+      perKg: 3.7, step: 0.5, dec: 1, unit: 'g',
+      prep: { vi: 'Gọt vỏ, thái lát mỏng cho vào cối xay', ru: 'Очистить от кожицы, нарезать для блендера' }
+    },
+    {
+      group: { vi: 'Đạm Umami', ru: 'Ферментированная основа' },
+      name: { vi: 'Nước mắm cá cơm ngon', ru: 'Рыбный соус анчоусный' },
+      perKg: 44.4, step: 5, dec: 0, unit: 'ml',
+      prep: { vi: 'Độ đạm 35–40°, đổ trực tiếp vào sốt hồ nếp nguội', ru: 'Плотность 35–40°, влить в остывший клейстер' }
+    },
+    {
+      group: { vi: 'Đạm Umami', ru: 'Ферментированная основа' },
+      name: { vi: 'Tép muối lên men (Saeujeot)', ru: 'Соленые креветки (Сэуджот)' },
+      perKg: 16.7, step: 2, dec: 0, unit: 'g',
+      prep: { vi: 'Vắt nhẹ nước cốt vào âu, băm nhuyễn phần xác tép', ru: 'Отжать сок в миску, креветки мелко порубить ножом' }
+    },
+    {
+      group: { vi: 'Ớt bột tạo màu', ru: 'Острый перец' },
+      name: { vi: 'Ớt bột Hàn Quốc (Gochugaru)', ru: 'Красный перец хлопьями Кочукару' },
+      perKg: 66.7, step: 5, dec: 0, unit: 'g',
+      prep: { vi: 'Loại vảy thô (Coarse), trộn đều khi hồ đã nguội hẳn', ru: 'Хлопья крупного помола, вмешать в холодный клейстер' }
+    }
+  ];
+
+  var STEPS_DATA = [
+    {
+      title: { vi: 'Giai đoạn 1: Chuẩn bị & Sơ chế (Prep)', ru: 'Этап 1: Подготовка и засолка (Prep)' },
+      badges: [
+        { vi: '❄️ Không nhiệt', ru: '❄️ Без нагрева' },
+        { vi: '⏱️ 2 giờ 30 phút', ru: '⏱️ 2 ч 30 мин' }
+      ],
+      desc: {
+        vi: 'Khía đôi cuống cải rồi tách xé bẹ cải thành 2 nửa. Sau đó nhúng ướt nước lạnh rồi xát muối vào từng bẹ lá, tập trung vào phần cuống. Ủ muối 2 giờ, lật đảo mặt mỗi 30 phút.',
+        ru: 'Надрезать основание кочана и разорвать руками на 2 половины. Смочить в холодной воде и пересыпать солью каждый лист, концентрируя соль у основания. Выдерживать 2 часа, переворачивая каждые 30 мин.'
+      },
+      cue: {
+        vi: '👁️ Dấu hiệu: Bẹ cải thảo mềm dẻo, có thể uốn cong gập lại mà không bị gãy giòn.',
+        ru: '👁️ Признак: Листья мягкие и гибкие, свободно сгибаются дугой без хруста и излома.'
+      },
+      warn: {
+        vi: '⚠️ Lưu ý: Không dùng muối tinh i-ốt hạt mịn vì sẽ làm nhũn cải; xát kỹ muối vào phần cuống trắng dày.',
+        ru: '⚠️ Внимание: Не используйте мелкую йодированную соль; тщательно промажьте белое основание.'
+      }
+    },
+    {
+      title: { vi: 'Giai đoạn 2: Tạo hương & Nấu hồ nếp', ru: 'Этап 2: Клейстер и ароматика' },
+      badges: [
+        { vi: '🔥🔥 Lửa vừa', ru: '🔥🔥 Средний огонь' },
+        { vi: '⏱️ 10 phút', ru: '⏱️ 10 мин' },
+        { vi: '🍲 Mở vung', ru: '🍲 Без крышки' }
+      ],
+      desc: {
+        vi: 'Khuấy tan bột nếp với nước lạnh, đun lửa vừa 10 phút đến khi bột sánh trong, thêm đường nâu khuấy tan rồi để nguội. Xay nhuyễn tỏi, hành tây, gừng.',
+        ru: 'Размешать рисовую муку в холодной воде, варить на среднем огне 10 минут до загустения и прозрачности, добавить коричневый сахар и полностью остудить. Измельчить в блендере чеснок, лук и имбирь.'
+      },
+      cue: {
+        vi: '👁️ Dấu hiệu: Hồ nếp trong dẻo bóng mượt, nguội mát hoàn toàn; hỗn hợp tỏi gừng hành tây nhuyễn mịn.',
+        ru: '👁️ Признак: Клейстер глянцевый и полностью остывший; чесночно-имбирное пюре однородное.'
+      },
+      warn: {
+        vi: '⚠️ Lưu ý: Bắt buộc để hồ nếp nguội 100% về nhiệt độ phòng trước khi trộn ớt bột và rau thơm.',
+        ru: '⚠️ Внимание: Обязательно остудите клейстер до комнатной температуры перед добавлением перца и зелени.'
+      }
+    },
+    {
+      title: { vi: 'Giai đoạn 3: Phối trộn sốt & Thấm vị', ru: 'Этап 3: Замешивание пасты и промывка' },
+      badges: [
+        { vi: '❄️ Không nhiệt', ru: '❄️ Без нагрева' },
+        { vi: '⏱️ 30 phút', ru: '⏱️ 30 мин' }
+      ],
+      desc: {
+        vi: 'Trộn hồ nếp nguội với ớt bột, nước mắm, tép muối băm, gia vị xay và củ cải, hành hẹ. Rửa cải muối bằng nước lạnh 3 lần, vắt nhẹ rồi để ráo 30 phút.',
+        ru: 'Смешать остывший клейстер с перцем Кочукару, рыбным соусом, рублеными креветками, пюре, дайконом и зеленью. Промыть капусту в 3 водах, бережно отжать и дать стечь 30 минут.'
+      },
+      cue: {
+        vi: '👁️ Dấu hiệu: Sốt chuyển màu đỏ thẫm bóng bẩy, sệt dẻo bám đều các sợi củ cải; cọng cải ráo nước.',
+        ru: '👁️ Признак: Паста темно-рубинового цвета плотно обволакивает соломку редьки; капуста хорошо обсушена.'
+      },
+      warn: {
+        vi: '⚠️ Lưu ý: Nếm thử cọng cải sau khi xả 3 nước chỉ còn vị mặn dịu thanh nhẹ là đạt chuẩn.',
+        ru: '⚠️ Внимание: После промывки капуста должна иметь легкий солоноватый привкус без резкости.'
+      }
+    },
+    {
+      title: { vi: 'Giai đoạn 4: Phết sốt & Ủ lên men', ru: 'Этап 4: Нанесение пасты и ферментация' },
+      badges: [
+        { vi: '❄️ Không nhiệt', ru: '❄️ Без нагрева' },
+        { vi: '⏱️ 24–36 giờ ủ phòng', ru: '⏱️ 24–36 ч комн. t°' }
+      ],
+      desc: {
+        vi: 'Sử dụng dung dịch đã trộn phết đều vào từng kẽ lá từ trong ra ngoài, cuộn gọn xếp chặt vào hộp kín khí. Ủ ở nhiệt độ phòng từ 24–36 giờ đến khi sủi tăm nhẹ rồi cất vào ngăn tủ mát.',
+        ru: 'Равномерно промазать каждый лист пастой изнутри наружу, свернуть кочан и плотно уложить в герметичный контейнер. Оставить при комнатной температуре на 24–36 часов до появления пузырьков, затем убрать в холодильник.'
+      },
+      cue: {
+        vi: '👁️ Dấu hiệu: Sau 24–36 giờ mặt sốt nổi bọt khí sủi tăm li ti, dậy mùi chua thơm dễ chịu.',
+        ru: '👁️ Признак: Через 24–36 часов на поверхности появляются мелкие пузырьки и приятный кислый аромат.'
+      },
+      warn: {
+        vi: '⚠️ Lưu ý: Ép chặt tay khi xếp vào hộp để đẩy hết túi khí thừa; chuyển tủ mát ngay khi vừa chớm chua.',
+        ru: '⚠️ Внимание: Плотно утрамбуйте капусту, вытесняя воздух; уберите в холод сразу при начале брожения.'
+      }
+    }
+  ];
+
+  var NOTES_DATA = [
+    {
+      title: { vi: 'Kiểm soát thời gian lên men', ru: 'Контроль времени ферментации' },
+      body: {
+        vi: 'Ủ ở nhiệt độ phòng khoảng 24 giờ (mùa lạnh có thể 36 giờ) đến khi thấy mặt sốt sủi tăm li ti thì chuyển ngay vào ngăn mát tủ lạnh (2–4°C) để làm chậm quá trình lên men và giữ độ giòn lâu cho bẹ cải.',
+        ru: 'Выдерживайте при комнатной температуре около 24 часов (в прохладное время до 36 часов) до появления мелких пузырьков, затем сразу уберите в холодильник (2–4°C) для сохранения хруста.'
+      }
+    },
+    {
+      title: { vi: 'Vai trò bắt buộc của hồ nếp & tép muối Saeujeot', ru: 'Роль рисового клейстера и креветок Сэуджот' },
+      body: {
+        vi: 'Hồ nếp tạo lớp keo tự nhiên giữ gia vị bám chặt vào bề mặt trơn của lá cải thảo thay vì chảy loãng xuống đáy hộp. Tép muối lên men (Saeujeot) mang lại hậu vị ngọt sâu umami chuẩn truyền thống Hàn Quốc mà không loại bột nêm nào thay thế được.',
+        ru: 'Рисовый клейстер удерживает специи на гладких листьях капусты, не давая пасте стекать на дно. Ферментированные креветки Сэуджот обеспечивают глубокий традиционный вкус умами.'
+      }
+    },
+    {
+      title: { vi: 'Quy tắc bảo quản & Gợi ý sử dụng', ru: 'Правила хранения и подача' },
+      body: {
+        vi: 'Luôn dùng đũa/kẹp sạch khi gắp kimchi và ấn phần cải còn lại ngập dưới lớp nước sốt để chống mốc trắng. Kimchi mới làm ăn kèm cơm trắng nóng, thịt luộc Bossam, thịt nướng; kimchi chua lâu ngày dùng nấu canh Kimchi-jjigae hoặc cơm chiên cực ngon.',
+        ru: 'Всегда берите кимчи чистыми приборами и прижимайте остаток под слой сока. Свежий кимчи идеален с горячим рисом и отварной свининой Поссам, а зрелый кислый кимчи — лучшая основа для супа Кимчи тиге.'
+      }
+    }
+  ];
+
+  function getTxt(obj) {
+    if (!obj) return '';
+    return obj[lang] || obj.vi;
+  }
+
+  function fmt(val, dec) {
+    return dec > 0 ? val.toFixed(dec) : Math.round(val).toString();
+  }
+
+  function setLang(newLang) {
+    lang = newLang;
+    document.getElementById('btn-vi').classList.toggle('active', lang === 'vi');
+    document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+    renderAll();
+  }
+
+  function recalculateAll() {
+    currentItems = ITEMS_DATA.map(function(item) {
+      return {
+        group: item.group,
+        name: item.name,
+        perKg: item.perKg,
+        step: item.step,
+        dec: item.dec,
+        unit: item.unit,
+        prep: item.prep,
+        val: item.perKg * cabbageKg
+      };
+    });
+    renderAll();
+  }
+
+  function renderAll() {
+    document.getElementById('uiTitle').textContent = getTxt(UI.title);
+    document.getElementById('uiPrintBtn').textContent = getTxt(UI.printBtn);
+    document.getElementById('uiSliderTitle').textContent = getTxt(UI.sliderTitle);
+    document.getElementById('uiResetBtn').textContent = getTxt(UI.resetBtn);
+    document.getElementById('uiTableTitle').textContent = getTxt(UI.tableTitle);
+    document.getElementById('uiTableHint').textContent = getTxt(UI.tableHint);
+    document.getElementById('btnCopy').textContent = getTxt(UI.copyBtn);
+    document.getElementById('colIng').textContent = getTxt(UI.colIng);
+    document.getElementById('colQty').textContent = getTxt(UI.colQty);
+    document.getElementById('colPrep').textContent = getTxt(UI.colPrep);
+    document.getElementById('uiStepsTitle').textContent = getTxt(UI.stepsTitle);
+    document.getElementById('uiNotesTitle').textContent = getTxt(UI.notesTitle);
+    document.getElementById('modalTitle').textContent = getTxt(UI.modalTitle);
+    document.getElementById('modalDesc').textContent = getTxt(UI.modalDesc);
+    document.getElementById('modalCloseBtn').textContent = getTxt(UI.modalClose);
+    document.getElementById('modalPrintBtn').textContent = getTxt(UI.modalPrint);
+    document.getElementById('kgDisplay').textContent = cabbageKg.toFixed(1);
+
+    // Presets
+    var presets = [1.0, 2.7, 5.0, 10.0];
+    var presetsHtml = '';
+    for (var i = 0; i < presets.length; i++) {
+      var p = presets[i];
+      var act = Math.abs(cabbageKg - p) < 0.05 ? 'active' : '';
+      presetsHtml += '<button class="preset-btn ' + act + '" onclick="setKg(' + p + ')">' + p.toFixed(1) + ' kg</button>';
+    }
+    document.getElementById('presetList').innerHTML = presetsHtml;
+
+    // Ingredients Grid
+    var ingHtml = '';
+    for (var j = 0; j < currentItems.length; j++) {
+      var item = currentItems[j];
+      ingHtml += '<div class="div-grid-row">' +
+                 '<div><div class="ing-title">' + getTxt(item.name) + '</div><span class="ing-tag">' + getTxt(item.group) + '</span></div>' +
+                 '<div class="val-cell">' +
+                 '<div class="scrub-box" id="scrub-' + j + '" onmousedown="startScrub(event, ' + j + ')" ontouchstart="startScrub(event, ' + j + ')" onwheel="wheelScrub(event, ' + j + ')">' + fmt(item.val, item.dec) + '</div>' +
+                 '<span class="unit-txt">' + item.unit + '</span>' +
+                 '</div>' +
+                 '<div class="col-prep prep-txt">' + getTxt(item.prep) + '</div>' +
+                 '</div>';
+    }
+    document.getElementById('ingTableBody').innerHTML = ingHtml;
+
+    // 4 Stages
+    var stepsHtml = '';
+    for (var k = 0; k < STEPS_DATA.length; k++) {
+      var st = STEPS_DATA[k];
+      var badgesHtml = '';
+      for (var b = 0; b < st.badges.length; b++) {
+        badgesHtml += '<span class="tech-badge">' + getTxt(st.badges[b]) + '</span>';
+      }
+      stepsHtml += '<div class="step-item">' +
+                   '<h3>' + getTxt(st.title) + '</h3>' +
+                   '<div class="badge-row">' + badgesHtml + '</div>' +
+                   '<p class="step-desc">' + getTxt(st.desc) + '</p>' +
+                   '<div class="cue-line">' + getTxt(st.cue) + '</div>' +
+                   '<div class="warn-line">' + getTxt(st.warn) + '</div>' +
+                   '</div>';
+    }
+    document.getElementById('stepsGrid').innerHTML = stepsHtml;
+
+    // Notes
+    var notesHtml = '';
+    for (var n = 0; n < NOTES_DATA.length; n++) {
+      var nt = NOTES_DATA[n];
+      notesHtml += '<div class="note-item">' +
+                   '<div class="note-title">' + getTxt(nt.title) + '</div>' +
+                   '<div>' + getTxt(nt.body) + '</div>' +
+                   '</div>';
+    }
+    document.getElementById('notesList').innerHTML = notesHtml;
+  }
+
+  function setKg(val) {
+    cabbageKg = val;
+    document.getElementById('masterSlider').value = val;
+    recalculateAll();
+  }
+
+  document.getElementById('masterSlider').addEventListener('input', function(e) {
+    cabbageKg = parseFloat(e.target.value);
+    recalculateAll();
+  });
+
+  function startScrub(e, idx) {
+    if (e.cancelable) e.preventDefault();
+    scrubIdx = idx;
+    startY = e.touches ? e.touches[0].clientY : e.clientY;
+    startVal = currentItems[idx].val;
+    document.getElementById('scrub-' + idx).classList.add('active');
+    document.body.style.cursor = 'ns-resize';
+  }
+
+  function onScrub(e) {
+    if (scrubIdx === null) return;
+    if (e.cancelable) e.preventDefault();
+    var curY = e.touches ? e.touches[0].clientY : e.clientY;
+    var item = currentItems[scrubIdx];
+    var steps = Math.round((startY - curY) / 6);
+    item.val = Math.max(0, startVal + steps * item.step);
+    document.getElementById('scrub-' + scrubIdx).textContent = fmt(item.val, item.dec);
+  }
+
+  function endScrub() {
+    if (scrubIdx === null) return;
+    var el = document.getElementById('scrub-' + scrubIdx);
+    if (el) el.classList.remove('active');
+    scrubIdx = null;
+    document.body.style.cursor = 'default';
+  }
+
+  function wheelScrub(e, idx) {
+    e.preventDefault();
+    var item = currentItems[idx];
+    item.val = Math.max(0, item.val + (e.deltaY < 0 ? item.step : -item.step));
+    document.getElementById('scrub-' + idx).textContent = fmt(item.val, item.dec);
+  }
+
+  window.addEventListener('mousemove', onScrub);
+  window.addEventListener('touchmove', onScrub, { passive: false });
+  window.addEventListener('mouseup', endScrub);
+  window.addEventListener('touchend', endScrub);
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+
+  function copyList() {
+    var titleTxt = getTxt(UI.title) + ' (' + cabbageKg.toFixed(1) + ' kg)';
+    var cabLine = '- ' + (lang === 'ru' ? 'Пекинская капуста' : 'Cải thảo tươi') + ': ' + cabbageKg.toFixed(1) + ' kg';
+    var lines = currentItems.map(function(i) {
+      return '- ' + getTxt(i.name) + ': ' + fmt(i.val, i.dec) + ' ' + i.unit;
+    });
+    var fullText = titleTxt + '\n' + cabLine + '\n' + lines.join('\n');
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(fullText).catch(function() { fallbackCopy(fullText); });
+    } else {
+      fallbackCopy(fullText);
+    }
+
+    var btn = document.getElementById('btnCopy');
+    btn.textContent = getTxt(UI.copiedBtn);
+    setTimeout(function() { btn.textContent = getTxt(UI.copyBtn); }, 2000);
+  }
+
+  function handlePrint() {
+    var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    if (isMobile) {
+      document.getElementById('printModal').classList.add('open');
+    } else {
+      window.print();
+    }
+  }
+
+  function triggerSystemPrint() {
+    document.getElementById('printModal').classList.remove('open');
+    setTimeout(function() { window.print(); }, 200);
+  }
+
+  function closePrintModal(e) {
+    if (e.target.id === 'printModal') {
+      document.getElementById('printModal').classList.remove('open');
+    }
+  }
+
+  // Init
+  recalculateAll();
+</script>
+</body>
+</html>
