@@ -27,7 +27,6 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
       overflow: hidden;
     }
-    /* Header */
     .header {
       padding: 20px 24px;
       display: flex;
@@ -635,10 +634,10 @@
   </div>
 
   <script>
-    let currentLang = 'vi';
-    let masterKg = 1.0;
+    var currentLang = 'vi';
+    var masterKg = 1.0;
 
-    const recipeData = [
+    var recipeData = [
       {
         id: 'white_cabbage',
         isMaster: true,
@@ -754,7 +753,7 @@
       }
     ];
 
-    const tracksData = [
+    var tracksData = [
       {
         id: 'track_cabbage',
         title: {
@@ -853,7 +852,7 @@
       }
     ];
 
-    const uiText = {
+    var uiText = {
       vi: {
         title: 'ColeSlaw theo phương thức ĐT',
         printBtn: '🖨️ In phiếu',
@@ -984,65 +983,63 @@
       }
     };
 
-    const presetValues = [0.5, 1.0, 2.0, 3.0, 5.0, 10.0];
+    var presetValues = [0.5, 1.0, 2.0, 3.0, 5.0, 10.0];
 
-    /* Progressive color scale from 0% (lightest) to 50% (medium vibrant) */
     function getProgressColor(ratio) {
-      const clamped = Math.max(0, Math.min(1, ratio));
-      const lightness = Math.round(92 - clamped * 36); // 92% -> 56%
-      const saturation = Math.round(70 + clamped * 20); // 70% -> 90%
-      return `hsl(206, ${saturation}%, ${lightness}%)`;
+      var clamped = Math.max(0, Math.min(1, ratio));
+      var lightness = Math.round(92 - clamped * 36);
+      var saturation = Math.round(70 + clamped * 20);
+      return 'hsl(206, ' + saturation + '%, ' + lightness + '%)';
     }
 
     function getHeatSvg(heat) {
       if (heat === 'cold') {
-        return `
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <g stroke="#0f172a" stroke-width="3.6" stroke-linecap="round">
-              <line x1="12" y1="3" x2="12" y2="21"/>
-              <line x1="4.2" y1="7.5" x2="19.8" y2="16.5"/>
-              <line x1="19.8" y1="7.5" x2="4.2" y2="16.5"/>
-              <polyline points="9.5,5.5 12,8 14.5,5.5"/>
-              <polyline points="9.5,18.5 12,16 14.5,18.5"/>
-              <polyline points="5.2,10.5 8.5,10 7.7,6.7"/>
-              <polyline points="18.8,13.5 15.5,14 16.3,17.3"/>
-              <polyline points="16.3,6.7 15.5,10 18.8,10.5"/>
-              <polyline points="7.7,17.3 8.5,14 5.2,13.5"/>
-            </g>
-            <g stroke="#ffffff" stroke-width="1.8" stroke-linecap="round">
-              <line x1="12" y1="3" x2="12" y2="21"/>
-              <line x1="4.2" y1="7.5" x2="19.8" y2="16.5"/>
-              <line x1="19.8" y1="7.5" x2="4.2" y2="16.5"/>
-              <polyline points="9.5,5.5 12,8 14.5,5.5"/>
-              <polyline points="9.5,18.5 12,16 14.5,18.5"/>
-              <polyline points="5.2,10.5 8.5,10 7.7,6.7"/>
-              <polyline points="18.8,13.5 15.5,14 16.3,17.3"/>
-              <polyline points="16.3,6.7 15.5,10 18.8,10.5"/>
-              <polyline points="7.7,17.3 8.5,14 5.2,13.5"/>
-            </g>
-          </svg>
-        `;
+        return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none">' +
+          '<g stroke="#0f172a" stroke-width="3.6" stroke-linecap="round">' +
+          '<line x1="12" y1="3" x2="12" y2="21"/>' +
+          '<line x1="4.2" y1="7.5" x2="19.8" y2="16.5"/>' +
+          '<line x1="19.8" y1="7.5" x2="4.2" y2="16.5"/>' +
+          '<polyline points="9.5,5.5 12,8 14.5,5.5"/>' +
+          '<polyline points="9.5,18.5 12,16 14.5,18.5"/>' +
+          '<polyline points="5.2,10.5 8.5,10 7.7,6.7"/>' +
+          '<polyline points="18.8,13.5 15.5,14 16.3,17.3"/>' +
+          '<polyline points="16.3,6.7 15.5,10 18.8,10.5"/>' +
+          '<polyline points="7.7,17.3 8.5,14 5.2,13.5"/>' +
+          '</g>' +
+          '<g stroke="#ffffff" stroke-width="1.8" stroke-linecap="round">' +
+          '<line x1="12" y1="3" x2="12" y2="21"/>' +
+          '<line x1="4.2" y1="7.5" x2="19.8" y2="16.5"/>' +
+          '<line x1="19.8" y1="7.5" x2="4.2" y2="16.5"/>' +
+          '<polyline points="9.5,5.5 12,8 14.5,5.5"/>' +
+          '<polyline points="9.5,18.5 12,16 14.5,18.5"/>' +
+          '<polyline points="5.2,10.5 8.5,10 7.7,6.7"/>' +
+          '<polyline points="18.8,13.5 15.5,14 16.3,17.3"/>' +
+          '<polyline points="16.3,6.7 15.5,10 18.8,10.5"/>' +
+          '<polyline points="7.7,17.3 8.5,14 5.2,13.5"/>' +
+          '</g></svg>';
       }
       if (heat === 'simmer') {
-        return `
-          <svg width="24" height="24" viewBox="0 0 24 24">
-            <path d="M12 3C12 3 9 6.5 9 8.8C9 10.5 10.3 11.8 12 11.8C13.7 11.8 15 10.5 15 8.8C15 6.5 12 3 12 3Z" fill="#f97316" stroke="#0f172a" stroke-width="1.6"/>
-            <rect x="8.5" y="12.5" width="7" height="8.5" rx="1.5" fill="#fef3c7" stroke="#0f172a" stroke-width="1.6"/>
-          </svg>
-        `;
+        return '<svg width="24" height="24" viewBox="0 0 24 24">' +
+          '<path d="M12 3C12 3 9 6.5 9 8.8C9 10.5 10.3 11.8 12 11.8C13.7 11.8 15 10.5 15 8.8C15 6.5 12 3 12 3Z" fill="#f97316" stroke="#0f172a" stroke-width="1.6"/>' +
+          '<rect x="8.5" y="12.5" width="7" height="8.5" rx="1.5" fill="#fef3c7" stroke="#0f172a" stroke-width="1.6"/>' +
+          '</svg>';
       }
-      if (heat === 'low') return `<div class="fire-row">🔥</div>`;
-      if (heat === 'medium') return `<div class="fire-row">🔥🔥</div>`;
-      if (heat === 'high') return `<div class="fire-row">🔥🔥🔥</div>`;
+      if (heat === 'low') return '<div class="fire-row">🔥</div>';
+      if (heat === 'medium') return '<div class="fire-row">🔥🔥</div>';
+      if (heat === 'high') return '<div class="fire-row">🔥🔥🔥</div>';
       return '';
     }
 
     function renderPresets() {
-      const container = document.getElementById('presetsContainer');
-      const unitTxt = uiText[currentLang].kgUnit;
-      container.innerHTML = presetValues.map(val => `
-        <button class="preset-btn ${Math.abs(masterKg - val) < 0.01 ? 'active' : ''}" onclick="setMasterKg(${val})">${val.toFixed(1)} ${unitTxt}</button>
-      `).join('');
+      var container = document.getElementById('presetsContainer');
+      var unitTxt = uiText[currentLang].kgUnit;
+      var html = '';
+      for (var i = 0; i < presetValues.length; i++) {
+        var val = presetValues[i];
+        var activeCls = Math.abs(masterKg - val) < 0.01 ? 'active' : '';
+        html += '<button class="preset-btn ' + activeCls + '" onclick="setMasterKg(' + val + ')">' + val.toFixed(1) + ' ' + unitTxt + '</button>';
+      }
+      container.innerHTML = html;
     }
 
     function setMasterKg(val) {
@@ -1062,7 +1059,7 @@
       currentLang = lang;
       document.getElementById('btnVi').classList.toggle('active', lang === 'vi');
       document.getElementById('btnRu').classList.toggle('active', lang === 'ru');
-      const t = uiText[lang];
+      var t = uiText[lang];
       document.getElementById('appTitle').textContent = t.title;
       document.getElementById('btnPrint').textContent = t.printBtn;
       document.getElementById('sliderLabel').textContent = t.sliderLabel;
@@ -1088,86 +1085,102 @@
     }
 
     function renderIngredients() {
-      const body = document.getElementById('ingredientsBody');
-      body.innerHTML = recipeData.map((item, idx) => {
-        const info = item[currentLang];
-        const val = +(item.perKg * masterKg).toFixed(item.dec);
-        const unitLabel = item.unit[currentLang];
-        return `
-          <div class="grid-row">
-            <div>
-              <div class="ing-name">${idx + 1}. ${info.name}</div>
-              <span class="ing-group">${info.group}</span>
-            </div>
-            <div class="qty-cell">
-              <div class="qty-box">${val.toFixed(item.dec)}</div>
-              <span class="qty-unit">${unitLabel}</span>
-            </div>
-            <div class="prep-cell">${info.prep}</div>
-          </div>
-        `;
-      }).join('');
+      var body = document.getElementById('ingredientsBody');
+      var html = '';
+      for (var i = 0; i < recipeData.length; i++) {
+        var item = recipeData[i];
+        var info = item[currentLang];
+        var val = +(item.perKg * masterKg).toFixed(item.dec);
+        var unitLabel = item.unit[currentLang];
+        html += '<div class="grid-row">' +
+          '<div>' +
+            '<div class="ing-name">' + (i + 1) + '. ' + info.name + '</div>' +
+            '<span class="ing-group">' + info.group + '</span>' +
+          '</div>' +
+          '<div class="qty-cell">' +
+            '<div class="qty-box">' + val.toFixed(item.dec) + '</div>' +
+            '<span class="qty-unit">' + unitLabel + '</span>' +
+          '</div>' +
+          '<div class="prep-cell">' + info.prep + '</div>' +
+        '</div>';
+      }
+      body.innerHTML = html;
     }
 
     function renderSteps() {
-      const grid = document.getElementById('stepsGrid');
-      const t = uiText[currentLang];
-      const cueLabel = currentLang === 'vi' ? '👁️ Dấu hiệu: ' : '👁️ Признак: ';
-      const warnLabel = currentLang === 'vi' ? '⚠️ Lưu ý: ' : '⚠️ Важно: ';
-      grid.innerHTML = t.steps.map(s => `
-        <div class="step-item">
-          <div class="step-title">${s.title}</div>
-          <div class="badges-row">
-            ${s.badges.map(b => `<span class="badge">${b}</span>`).join('')}
-          </div>
-          <div class="step-desc">${s.desc}</div>
-          <div class="step-cue">${cueLabel}${s.cue}</div>
-          <div class="step-warn">${warnLabel}${s.warn}</div>
-        </div>
-      `).join('');
+      var grid = document.getElementById('stepsGrid');
+      var t = uiText[currentLang];
+      var cueLabel = currentLang === 'vi' ? '👁️ Dấu hiệu: ' : '👁️ Признак: ';
+      var warnLabel = currentLang === 'vi' ? '⚠️ Lưu ý: ' : '⚠️ Важно: ';
+      var html = '';
+      for (var i = 0; i < t.steps.length; i++) {
+        var s = t.steps[i];
+        var badgesHtml = '';
+        for (var b = 0; b < s.badges.length; b++) {
+          badgesHtml += '<span class="badge">' + s.badges[b] + '</span>';
+        }
+        html += '<div class="step-item">' +
+          '<div class="step-title">' + s.title + '</div>' +
+          '<div class="badges-row">' + badgesHtml + '</div>' +
+          '<div class="step-desc">' + s.desc + '</div>' +
+          '<div class="step-cue">' + cueLabel + s.cue + '</div>' +
+          '<div class="step-warn">' + warnLabel + s.warn + '</div>' +
+        '</div>';
+      }
+      grid.innerHTML = html;
     }
 
     function renderNotes() {
-      const list = document.getElementById('notesList');
-      const t = uiText[currentLang];
-      list.innerHTML = t.notes.map(n => `
-        <div class="note-item">
-          <div class="note-title">${n.title}</div>
-          <div>${n.body}</div>
-        </div>
-      `).join('');
+      var list = document.getElementById('notesList');
+      var t = uiText[currentLang];
+      var html = '';
+      for (var i = 0; i < t.notes.length; i++) {
+        var n = t.notes[i];
+        html += '<div class="note-item">' +
+          '<div class="note-title">' + n.title + '</div>' +
+          '<div>' + n.body + '</div>' +
+        '</div>';
+      }
+      list.innerHTML = html;
     }
 
     function renderTracks() {
-      const container = document.getElementById('tracksContainer');
-      container.innerHTML = tracksData.map(track => {
-        const total = track.nodes.length;
-        const nodesHtml = track.nodes.map((node, idx) => {
-          const ratio = total > 1 ? idx / (total - 1) : 0;
-          const bgColor = getProgressColor(ratio);
-          const textColor = ratio > 0.72 ? '#ffffff' : '#0f172a';
+      var container = document.getElementById('tracksContainer');
+      var tracksHtml = '';
+      for (var tIdx = 0; tIdx < tracksData.length; tIdx++) {
+        var track = tracksData[tIdx];
+        var total = track.nodes.length;
+        var nodesHtml = '';
+        for (var idx = 0; idx < total; idx++) {
+          var node = track.nodes[idx];
+          var ratio = total > 1 ? idx / (total - 1) : 0;
+          var bgColor = getProgressColor(ratio);
+          var textColor = ratio > 0.72 ? '#ffffff' : '#0f172a';
 
-          let topTimeHtml = `<div class="seq-top-time"></div>`;
-          let circleClass = 'seq-circle';
-          let circleInner = '';
-          let labelText = '';
-          let subText = '';
-          let subClass = 'seq-sub';
+          var topTimeHtml = '<div class="seq-top-time"></div>';
+          var circleClass = 'seq-circle';
+          var circleInner = '';
+          var labelText = '';
+          var subText = '';
+          var subClass = 'seq-sub';
 
           if (node.type === 'ing') {
-            const item = recipeData.find(x => x.id === node.ingId);
-            const val = +(item.perKg * masterKg).toFixed(item.dec);
-            const unitLabel = item.unit[currentLang];
+            var item = null;
+            for (var r = 0; r < recipeData.length; r++) {
+              if (recipeData[r].id === node.ingId) { item = recipeData[r]; break; }
+            }
+            var val = +(item.perKg * masterKg).toFixed(item.dec);
+            var unitLabel = item.unit[currentLang];
             circleInner = node.stepNum;
             labelText = item[currentLang].short;
-            subText = `${val.toFixed(item.dec)} ${unitLabel}`;
+            subText = val.toFixed(item.dec) + ' ' + unitLabel;
           } else if (node.type === 'sub_input') {
             circleInner = node.stepNum;
             labelText = node.label[currentLang];
             subText = node.sub[currentLang];
             subClass += ' is-action-sub';
           } else if (node.type === 'action') {
-            topTimeHtml = `<div class="seq-top-time has-time">${node.time[currentLang]}</div>`;
+            topTimeHtml = '<div class="seq-top-time has-time">' + node.time[currentLang] + '</div>';
             circleClass += ' is-action';
             circleInner = getHeatSvg(node.heat);
             labelText = node.label[currentLang];
@@ -1181,67 +1194,63 @@
             subClass += ' is-action-sub';
           }
 
-          const arrowHtml = idx < total - 1 ? `
-            <div class="seq-arrow">
-              <svg width="22" height="14" viewBox="0 0 22 14" fill="none">
-                <path d="M1 7H19M19 7L13.5 1.5M19 7L13.5 12.5" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-          ` : '';
+          var arrowHtml = idx < total - 1 ?
+            '<div class="seq-arrow">' +
+              '<svg width="22" height="14" viewBox="0 0 22 14" fill="none">' +
+                '<path d="M1 7H19M19 7L13.5 1.5M19 7L13.5 12.5" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '</svg>' +
+            '</div>' : '';
 
-          return `
-            <div class="seq-step">
-              <div class="seq-node">
-                ${topTimeHtml}
-                <div class="${circleClass}" style="background:${bgColor}; color:${textColor};">
-                  ${circleInner}
-                </div>
-                <div class="seq-label">${labelText}</div>
-                <div class="${subClass}">${subText}</div>
-              </div>
-              ${arrowHtml}
-            </div>
-          `;
-        }).join('');
+          nodesHtml += '<div class="seq-step">' +
+            '<div class="seq-node">' +
+              topTimeHtml +
+              '<div class="' + circleClass + '" style="background:' + bgColor + '; color:' + textColor + ';">' +
+                circleInner +
+              '</div>' +
+              '<div class="seq-label">' + labelText + '</div>' +
+              '<div class="' + subClass + '">' + subText + '</div>' +
+            '</div>' +
+            arrowHtml +
+          '</div>';
+        }
 
-        return `
-          <div class="track-box">
-            <div class="track-header">
-              <div class="track-name">${track.title[currentLang]}</div>
-            </div>
-            <div class="track-flow">${nodesHtml}</div>
-          </div>
-        `;
-      }).join('');
+        tracksHtml += '<div class="track-box">' +
+          '<div class="track-header">' +
+            '<div class="track-name">' + track.title[currentLang] + '</div>' +
+          '</div>' +
+          '<div class="track-flow">' + nodesHtml + '</div>' +
+        '</div>';
+      }
+      container.innerHTML = tracksHtml;
     }
 
-    document.getElementById('kgSlider').addEventListener('input', (e) => {
+    document.getElementById('kgSlider').addEventListener('input', function(e) {
       setMasterKg(parseFloat(e.target.value));
     });
 
     function copyIngredients() {
-      const t = uiText[currentLang];
-      const header = `${t.title} (${masterKg.toFixed(1)} ${t.kgUnit})
-` + '-'.repeat(28) + '
-';
-      const lines = recipeData.map((item, idx) => {
-        const name = item[currentLang].name;
-        const val = +(item.perKg * masterKg).toFixed(item.dec);
-        const unitLabel = item.unit[currentLang];
-        return `${idx + 1}. ${name}: ${val.toFixed(item.dec)} ${unitLabel}`;
-      }).join('
-');
-      const fullText = header + lines;
+      var t = uiText[currentLang];
+      var nl = String.fromCharCode(10);
+      var header = t.title + ' (' + masterKg.toFixed(1) + ' ' + t.kgUnit + ')' + nl + '----------------------------' + nl;
+      var lines = [];
+      for (var i = 0; i < recipeData.length; i++) {
+        var item = recipeData[i];
+        var name = item[currentLang].name;
+        var val = +(item.perKg * masterKg).toFixed(item.dec);
+        var unitLabel = item.unit[currentLang];
+        lines.push((i + 1) + '. ' + name + ': ' + val.toFixed(item.dec) + ' ' + unitLabel);
+      }
+      var fullText = header + lines.join(nl);
 
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(fullText).then(() => showToast(t.copiedMsg)).catch(() => fallbackCopy(fullText));
+        navigator.clipboard.writeText(fullText).then(function() { showToast(t.copiedMsg); }).catch(function() { fallbackCopy(fullText); });
       } else {
         fallbackCopy(fullText);
       }
     }
 
     function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
+      var ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
       ta.style.left = '-9999px';
@@ -1256,14 +1265,14 @@
     }
 
     function showToast(msg) {
-      const el = document.getElementById('toast');
+      var el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2400);
+      setTimeout(function() { el.classList.remove('show'); }, 2400);
     }
 
     function handlePrint() {
-      const isMobile = /Android|iPhone|iPad|iPod|Zalo|FBAN|FBAV/i.test(navigator.userAgent);
+      var isMobile = /Android|iPhone|iPad|iPod|Zalo|FBAN|FBAV/i.test(navigator.userAgent);
       if (isMobile) {
         document.getElementById('printModal').classList.add('open');
       } else {
@@ -1275,7 +1284,7 @@
     }
     function executePrint() {
       closeModal();
-      setTimeout(() => window.print(), 150);
+      setTimeout(function() { window.print(); }, 150);
     }
 
     renderPresets();
