@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Súp hải sản Bouillabaisse & Sốt tỏi nghệ tây - Chuẩn V6.4</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      line-height: 1.5;
+      padding: 16px 12px 48px;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+    /* Header */
+    .header {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-group {
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      display: flex;
+      gap: 4px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lang-btn.active {
+      background: #fff;
+      color: #2563eb;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .print-btn {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .print-btn:hover { background: #1e293b; }
+
+    /* Slider Panel */
+    .slider-panel {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+    }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .slider-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .kg-display {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .kg-num {
+      font-size: 40px;
+      font-weight: 900;
+      color: #fbbf24;
+      font-family: monospace;
+      line-height: 1;
+    }
+    .kg-unit {
+      font-size: 18px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 10px;
+      accent-color: #f59e0b;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+    .presets-bar {
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .presets-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .preset-btn {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-btn:hover { background: rgba(255,255,255,0.24); }
+    .preset-btn.active {
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 800;
+    }
+    .reset-btn {
+      background: none;
+      border: none;
+      color: #93c5fd;
+      text-decoration: underline;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Ingredients Table */
+    .table-header {
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .table-title-wrap {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .table-hint {
+      font-size: 14px;
+      font-weight: 400;
+      font-style: italic;
+      color: #475569;
+    }
+    .copy-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #1d4ed8; }
+    .grid-head {
+      display: grid;
+      grid-template-columns: 2.2fr 1.2fr 2.4fr;
+      padding: 10px 20px;
+      background: #f1f5f9;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .grid-row {
+      display: grid;
+      grid-template-columns: 2.2fr 1.2fr 2.4fr;
+      padding: 12px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      align-items: center;
+      gap: 10px;
+    }
+    .grid-row:last-child { border-bottom: none; }
+    .ing-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .ing-group {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 11px;
+      background: #f1f5f9;
+      color: #64748b;
+      border-radius: 5px;
+      padding: 1px 7px;
+      font-weight: 600;
+    }
+    .qty-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .scrub-box {
+      min-width: 76px;
+      text-align: center;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 8px;
+      color: #2563eb;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: monospace;
+      padding: 5px 8px;
+      cursor: ns-resize;
+      user-select: none;
+      touch-action: none;
+      transition: transform 0.1s, background 0.1s, color 0.1s;
+    }
+    .scrub-box.active {
+      background: #2563eb;
+      color: #fff;
+      transform: scale(1.06);
+    }
+    .qty-unit {
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      font-family: monospace;
+    }
+    .prep-cell {
+      font-size: 13px;
+      color: #334155;
+    }
+
+    /* Steps Section */
+    .section-card { padding: 20px; }
+    .section-heading {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .step-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .step-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #2563eb;
+      text-transform: uppercase;
+    }
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 8px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+    }
+    .step-desc {
+      font-size: 13.5px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+    .step-cue {
+      font-size: 12px;
+      color: #0f766e;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .step-warn {
+      font-size: 12px;
+      color: #b45309;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Notes Section */
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .note-item {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .note-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400e;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* Toast & Modal */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.25s;
+      z-index: 1000;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+    .modal-box h3 { font-size: 16px; margin-bottom: 8px; color: #0f172a; }
+    .modal-box p { font-size: 13px; color: #475569; margin-bottom: 16px; }
+    .modal-btns { display: flex; gap: 8px; justify-content: center; }
+    .modal-btns button {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+
+    @media (max-width: 720px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-head { display: none; }
+      .grid-row {
+        grid-template-columns: 1.6fr 1.1fr;
+        padding: 12px 16px;
+      }
+      .prep-cell {
+        grid-column: 1 / -1;
+        font-size: 12px;
+        color: #64748b;
+        border-top: 1px dashed #e2e8f0;
+        padding-top: 6px;
+      }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slider-panel input[type="range"], .presets-bar, .copy-btn, .print-btn, .lang-group, .table-hint, .modal-overlay { display: none !important; }
+      .slider-panel { background: #fff !important; color: #000 !important; border: 1px solid #000; padding: 12px; }
+      .kg-num, .slider-title, .kg-unit { color: #000 !important; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <div class="card header">
+      <h1 id="appTitle">Súp hải sản Bouillabaisse & Sốt tỏi nghệ tây</h1>
+      <div class="header-actions">
+        <div class="lang-group">
+          <button class="lang-btn active" id="btnVi" onclick="setLang('vi')">VI</button>
+          <button class="lang-btn" id="btnRu" onclick="setLang('ru')">RU</button>
+        </div>
+        <button class="print-btn" onclick="handlePrint()" id="btnPrint">🖨️ In phiếu</button>
+      </div>
+    </div>
+
+    <!-- Master Slider -->
+    <div class="slider-panel">
+      <div class="slider-top">
+        <div class="slider-title" id="sliderLabel">TỔNG KHỐI LƯỢNG CÁ PHI LÊ VÀ TÔM THỊT LÀM SÚP</div>
+        <div class="kg-display">
+          <span class="kg-num" id="kgDisplay">1.0</span>
+          <span class="kg-unit">kg</span>
+        </div>
+      </div>
+      <input type="range" id="kgSlider" min="0.5" max="15.0" step="0.1" value="1.0">
+      <div class="presets-bar">
+        <div class="presets-btns" id="presetsContainer"></div>
+        <button class="reset-btn" id="btnReset" onclick="resetRecipe()">Đặt lại tỷ lệ gốc</button>
+      </div>
+    </div>
+
+    <!-- Ingredients Table -->
+    <div class="card">
+      <div class="table-header">
+        <div class="table-title-wrap">
+          <span id="tableTitle">Bảng định lượng nguyên liệu</span>
+          <span class="table-hint" id="tableHint">(Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)</span>
+        </div>
+        <button class="copy-btn" id="btnCopy" onclick="copyIngredients()">📋 Danh sách nguyên liệu</button>
+      </div>
+      <div class="grid-head">
+        <div id="colIng">Nguyên liệu</div>
+        <div id="colQty">Định lượng</div>
+        <div id="colPrep">Quy cách sơ chế & Kỹ thuật</div>
+      </div>
+      <div id="ingredientsBody"></div>
+    </div>
+
+    <!-- 4-Stage Process -->
+    <div class="card section-card">
+      <div class="section-heading" id="stepsHeading">Quy trình chế biến chuẩn hóa 4 giai đoạn</div>
+      <div class="steps-grid" id="stepsGrid"></div>
+    </div>
+
+    <!-- Chef Notes -->
+    <div class="card section-card">
+      <div class="section-heading" id="notesHeading">Ghi chú kỹ thuật & Lưu ý quan trọng</div>
+      <div class="notes-list" id="notesList"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Mobile Print Modal -->
+  <div class="modal-overlay" id="printModal">
+    <div class="modal-box">
+      <h3 id="modalTitle">In phiếu hoặc Lưu PDF</h3>
+      <p id="modalDesc">Nếu trình duyệt trong ứng dụng chặn lệnh in, hãy mở bằng Safari/Chrome hoặc nhấn In ngay.</p>
+      <div class="modal-btns">
+        <button class="btn-secondary" onclick="closeModal()" id="modalClose">Đóng</button>
+        <button class="btn-primary" onclick="executePrint()" id="modalConfirm">🖨️ In ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = 'vi';
+    let masterKg = 1.0;
+
+    // Quy đổi chuẩn xác từ công thức gốc 1.8 kg cá phi lê + tôm thịt (4 loại x 450g) về mốc 1.0 kg (hệ số chia 1.8)
+    const recipeData = [
+      {
+        id: 'halibut',
+        perKg: 250,
+        unit: 'g',
+        step: 10,
+        dec: 0,
+        vi: { name: 'Cá bơn phi lê (hoặc cá nục heo, cá chẽm)', group: 'Hải sản chính', prep: 'Lọc bỏ da và xương, cắt miếng vuông vừa ăn khoảng 55 g mỗi miếng.' },
+        ru: { name: 'Филе палтуса (или дорадо, сибас)', group: 'Основные морепродукты', prep: 'Снять кожу, удалить кости, нарезать крупными кубиками примерно по 55 г.' }
+      },
+      {
+        id: 'grouper',
+        perKg: 250,
+        unit: 'g',
+        step: 10,
+        dec: 0,
+        vi: { name: 'Cá mú phi lê', group: 'Hải sản chính', prep: 'Chọn cá thịt trắng chắc, lọc bỏ da xương, cắt miếng vuông khoảng 55 g.' },
+        ru: { name: 'Филе групера (каменного окуня)', group: 'Основные морепродукты', prep: 'Выбрать плотное белое филе без кожи и костей, нарезать кубиками по 55 г.' }
+      },
+      {
+        id: 'snapper',
+        perKg: 250,
+        unit: 'g',
+        step: 10,
+        dec: 0,
+        vi: { name: 'Cá hồng phi lê', group: 'Hải sản chính', prep: 'Lọc sạch xương, cắt miếng vừa ăn, thả vào nồi sau cùng vì thịt mỏng nhanh chín.' },
+        ru: { name: 'Филе красного луциана (снеппера)', group: 'Основные морепродукты', prep: 'Очистить от костей, нарезать порционно, закладывать в конце из-за нежной текстуры.' }
+      },
+      {
+        id: 'shrimp',
+        perKg: 250,
+        unit: 'g',
+        step: 10,
+        dec: 0,
+        vi: { name: 'Tôm sú hoặc tôm thẻ cỡ lớn', group: 'Hải sản chính', prep: 'Bóc vỏ, rút chỉ đen lưng, giữ lại toàn bộ vỏ tôm để hầm nước dùng.' },
+        ru: { name: 'Крупные тигровые или королевские креветки', group: 'Основные морепродукты', prep: 'Очистить от панциря, удалить кишечную вену, панцири сохранить для рыбного бульона.' }
+      },
+      {
+        id: 'scallops',
+        perKg: 165,
+        unit: 'g',
+        step: 10,
+        dec: 0,
+        vi: { name: 'Cồi sò điệp biển lớn', group: 'Hải sản vỏ & cồi', prep: 'Thấm khô bề mặt bằng giấy ăn, thả vào nồi súp đầu tiên trước cá 2-3 phút.' },
+        ru: { name: 'Крупные морские гребешки', group: 'Моллюски', prep: 'Обсушить бумажным полотенцем, опускать в суп первыми за 2-3 минуты до рыбы.' }
+      },
+      {
+        id: 'mussels',
+        perKg: 250,
+        unit: 'g',
+        step: 10,
+        dec: 0,
+        vi: { name: 'Vẹm xanh tươi nguyên vỏ', group: 'Hải sản vỏ & cồi', prep: 'Chà sạch vỏ, rút râu, loại bỏ ngay những con hé miệng mà gõ nhẹ không khép lại.' },
+        ru: { name: 'Свежие мидии в раковинах', group: 'Моллюски', prep: 'Почистить раковины, удалить биссус, выбросить открытые раковины, не закрывающиеся при постукивании.' }
+      },
+      {
+        id: 'fish_bones',
+        perKg: 830,
+        unit: 'g',
+        step: 50,
+        dec: 0,
+        vi: { name: 'Xương cá thịt trắng và vỏ tôm sạch', group: 'Nền nước dùng cá', prep: 'Rửa thật sạch máu bầm, loại bỏ hoàn toàn mang và nội tạng cá để nước dùng không tanh đắng.' },
+        ru: { name: 'Свежие рыбные кости и панцири креветок', group: 'Рыбный бульон', prep: 'Тщательно промыть от крови, полностью удалить жабры и внутренности во избежание горечи.' }
+      },
+      {
+        id: 'stock_veg',
+        perKg: 660,
+        unit: 'g',
+        step: 20,
+        dec: 0,
+        vi: { name: 'Hỗn hợp rau củ hầm nước dùng (Hành tây, cà rốt, cần tây, tỏi tây, thì là Tây)', group: 'Nền nước dùng cá', prep: 'Gồm 140 g hành tây, 210 g cà rốt, 200 g cần tây, 110 g tỏi tây phần gốc trắng thái hạt lựu.' },
+        ru: { name: 'Овощная база для бульона (лук, морковь, сельдерей, порей, фенхель)', group: 'Рыбный бульон', prep: 'Нарезать мелким кубиком 140 г лука, 210 г моркови, 200 г сельдерея, 110 г белой части порея.' }
+      },
+      {
+        id: 'stock_fennel_herbs',
+        perKg: 165,
+        unit: 'g',
+        step: 10,
+        dec: 0,
+        vi: { name: 'Củ thì là Tây, cỏ xạ hương tươi và tỏi nguyên tép', group: 'Nền nước dùng cá', prep: 'Gồm 140 g củ thì là Tây thái hạt lựu, 6 g cỏ xạ hương tươi, 20 g tỏi bóc vỏ nguyên tép.' },
+        ru: { name: 'Фенхель, свежий тимьян и целые зубчики чеснока', group: 'Рыбный бульон', prep: '140 г нарезанного кубиком фенхеля, 6 г веточек тимьяна и 20 г очищенных целых зубчиков чеснока.' }
+      },
+      {
+        id: 'canned_tomatoes',
+        perKg: 445,
+        unit: 'g',
+        step: 20,
+        dec: 0,
+        vi: { name: 'Cà chua đóng hộp thái nhỏ', group: 'Nền nước dùng cá', prep: 'Đổ cả nước và cái vào nồi hầm nước dùng để tạo vị chua thanh tự nhiên.' },
+        ru: { name: 'Рубленые консервированные томаты в собственном соку', group: 'Рыбный бульон', prep: 'Добавить в кастрюлю вместе с соком для мягкой кислинки и легкого оттенка.' }
+      },
+      {
+        id: 'stock_water',
+        perKg: 1330,
+        unit: 'ml',
+        step: 50,
+        dec: 0,
+        vi: { name: 'Nước lọc hầm nước dùng', group: 'Nền nước dùng cá', prep: 'Đổ ngập mặt xương cá và rau củ khoảng 5 cm, hầm lửa nhỏ 45-60 phút rồi lọc lấy nước trong.' },
+        ru: { name: 'Холодная вода для бульона', group: 'Рыбный бульон', prep: 'Залить кости и овощи выше уровня на 5 см, варить на слабом огне 45-60 минут и процедить.' }
+      },
+      {
+        id: 'soup_veg',
+        perKg: 335,
+        unit: 'g',
+        step: 15,
+        dec: 0,
+        vi: { name: 'Rau củ xào nền súp (Hành tây, củ thì là Tây, tỏi tây)', group: 'Nền súp chính', prep: 'Gồm 140 g hành tây, 140 g củ thì là Tây, 55 g tỏi tây thái hạt lựu thật nhỏ, giữ lại ít lá non trang trí.' },
+        ru: { name: 'Овощная заправка в суп (лук репчатый, фенхель, порей)', group: 'Основа супа', prep: 'Мелкий кубик из 140 г лука, 140 г фенхеля и 55 г порея, нежные листья фенхеля отложить для подачи.' }
+      },
+      {
+        id: 'white_wine',
+        perKg: 400,
+        unit: 'ml',
+        step: 20,
+        dec: 0,
+        vi: { name: 'Rượu vang trắng khô', group: 'Nền súp chính', prep: 'Đun sôi cùng nhụy hoa nghệ tây cho bay hơi cồn, cô đặc lại chỉ còn khoảng 1/4 lượng ban đầu.' },
+        ru: { name: 'Сухое белое вино (Шардоне)', group: 'Основа супа', prep: 'Уварить вместе с шафраном на сильном огне до сокращения объема в 4 раза.' }
+      },
+      {
+        id: 'fresh_tomatoes',
+        perKg: 195,
+        unit: 'g',
+        step: 10,
+        dec: 0,
+        vi: { name: 'Cà chua tươi bỏ vỏ bỏ hạt', group: 'Nền súp chính', prep: 'Chần qua nước sôi bóc vỏ, bỏ ruột hạt, thái hạt lựu nhỏ.' },
+        ru: { name: 'Свежие томаты конкассе', group: 'Основа супа', prep: 'Бланшировать, снять кожицу, удалить семена и нарезать мякоть мелким кубиком.' }
+      },
+      {
+        id: 'saffron_garlic_soup',
+        perKg: 18,
+        unit: 'g',
+        step: 2,
+        dec: 0,
+        vi: { name: 'Nhụy hoa nghệ tây và tỏi băm (cho nồi súp)', group: 'Gia vị tạo hương', prep: 'Gồm 1 g nhụy hoa nghệ tây nguyên sợi và 17 g tỏi băm nhuyễn.' },
+        ru: { name: 'Шафран и измельченный чеснок (в суп)', group: 'Специи и ароматика', prep: '1 г нитей шафрана для настоя в вине и 17 г мелко рубленого чеснока.' }
+      },
+      {
+        id: 'pernod',
+        perKg: 8,
+        unit: 'ml',
+        step: 2,
+        dec: 0,
+        vi: { name: 'Rượu mùi hồi kiểu Pháp (Tùy chọn)', group: 'Gia vị tạo hương', prep: 'Rót lượng rất nhỏ vào nồi súp ngay trước khi thả cá để tạo hương hồi đặc trưng.' },
+        ru: { name: 'Французский анисовый ликер (по желанию)', group: 'Специи и ароматика', prep: 'Влить небольшое количество перед закладкой рыбы для классического анисового акцента.' }
+      },
+      {
+        id: 'olive_oil_all',
+        perKg: 158,
+        unit: 'ml',
+        step: 10,
+        dec: 0,
+        vi: { name: 'Dầu ô liu nguyên chất (Tổng các công đoạn)', group: 'Chất béo & Nhũ hóa', prep: 'Dùng 17 ml xào nước dùng, 8 ml xào nền súp, 133 ml rót từ từ đánh bông sốt tỏi nghệ tây.' },
+        ru: { name: 'Оливковое масло первого отжима (общее)', group: 'Жиры и эмульсия', prep: '17 мл для бульона, 8 мл для пассеровки в суп и 133 мл тонкой струйкой для соуса Руй.' }
+      },
+      {
+        id: 'rouille_base',
+        perKg: 34,
+        unit: 'g',
+        step: 2,
+        dec: 0,
+        vi: { name: 'Lòng đỏ trứng gà và mù tạt vàng Pháp (làm sốt)', group: 'Sốt tỏi nghệ tây', prep: 'Gồm 22 g lòng đỏ trứng (khoảng 1 quả lớn) và 12 g mù tạt vàng ở nhiệt độ phòng.' },
+        ru: { name: 'Яичные желтки и дижонская горчица (для соуса)', group: 'Соус Руй', prep: '22 г желтков и 12 г дижонской горчицы комнатной температуры для стойкой эмульсии.' }
+      },
+      {
+        id: 'rouille_flavor',
+        perKg: 75,
+        unit: 'g',
+        step: 5,
+        dec: 0,
+        vi: { name: 'Ớt chuông đỏ nướng, ruột bánh mì, tương ớt, tỏi và nghệ tây', group: 'Sốt tỏi nghệ tây', prep: 'Gồm 45 g ớt chuông nướng bỏ vỏ hạt, 17 g ruột bánh mì bỏ viền, 6 g tương ớt, 8 g tỏi băm, 0.5 g nghệ tây.' },
+        ru: { name: 'Печеный перец, мякиш хлеба, острая паста, чеснок и шафран', group: 'Соус Руй', prep: '45 г очищенного печеного перца, 17 г мякиша без корки, 6 г острой пасты, 8 г чеснока, 0.5 г шафрана.' }
+      }
+    ];
+
+    let currentAmounts = {};
+    function initAmounts() {
+      recipeData.forEach(item => {
+        currentAmounts[item.id] = +(item.perKg * masterKg).toFixed(item.dec);
+      });
+    }
+    initAmounts();
+
+    const uiText = {
+      vi: {
+        title: 'Súp hải sản Bouillabaisse & Sốt tỏi nghệ tây',
+        printBtn: '🖨️ In phiếu',
+        sliderLabel: 'TỔNG KHỐI LƯỢNG CÁ PHI LÊ VÀ TÔM THỊT LÀM SÚP',
+        resetBtn: 'Đặt lại tỷ lệ gốc',
+        tableTitle: 'Bảng định lượng nguyên liệu',
+        tableHint: '(Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)',
+        copyBtn: '📋 Danh sách nguyên liệu',
+        colIng: 'Nguyên liệu',
+        colQty: 'Định lượng',
+        colPrep: 'Quy cách sơ chế & Kỹ thuật',
+        stepsHeading: 'Quy trình chế biến chuẩn hóa 4 giai đoạn',
+        notesHeading: 'Ghi chú kỹ thuật & Lưu ý quan trọng',
+        copiedMsg: '✅ Đã sao chép danh sách nguyên liệu!',
+        modalTitle: 'In phiếu hoặc Lưu PDF',
+        modalDesc: 'Nếu trình duyệt trong ứng dụng chặn lệnh in, hãy mở bằng Safari/Chrome hoặc nhấn In ngay.',
+        modalClose: 'Đóng',
+        modalConfirm: '🖨️ In ngay',
+        steps: [
+          {
+            title: 'Giai đoạn 1: Sơ chế & Hầm nước dùng cá',
+            badges: ['🔥🔥🔥 Lửa lớn -> 🔥 Lửa nhỏ', '⏱️ 45-60 phút', '🍲 Mở vung'],
+            desc: 'Đun nóng dầu ô liu trong nồi lớn ở lửa vừa, xào mềm hành tây thái hạt lựu trong 5 phút. Trút toàn bộ xương cá sạch, vỏ tôm, cà rốt, cần tây, tỏi tây, củ thì là Tây, cỏ xạ hương, tỏi nguyên tép và cà chua hộp vào nồi. Đổ nước lọc ngập mặt nguyên liệu khoảng 5 cm, đun sôi bùng rồi hạ lửa nhỏ liu riu trong 45-60 phút. Lọc qua rây mịn lấy nước dùng trong, bỏ toàn bộ xác.',
+            cue: 'Dấu hiệu: Nước dùng có màu hổ phách nhạt, thơm ngọt thanh mùi hải sản và thảo mộc, không tanh nồng.',
+            warn: 'Lưu ý: Tuyệt đối không nêm muối tiêu lúc hầm nước dùng và không hầm quá 60 phút vì xương cá sẽ tiết chất đắng.'
+          },
+          {
+            title: 'Giai đoạn 2: Xay sốt tỏi nghệ tây & Cô đặc rượu vang',
+            badges: ['🔥🔥🔥 Lửa lớn', '⏱️ 10-12 phút', '🍲 Mở vung'],
+            desc: 'Cho lòng đỏ trứng, mù tạt vàng, nhụy hoa nghệ tây và tỏi băm vào máy xay, xay quyện rồi rót từ từ dầu ô liu vào đến khi đặc sánh như sốt trứng dầu. Thêm ớt chuông nướng, ruột bánh mì bỏ viền, tương ớt, muối tiêu xay mịn hoàn toàn. Ở nồi gang khác, xào vàng hành tây với dầu ô liu, thêm củ thì là Tây và tỏi tây đảo thơm, rắc nhụy hoa nghệ tây cùng rượu vang trắng đun sôi cạn còn 1/4 lượng ban đầu.',
+            cue: 'Dấu hiệu: Sốt ăn kèm có màu đỏ cam gỉ sét đặc sánh, cốt rượu trong nồi chuyển màu vàng nghệ rực rỡ.',
+            warn: 'Lưu ý: Cô đặc rượu vang cùng nghệ tây giúp khử sạch vị cồn gắt và chiết xuất tối đa màu cùng hương thơm.'
+          },
+          {
+            title: 'Giai đoạn 3: Nấu nền súp & Chần hải sản phân tầng',
+            badges: ['🔥🔥 Lửa vừa', '⏱️ 10 phút', '🥘 Đậy kín vung (3-5 phút cuối)'],
+            desc: 'Đổ cà chua tươi thái hạt lựu, tỏi băm và khoảng 550 ml nước dùng cá (cho mỗi 1 kg cá tôm chính) vào nồi cốt rượu nghệ tây, nêm muối tiêu vừa ăn và đun sôi. Thả cồi sò điệp vào trước 2-3 phút, tiếp theo rót rượu mùi hồi rồi thả cá bơn, cá mú và tôm bóc vỏ. Sau 4 phút, thả cá hồng và vẹm xanh vào sau cùng, đậy kín vung nấu thêm 3-5 phút cho hải sản vừa chín tới.',
+            cue: 'Dấu hiệu: Thịt cá trắng đục tách thớ mọng nước, tôm cong hồng tươi, toàn bộ vỏ vẹm mở bung hoàn toàn.',
+            warn: 'Lưu ý: Bất kỳ con vẹm nào không tự mở vỏ sau khi nấu chín đều là vẹm đã chết trước đó, phải loại bỏ ngay.'
+          },
+          {
+            title: 'Giai đoạn 4: Hoàn thiện & Trình bày chuẩn Marseille',
+            badges: ['❄️ Không nhiệt', '⏱️ 3 phút'],
+            desc: 'Tắt bếp ngay khi hải sản vừa chín tới để tránh khô bở. Chia đều cá, tôm, cồi sò điệp và vẹm xanh vào các đĩa súp lòng sâu, chan ngập nước súp vàng cam nóng hổi lên trên. Trang trí bằng lá non của củ thì là Tây. Phết dày sốt tỏi nghệ tây lên các lát bánh mì nướng giòn và đặt gác lên thành đĩa súp khi thưởng thức.',
+            cue: 'Dấu hiệu: Đĩa súp nóng bốc khói, nước dùng vàng cam sóng sánh ánh dầu quyện hương hồi và nghệ tây.',
+            warn: 'Lưu ý: Phần nước dùng cá còn dư có thể để nguội hoàn toàn và cấp đông dùng dần trong tối đa 3 tháng.'
+          }
+        ],
+        notes: [
+          {
+            title: 'Nguyên tắc thả hải sản theo phân tầng độ chín',
+            body: 'Mỗi loại hải sản có thời gian chín khác nhau: cồi sò điệp dày nên vào nồi đầu tiên, tiếp đến là cá bơn, cá mú và tôm thịt chắc, sau cùng mới là cá hồng thịt mỏng và vẹm xanh. Tuân thủ đúng nhịp thả giúp hải sản chín đồng đều, ngọt mọng mà không bị bở nát.'
+          },
+          {
+            title: 'Cách làm sánh nước súp và bảo quản đúng chuẩn',
+            body: 'Nước súp truyền thống có độ sánh tự nhiên từ ruột bánh mì trong sốt tỏi nghệ tây hòa tan khi ăn, nhưng nếu thích súp đặc hơn có thể khuấy thêm 1 thìa nhỏ bột bắp hòa nước lạnh ở cuối bước 3. Khi hâm nóng súp thừa chỉ đun lửa nhỏ để cá không bị khô.'
+          },
+          {
+            title: 'Mẹo thay thế nguyên liệu linh hoạt',
+            body: 'Nếu không có nhụy hoa nghệ tây có thể thay bằng tinh bột nghệ để tạo sắc vàng đặc trưng. Có thể thay thế các loại cá trong công thức bằng bất kỳ loại cá biển thịt trắng chắc nào như cá chẽm, cá tuyết hoặc cá thu ảo.'
+          }
+        ]
+      },
+      ru: {
+        title: 'Рыбный суп Буйабес и соус Руй с шафраном',
+        printBtn: '🖨️ Печать',
+        sliderLabel: 'ОБЩИЙ ВЕС ФИЛЕ РЫБЫ И КРЕВЕТОК ДЛЯ СУПА',
+        resetBtn: 'Сбросить пропорции',
+        tableTitle: 'Технологическая матрица ингредиентов',
+        tableHint: '(Потяните мышью/пальцем любое число для корректировки по вкусу)',
+        copyBtn: '📋 Список продуктов',
+        colIng: 'Ингредиент',
+        colQty: 'Количество',
+        colPrep: 'Подготовка и техника нарезки',
+        stepsHeading: 'Пошаговая технология приготовления (4 этапа)',
+        notesHeading: 'Технические примечания и советы шефа',
+        copiedMsg: '✅ Список ингредиентов скопирован!',
+        modalTitle: 'Печать или сохранение в PDF',
+        modalDesc: 'Если встроенный браузер блокирует печать, откройте страницу в Safari/Chrome или нажмите Печать.',
+        modalClose: 'Закрыть',
+        modalConfirm: '🖨️ Печатать',
+        steps: [
+          {
+            title: 'Этап 1: Подготовка и варка рыбного бульона',
+            badges: ['🔥🔥🔥 Сильный огонь -> 🔥 Слабый огонь', '⏱️ 45-60 мин', '🍲 Без крышки'],
+            desc: 'Разогрейте оливковое масло в большой кастрюле на среднем огне и пассеруйте нарезанный лук 5 минут. Добавьте промытые рыбные кости, панцири креветок, морковь, сельдерей, порей, фенхель, тимьян, целые зубчики чеснока и консервированные томаты. Залейте водой на 5 см выше продуктов, доведите до кипения и томите на слабом огне 45-60 минут. Процедите через мелкое сито.',
+            cue: 'Признак: Бульон прозрачный янтарный, с чистым сладковатым ароматом морепродуктов и трав.',
+            warn: 'Важно: Не солите и не перчите бульон при варке и не варите дольше 60 минут во избежание горечи от костей.'
+          },
+          {
+            title: 'Этап 2: Приготовление соуса Руй и упаривание вина',
+            badges: ['🔥🔥🔥 Сильный огонь', '⏱️ 10-12 мин', '🍲 Без крышки'],
+            desc: 'Взбейте в блендере желтки, дижонскую горчицу, шафран и чеснок, вливая оливковое масло тонкой струйкой до густоты майонеза. Добавьте очищенный печеный перец, хлебный мякиш, острую пасту, соль и перец, пробейте до гладкости. В чугунной кастрюле обжарьте лук, добавьте фенхель и порей, всыпьте шафран, влейте белое вино и уварите на 3/4 объема.',
+            cue: 'Признак: Соус Руй густой ржаво-оранжевого оттенка, винная основа в кастрюле стала ярко-золотистой.',
+            warn: 'Важно: Упаривание вина с шафраном полностью удаляет резкость алкоголя и раскрывает аромат пряности.'
+          },
+          {
+            title: 'Этап 3: Сборка супа и поэтапное припускание морепродуктов',
+            badges: ['🔥🔥 Средний огонь', '⏱️ 10 мин', '🥘 Под плотной крышкой (финальные 3-5 мин)'],
+            desc: 'Влейте в винно-шафрановую основу около 550 мл рыбного бульона (на 1 кг рыбы и креветок), добавьте свежие томаты конкассе, рубленый чеснок, соль и перец, доведите до кипения. Опустите гребешки на 2-3 минуты, затем влейте анисовый ликер и добавьте палтус, групер и креветки. Через 4 минуты заложите нежного луциана и мидии, накройте крышкой на 3-5 минут.',
+            cue: 'Признак: Рыба стала матовой и сочной, креветки порозовели, все створки мидий полностью раскрылись.',
+            warn: 'Важно: Нераскрывшиеся после варки мидии были мертвы до готовки, их необходимо сразу выбросить.'
+          },
+          {
+            title: 'Этап 4: Подача по-марсельски',
+            badges: ['❄️ Без нагрева', '⏱️ 3 мин'],
+            desc: 'Сразу снимите кастрюлю с огня. Разложите рыбу, креветки, гребешки и мидии по глубоким тарелкам и залейте горячим золотистым бульоном. Украсьте зеленью фенхеля. Подавайте с хрустящими гренками, щедро намазанными чесночно-шафрановым соусом Руй.',
+            cue: 'Признак: Горячий ароматный суп с золотисто-оранжевым бульоном, нотами шафрана, аниса и чеснока.',
+            warn: 'Важно: Оставшийся рыбный бульон полностью остудите и заморозьте в порционных контейнерах на срок до 3 месяцев.'
+          }
+        ],
+        notes: [
+          {
+            title: 'Последовательность закладки морепродуктов',
+            body: 'Крупные гребешки готовятся дольше всего и идут первыми, затем плотное филе палтуса, групера и креветки, а нежный красный луциан и мидии закладываются в самом конце. Это гарантирует сочность каждого кусочка.'
+          },
+          {
+            title: 'Регулировка густоты и разогрев',
+            body: 'Традиционно суп загущается за счет хлебного мякиша из соуса Руй при еде, но при желании можно добавить немного разведенного кукурузного крахмала в конце 3 этапа. Разогревайте готовый суп только на слабом огне, чтобы не пересушить рыбу.'
+          },
+          {
+            title: 'Взаимозаменяемость ингредиентов',
+            body: 'При отсутствии шафрана используйте куркуму для цвета. Палтус и групер легко заменяются любой плотной белой морской рыбой, такой как сибас, треска или дорадо.'
+          }
+        ]
+      }
+    };
+
+    const presetValues = [0.5, 1.0, 1.8, 3.0, 5.0, 10.0];
+
+    function renderPresets() {
+      const container = document.getElementById('presetsContainer');
+      container.innerHTML = presetValues.map(val => `
+        <button class="preset-btn ${Math.abs(masterKg - val) < 0.01 ? 'active' : ''}" onclick="setMasterKg(${val})">${val.toFixed(1)} kg</button>
+      `).join('');
+    }
+
+    function setMasterKg(val) {
+      masterKg = Math.max(0.5, Math.min(15.0, +val.toFixed(1)));
+      document.getElementById('kgSlider').value = masterKg;
+      document.getElementById('kgDisplay').textContent = masterKg.toFixed(1);
+      initAmounts();
+      renderPresets();
+      renderIngredients();
+    }
+
+    function resetRecipe() {
+      setMasterKg(1.0);
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('btnVi').classList.toggle('active', lang === 'vi');
+      document.getElementById('btnRu').classList.toggle('active', lang === 'ru');
+      const t = uiText[lang];
+      document.getElementById('appTitle').textContent = t.title;
+      document.getElementById('btnPrint').textContent = t.printBtn;
+      document.getElementById('sliderLabel').textContent = t.sliderLabel;
+      document.getElementById('btnReset').textContent = t.resetBtn;
+      document.getElementById('tableTitle').textContent = t.tableTitle;
+      document.getElementById('tableHint').textContent = t.tableHint;
+      document.getElementById('btnCopy').textContent = t.copyBtn;
+      document.getElementById('colIng').textContent = t.colIng;
+      document.getElementById('colQty').textContent = t.colQty;
+      document.getElementById('colPrep').textContent = t.colPrep;
+      document.getElementById('stepsHeading').textContent = t.stepsHeading;
+      document.getElementById('notesHeading').textContent = t.notesHeading;
+      document.getElementById('modalTitle').textContent = t.modalTitle;
+      document.getElementById('modalDesc').textContent = t.modalDesc;
+      document.getElementById('modalClose').textContent = t.modalClose;
+      document.getElementById('modalConfirm').textContent = t.modalConfirm;
+      renderIngredients();
+      renderSteps();
+      renderNotes();
+    }
+
+    function renderIngredients() {
+      const body = document.getElementById('ingredientsBody');
+      body.innerHTML = recipeData.map(item => {
+        const info = item[currentLang];
+        const val = currentAmounts[item.id];
+        return `
+          <div class="grid-row">
+            <div>
+              <div class="ing-name">${info.name}</div>
+              <span class="ing-group">${info.group}</span>
+            </div>
+            <div class="qty-cell">
+              <div class="scrub-box" data-id="${item.id}">${val.toFixed(item.dec)}</div>
+              <span class="qty-unit">${item.unit}</span>
+            </div>
+            <div class="prep-cell">${info.prep}</div>
+          </div>
+        `;
+      }).join('');
+      attachScrubEvents();
+    }
+
+    function renderSteps() {
+      const grid = document.getElementById('stepsGrid');
+      const t = uiText[currentLang];
+      const cueLabel = currentLang === 'vi' ? '👁️ Dấu hiệu: ' : '👁️ Признак: ';
+      const warnLabel = currentLang === 'vi' ? '⚠️ Lưu ý: ' : '⚠️ Важно: ';
+      grid.innerHTML = t.steps.map(s => `
+        <div class="step-item">
+          <div class="step-title">${s.title}</div>
+          <div class="badges-row">
+            ${s.badges.map(b => `<span class="badge">${b}</span>`).join('')}
+          </div>
+          <div class="step-desc">${s.desc}</div>
+          <div class="step-cue">${cueLabel}${s.cue.replace(/^.*?:\s*/, '')}</div>
+          <div class="step-warn">${warnLabel}${s.warn.replace(/^.*?:\s*/, '')}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderNotes() {
+      const list = document.getElementById('notesList');
+      const t = uiText[currentLang];
+      list.innerHTML = t.notes.map(n => `
+        <div class="note-item">
+          <div class="note-title">${n.title}</div>
+          <div>${n.body}</div>
+        </div>
+      `).join('');
+    }
+
+    // Scrubbing logic (Mouse & Touch)
+    function attachScrubEvents() {
+      document.querySelectorAll('.scrub-box').forEach(box => {
+        let startY = 0;
+        let startVal = 0;
+        const id = box.dataset.id;
+        const item = recipeData.find(x => x.id === id);
+
+        const onStart = (clientY) => {
+          startY = clientY;
+          startVal = currentAmounts[id];
+          box.classList.add('active');
+        };
+
+        const onMove = (clientY) => {
+          const deltaY = startY - clientY;
+          const stepsMoved = Math.round(deltaY / 6);
+          let nextVal = +(startVal + stepsMoved * item.step).toFixed(item.dec);
+          nextVal = Math.max(0, nextVal);
+          currentAmounts[id] = nextVal;
+          box.textContent = nextVal.toFixed(item.dec);
+        };
+
+        const onEnd = () => {
+          box.classList.remove('active');
+          window.removeEventListener('mousemove', mouseMoveHandler);
+          window.removeEventListener('mouseup', mouseUpHandler);
+          window.removeEventListener('touchmove', touchMoveHandler);
+          window.removeEventListener('touchend', touchEndHandler);
+        };
+
+        const mouseMoveHandler = (e) => onMove(e.clientY);
+        const mouseUpHandler = () => onEnd();
+        const touchMoveHandler = (e) => {
+          if (e.touches.length) {
+            e.preventDefault();
+            onMove(e.touches[0].clientY);
+          }
+        };
+        const touchEndHandler = () => onEnd();
+
+        box.addEventListener('mousedown', (e) => {
+          e.preventDefault();
+          onStart(e.clientY);
+          window.addEventListener('mousemove', mouseMoveHandler);
+          window.addEventListener('mouseup', mouseUpHandler);
+        });
+
+        box.addEventListener('touchstart', (e) => {
+          if (e.touches.length) {
+            onStart(e.touches[0].clientY);
+            window.addEventListener('touchmove', touchMoveHandler, { passive: false });
+            window.addEventListener('touchend', touchEndHandler);
+          }
+        }, { passive: true });
+      });
+    }
+
+    document.getElementById('kgSlider').addEventListener('input', (e) => {
+      setMasterKg(parseFloat(e.target.value));
+    });
+
+    // Copy to clipboard with fallback for Zalo/Messenger WebView
+    function copyIngredients() {
+      const t = uiText[currentLang];
+      const header = `${t.title} (${masterKg.toFixed(1)} kg)
+` + '-'.repeat(28) + '
+';
+      const lines = recipeData.map(item => {
+        const name = item[currentLang].name;
+        const val = currentAmounts[item.id].toFixed(item.dec);
+        return `• ${name}: ${val} ${item.unit}`;
+      }).join('
+');
+      const fullText = header + lines;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(fullText).then(() => showToast(t.copiedMsg)).catch(() => fallbackCopy(fullText));
+      } else {
+        fallbackCopy(fullText);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(uiText[currentLang].copiedMsg);
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    // Print handling
+    function handlePrint() {
+      const isMobile = /Android|iPhone|iPad|iPod|Zalo|FBAN|FBAV/i.test(navigator.userAgent);
+      if (isMobile) {
+        document.getElementById('printModal').classList.add('open');
+      } else {
+        window.print();
+      }
+    }
+    function closeModal() {
+      document.getElementById('printModal').classList.remove('open');
+    }
+    function executePrint() {
+      closeModal();
+      setTimeout(() => window.print(), 150);
+    }
+
+    // Init
+    renderPresets();
+    renderIngredients();
+    renderSteps();
+    renderNotes();
+  </script>
+</body>
+</html>
