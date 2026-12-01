@@ -1,943 +1,927 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="vi">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2775.2">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Công thức và quy trình làm Thịt Kho Đông Pha (Dongpo Pork)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 16px 12px 48px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Card */
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .header {
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .controls-top {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .lang-group {
+      display: flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lang-btn.active {
+      background: #ffffff;
+      color: #2563eb;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    .btn-print {
+      border: none;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-print:hover { opacity: 0.9; }
+
+    /* Master Slider Panel */
+    .slider-panel {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 24px;
+      border-radius: 16px;
+    }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .slider-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kg-display {
+      font-size: 40px;
+      font-weight: 900;
+      color: #fbbf24;
+      font-family: monospace;
+      line-height: 1;
+    }
+    .kg-unit {
+      font-size: 18px;
+      color: #e2e8f0;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    input[type="range"] {
+      width: 100%;
+      margin: 18px 0 12px;
+      height: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      accent-color: #f59e0b;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .preset-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .preset-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-family: monospace;
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 800;
+    }
+    .reset-link {
+      background: none;
+      border: none;
+      color: #93c5fd;
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Ingredients Div Grid */
+    .table-head-bar {
+      padding: 16px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .table-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .table-title-main {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .table-title-hint {
+      font-size: 14px;
+      font-weight: 400;
+      font-style: italic;
+      color: #475569;
+    }
+    .btn-copy {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-copy:hover { background: #1d4ed8; }
+
+    .div-grid-header, .div-grid-row {
+      display: grid;
+      grid-template-columns: 2.2fr 1.2fr 2.4fr;
+      align-items: center;
+      padding: 12px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      gap: 10px;
+    }
+    .div-grid-header {
+      background: #f1f5f9;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #64748b;
+      letter-spacing: 0.03em;
+    }
+    .div-grid-row:last-child { border-bottom: none; }
+    .div-grid-row:hover { background: #f8fafc; }
+
+    @media (max-width: 640px) {
+      .div-grid-header, .div-grid-row {
+        grid-template-columns: 1.6fr 1.1fr;
+        padding: 12px 14px;
+      }
+      .col-prep {
+        grid-column: 1 / -1;
+        font-size: 12px;
+        color: #64748b;
+        padding-top: 2px;
+      }
+    }
+
+    .ing-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .ing-tag {
+      display: inline-block;
+      font-size: 11px;
+      background: #f1f5f9;
+      color: #64748b;
+      padding: 1px 7px;
+      border-radius: 5px;
+      margin-top: 3px;
+    }
+    .val-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .scrub-box {
+      min-width: 76px;
+      text-align: center;
+      padding: 6px 10px;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: #2563eb;
+      cursor: ns-resize;
+      user-select: none;
+      touch-action: none;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .scrub-box:hover {
+      border-color: #2563eb;
+      background: #dbeafe;
+    }
+    .scrub-box.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+      transform: scale(1.06);
+    }
+    .unit-txt {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      width: 26px;
+    }
+    .prep-txt {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    /* 4 Stages Section */
+    .section-box { padding: 20px; }
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    .step-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .step-item h3 {
+      font-size: 12px;
+      font-weight: 800;
+      color: #2563eb;
+      text-transform: uppercase;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 8px;
+    }
+    .tech-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+    }
+    .step-desc {
+      font-size: 13px;
+      color: #334155;
+    }
+    .cue-line {
+      font-size: 12px;
+      color: #0f766e;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .warn-line {
+      font-size: 12px;
+      color: #b45309;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Notes List */
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .note-item {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .note-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400e;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* Mobile Print Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    }
+    .modal-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .modal-card p {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 16px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .btn-sec {
+      background: #f1f5f9;
+      color: #334155;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; }
+      .slider-panel { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
   </style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="vi"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Công thức và quy trình làm Thịt Kho Đông Pha (Dongpo Pork)&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>* { box-sizing: border-box; margin: 0; padding: 0; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #f1f5f9;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #1e293b;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 16px 12px 48px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.5;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.wrap {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 960px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Card */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #e2e8f0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overflow: hidden;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Header */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.header {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 20px 24px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.header h1 {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 800;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #0f172a;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.controls-top {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.lang-group {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #f1f5f9;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.lang-btn {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: transparent;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 6px 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #64748b;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 7px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: all 0.15s;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.lang-btn.active {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #2563eb;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn-print {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #0f172a;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn-print:hover { opacity: 0.9; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Master Slider Panel */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.slider-panel {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.slider-top {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: flex-end;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.slider-title {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 800;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #fbbf24;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.04em;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.kg-display {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 40px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 900;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #fbbf24;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: monospace;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.kg-unit {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 18px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #e2e8f0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-left: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>input[type="range"] {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 18px 0 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>accent-color: #f59e0b;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.presets {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding-top: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-top: 1px solid rgba(255, 255, 255, 0.15);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.preset-list {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.preset-btn {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(255, 255, 255, 0.14);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 5px 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 7px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: monospace;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.preset-btn.active {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #fbbf24;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #0f172a;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 800;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.reset-link {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #93c5fd;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: underline;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Ingredients Div Grid */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.table-head-bar {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 16px 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #f8fafc;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid #e2e8f0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.table-title-wrap {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: baseline;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.table-title-main {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 800;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #0f172a;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.table-title-hint {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 400;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-style: italic;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #475569;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn-copy {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #2563eb;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn-copy:hover { background: #1d4ed8; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.div-grid-header, .div-grid-row {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: 2.2fr 1.2fr 2.4fr;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid #e2e8f0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.div-grid-header {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #f1f5f9;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 11px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 800;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #64748b;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letter-spacing: 0.03em;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.div-grid-row:last-child { border-bottom: none; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.div-grid-row:hover { background: #f8fafc; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 640px) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.div-grid-header, .div-grid-row {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>grid-template-columns: 1.6fr 1.1fr;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>padding: 12px 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.col-prep {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>grid-column: 1 / -1;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>font-size: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>color: #64748b;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>padding-top: 2px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.ing-title {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #0f172a;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.ing-tag {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 11px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #f1f5f9;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #64748b;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 1px 7px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 5px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 3px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.val-cell {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.scrub-box {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>min-width: 76px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 6px 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #eff6ff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1.5px solid #bfdbfe;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: monospace;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 800;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #2563eb;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: ns-resize;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>user-select: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>touch-action: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.1s, background 0.15s;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.scrub-box:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-color: #2563eb;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #dbeafe;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.scrub-box.active {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #2563eb;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-color: #2563eb;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: scale(1.06);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.unit-txt {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 13px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #64748b;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 26px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.prep-txt {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 13px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #475569;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* 4 Stages Section */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.section-box { padding: 20px; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.section-title {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 800;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #0f172a;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.steps-grid {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(2, 1fr);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 720px) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.steps-grid { grid-template-columns: 1fr; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.step-item {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #f8fafc;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #e2e8f0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 14px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.step-item h3 {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 800;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #2563eb;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.badge-row {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 6px 0 8px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.tech-badge {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 11px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 2px 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #cbd5e1;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #334155;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.step-desc {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 13px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #334155;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.cue-line {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #0f766e;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.warn-line {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #b45309;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Notes List */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.notes-list {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.note-item {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #fffbeb;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-left: 4px solid #f59e0b;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 0 10px 10px 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 13px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #334155;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.note-title {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #92400e;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-transform: uppercase;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Mobile Print Modal */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.modal-backdrop {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>inset: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(15, 23, 42, 0.6);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>z-index: 999;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.modal-backdrop.open { display: flex; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.modal-card {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 400px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.modal-card h3 {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 800;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #0f172a;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.modal-card p {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 13px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #475569;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.modal-actions {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: flex-end;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn-sec {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #f1f5f9;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #334155;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>@media print {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.no-print { display: none !important; }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>body { background: #ffffff; padding: 0; }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.card { box-shadow: none; border: 1px solid #cbd5e1; }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.slider-panel { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;div class="wrap"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- HEADER --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card header"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1 id="uiTitle"&gt;Công thức và quy trình làm Thịt Kho Đông Pha&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="controls-top no-print"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="lang-group"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="lang-btn active" id="btn-vi" onclick="setLang('vi')"&gt;VI&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="lang-btn" id="btn-ru" onclick="setLang('ru')"&gt;RU&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn-print" id="uiPrintBtn" onclick="handlePrint()"&gt;🖨️ In phiếu&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- MASTER SLIDER PANEL --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="slider-panel"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="slider-top"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="slider-title" id="uiSliderTitle"&gt;Khối lượng thịt ba chỉ lợn (Nguyên liệu gốc)&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="kg-display" id="kgDisplay"&gt;1.0&lt;/span&gt;&lt;span class="kg-unit"&gt;kg&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="range" id="masterSlider" min="0.5" max="15.0" step="0.1" value="1.0"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="presets no-print"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="preset-list" id="presetList"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="reset-link" id="uiResetBtn" onclick="recalculateAll()"&gt;Đặt lại tỷ lệ gốc&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- INGREDIENTS TABLE --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="table-head-bar"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="table-title-wrap"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="table-title-main" id="uiTableTitle"&gt;Bảng định lượng nguyên liệu&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="table-title-hint" id="uiTableHint"&gt;(Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn-copy no-print" id="btnCopy" onclick="copyList()"&gt;📋 Danh sách nguyên liệu&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="div-grid-header"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="colIng"&gt;Nguyên liệu&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="text-align:center;" id="colQty"&gt;Định lượng&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="col-prep" id="colPrep"&gt;Quy cách sơ chế&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="ingTableBody"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- 4 STAGES --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card section-box"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title" id="uiStepsTitle"&gt;Quy trình thực hiện (4 giai đoạn)&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="steps-grid" id="stepsGrid"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- CHEF NOTES --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card section-box"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title" id="uiNotesTitle"&gt;Ghi chú &amp; Lưu ý quan trọng&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="notes-list" id="notesList"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p1">&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;!-- PRINT MODAL --&gt;</p>
-<p class="p1">&lt;div class="modal-backdrop no-print" id="printModal" onclick="closePrintModal(event)"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="modal-card" onclick="event.stopPropagation()"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h3 id="modalTitle"&gt;In hoặc Lưu PDF phiếu công thức&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p id="modalDesc"&gt;Nếu trình duyệt trên điện thoại chặn lệnh in tự động, bạn có thể nhấn nút bên dưới hoặc dùng tính năng Chia sẻ → In / Lưu PDF của trình duyệt.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal-actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn-sec" id="modalCloseBtn" onclick="document.getElementById('printModal').classList.remove('open')"&gt;Đóng&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn-copy" id="modalPrintBtn" onclick="triggerSystemPrint()"&gt;🖨️ Mở hộp thoại In&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p1">&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var lang = 'vi';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var meatKg = 1.0;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var currentItems = [];</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var scrubIdx = null;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var startY = 0;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var startVal = 0;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>var UI = {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>title: { vi: 'Công thức và quy trình làm Thịt Kho Đông Pha', ru: 'Рецепт и технология приготовления Свинины Дунпо' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>printBtn: { vi: '🖨️ In phiếu', ru: '🖨️ Печать' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>sliderTitle: { vi: 'Khối lượng thịt ba chỉ lợn (Nguyên liệu gốc)', ru: 'Вес свиной грудинки (Базовый ингредиент)' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>resetBtn: { vi: 'Đặt lại tỷ lệ gốc', ru: 'Сбросить ручные правки' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>tableTitle: { vi: 'Bảng định lượng nguyên liệu', ru: 'Таблица ингредиентов' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>tableHint: { vi: '(Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)', ru: '(Тяните числа вверх/вниз для настройки по вкусу)' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>copyBtn: { vi: '📋 Danh sách nguyên liệu', ru: '📋 Список ингредиентов' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>copiedBtn: { vi: '✅ Đã chép danh sách!', ru: '✅ Скопировано!' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>colIng: { vi: 'Nguyên liệu', ru: 'Ингредиент' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>colQty: { vi: 'Định lượng', ru: 'Количество' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>colPrep: { vi: 'Quy cách sơ chế', ru: 'Способ подготовки' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>stepsTitle: { vi: 'Quy trình thực hiện (4 giai đoạn)', ru: 'Пошаговая технология (4 этапа)' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>notesTitle: { vi: 'Ghi chú &amp; Lưu ý quan trọng', ru: 'Важные примечания и советы шефа' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>modalTitle: { vi: 'In hoặc Lưu PDF phiếu công thức', ru: 'Печать или сохранение в PDF' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>modalDesc: { vi: 'Nhấn nút bên dưới để mở trình in của thiết bị (hoặc chọn Chia sẻ → In / Lưu PDF trong trình duyệt).', ru: 'Нажмите кнопку ниже для печати или сохранения документа в PDF.' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>modalClose: { vi: 'Đóng', ru: 'Закрыть' },</p>
-<p class="p1"><span class="Apple-converted-space">    </span>modalPrint: { vi: '🖨️ Mở hộp thoại In', ru: '🖨️ Печать' }</p>
-<p class="p1"><span class="Apple-converted-space">  </span>};</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>var ITEMS_DATA = [</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>group: { vi: 'Sơ chế &amp; Khử mùi', ru: 'Подготовка и бланширование' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>name: { vi: 'Hành lá tươi (lót đáy &amp; chần thịt)', ru: 'Зеленый лук (для дна и варки)' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>perKg: 100, step: 10, dec: 0, unit: 'g',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>prep: { vi: 'Rửa sạch để nguyên cây dài, chia đôi: một nửa chần thịt, một nửa lót kín đáy nồi chống cháy', ru: 'Промыть целыми стеблями: половину для варки, половину выстелить на дно кастрюли' }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>group: { vi: 'Sơ chế &amp; Khử mùi', ru: 'Подготовка и бланширование' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>name: { vi: 'Gừng tươi thái lát dày', ru: 'Свежий имбирь ломтиками' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>perKg: 50, step: 5, dec: 0, unit: 'g',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>prep: { vi: 'Cạo vỏ, thái lát dày 3–4 mm, chia đôi cho bước chần và bước xếp lót đáy nồi', ru: 'Очистить, нарезать ломтиками 3–4 мм для бланширования и укладки на дно' }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>group: { vi: 'Sơ chế &amp; Khử mùi', ru: 'Подготовка и бланширование' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>name: { vi: 'Rượu nấu ăn (chần khử mùi)', ru: 'Кулинарное вино (для бланширования)' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>perKg: 30, step: 5, dec: 0, unit: 'ml',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>prep: { vi: 'Đổ vào nồi nước lạnh ngay từ đầu khi luộc sơ nguyên tảng ba chỉ', ru: 'Добавить в холодную воду при первичном отваривании грудинки' }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>group: { vi: 'Nước sốt kho cốt lõi', ru: 'Основа соуса для тушения' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>name: { vi: 'Rượu Thiệu Hưng (Shaoxing)', ru: 'Шаосинское желтое вино' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>perKg: 350, step: 25, dec: 0, unit: 'ml',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>prep: { vi: 'Dùng rượu Thiệu Hưng ủ lâu năm tạo hương thơm nồng đặc trưng của Đông Pha Hàng Châu', ru: 'Выдержанное вино Шаосин для классического глубокого аромата Дунпо' }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>group: { vi: 'Nước sốt kho cốt lõi', ru: 'Основа соуса для тушения' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>name: { vi: 'Xì dầu nhạt (Nước tương)', ru: 'Светлый соевый соус' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>perKg: 80, step: 5, dec: 0, unit: 'ml',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>prep: { vi: 'Tạo vị mặn thanh và hương đậu nành lên men tự nhiên', ru: 'Для чистого соленого вкуса и аромата умами' }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>group: { vi: 'Nước sốt kho cốt lõi', ru: 'Основа соуса для тушения' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>name: { vi: 'Hắc xì dầu (Nước tương đen)', ru: 'Темный соевый соус' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>perKg: 35, step: 5, dec: 0, unit: 'ml',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>prep: { vi: 'Tạo màu đỏ nâu hổ phách bóng bẩy cho lớp bì lợn', ru: 'Для насыщенного янтарно-красного глянца на свиной коже' }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>group: { vi: 'Nước sốt kho cốt lõi', ru: 'Основа соуса для тушения' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>name: { vi: 'Đường phèn tinh thể', ru: 'Леденцовый сахар' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>perKg: 65, step: 5, dec: 0, unit: 'g',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>prep: { vi: 'Đập nhỏ hạt, giúp tạo vị ngọt thanh và độ sánh óng ả khi cô sốt', ru: 'Расколоть на кусочки; дает мягкую сладость и карамельный блеск' }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>group: { vi: 'Nước sốt kho cốt lõi', ru: 'Основа соуса для тушения' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>name: { vi: 'Nước lọc nóng (hoặc nước luộc thịt)', ru: 'Горячая вода (или бульон)' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>perKg: 300, step: 25, dec: 0, unit: 'ml',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>prep: { vi: 'Bổ sung đủ lượng lỏng ngập 2/3 khối thịt trong nồi đất', ru: 'Залить так, чтобы жидкость покрывала 2/3 высоты кусков мяса' }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>group: { vi: 'Thảo mộc tạo hương', ru: 'Ароматические специи' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>name: { vi: 'Hoa hồi (Đại hồi)', ru: 'Бадьян (звездчатый анис)' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>perKg: 3, step: 0.5, dec: 1, unit: 'g',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>prep: { vi: 'Khoảng 2–3 cánh nguyên vẹn, rửa sạch bụi', ru: 'Около 2–3 целых звездочек, ополоснуть водой' }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>group: { vi: 'Thảo mộc tạo hương', ru: 'Ароматические специи' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>name: { vi: 'Quế thanh (Quế chi)', ru: 'Корица (палочка)' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>perKg: 4, step: 1, dec: 0, unit: 'g',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>prep: { vi: '1 mảnh vỏ quế nhỏ dài khoảng 3–4 cm', ru: 'Небольшой кусочек коры длиной 3–4 см' }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>group: { vi: 'Thảo mộc tạo hương', ru: 'Ароматические специи' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>name: { vi: 'Lá nguyệt quế khô', ru: 'Лавровый лист сухой' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>perKg: 1.5, step: 0.5, dec: 1, unit: 'g',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>prep: { vi: '2 lá nguyên vẹn, không vò nát để tránh vị đắng', ru: '2 целых листа, не ломать во избежание горечи' }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>group: { vi: 'Gia vị cân bằng &amp; Rau kèm', ru: 'Баланс вкуса и гарнир' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>name: { vi: 'Muối biển tinh khiết', ru: 'Морская соль' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>perKg: 4, step: 1, dec: 0, unit: 'g',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>prep: { vi: 'Nêm chỉnh cuối cùng để khóa vị đậm đà của cốt sốt', ru: 'Для финальной балансировки солености соуса' }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>group: { vi: 'Gia vị cân bằng &amp; Rau kèm', ru: 'Баланс вкуса и гарнир' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>name: { vi: 'Rau cải chíp (Bok Choy)', ru: 'Капуста Пак-чой (Бок-чой)' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>perKg: 250, step: 25, dec: 0, unit: 'g',</p>
-<p class="p1"><span class="Apple-converted-space">      </span>prep: { vi: 'Chẻ đôi dọc, chần nước sôi có pha chút muối &amp; dầu ăn để bày viền đĩa', ru: 'Разрезать пополам, бланшировать в подсоленной воде с маслом для подачи' }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>var STEPS_DATA = [</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>title: { vi: 'Giai đoạn 1: Xử lý bì &amp; Chần định hình', ru: 'Этап 1: Обработка кожи и бланширование' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>badges: [</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{ vi: '🔥🔥🔥 Lửa lớn', ru: '🔥🔥🔥 Сильный огонь' },</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{ vi: '⏱️ 25 phút', ru: '⏱️ 25 мин' },</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{ vi: '🍲 Mở vung', ru: '🍲 Без крышки' }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>],</p>
-<p class="p1"><span class="Apple-converted-space">      </span>desc: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>vi: 'Khò cháy xém nhẹ mặt bì lợn trên chảo gang khô hoặc đèn khò để khử lông và mùi hôi, cạo rửa sạch. Đặt nguyên tảng ba chỉ vào nồi nước lạnh cùng một nửa hành lá, gừng và 30 ml rượu nấu ăn. Đun sôi bùng, hớt sạch bọt rồi luộc 15–20 phút cho thịt săn định hình. Vớt ra để nguội bớt và thái khối vuông chuẩn 5 × 5 cm.',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>ru: 'Опалить свиную кожу на сухой сковороде или горелкой, тщательно поскоблить и промыть. Положить целый кусок грудинки в холодную воду с половиной лука, имбиря и 30 мл вина. Довести до кипения, снять пену и варить 15–20 мин. Остудить и нарезать ровными кубами 5 × 5 см.'</p>
-<p class="p1"><span class="Apple-converted-space">      </span>},</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cue: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>vi: '👁️ Dấu hiệu: Bì lợn vàng sém nhẹ, khối thịt vuông vức sắc cạnh, thớ thịt săn chắc không bị xô lệch.',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>ru: '👁️ Признак: Кожа слегка подрумянена, куски держат строгую квадратную форму.'</p>
-<p class="p1"><span class="Apple-converted-space">      </span>},</p>
-<p class="p1"><span class="Apple-converted-space">      </span>warn: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>vi: '⚠️ Lưu ý: Bắt buộc thái vuông sau khi đã chần chín sơ để miếng thịt không bị co rút biến dạng.',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>ru: '⚠️ Внимание: Нарезайте мясо на квадраты строго после бланширования, чтобы куски не деформировались.'</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>title: { vi: 'Giai đoạn 2: Áp chảo &amp; Lót nền nồi đất', ru: 'Этап 2: Обжарка и закладка в горшок' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>badges: [</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{ vi: '🔥🔥 Lửa vừa', ru: '🔥🔥 Средний огонь' },</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{ vi: '⏱️ 10 phút', ru: '⏱️ 10 мин' },</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{ vi: '🍲 Mở vung', ru: '🍲 Без крышки' }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>],</p>
-<p class="p1"><span class="Apple-converted-space">      </span>desc: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>vi: 'Áp chảo sơ các mặt thịt (đặc biệt là mặt bì) trên chảo không dính trong 2–3 phút cho tiết bớt mỡ thừa và bì săn bóng (có thể buộc dây lạt chữ thập quanh từng miếng). Lót kín phần hành lá và gừng lát còn lại xuống đáy nồi đất, xếp khít các khối thịt úp mặt bì xuống dưới.',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>ru: 'Слегка обжарить куски мяса (особенно стороной кожи) на сухой сковороде 2–3 мин для вытапливания лишнего жира (при желании перевязать кулинарным шпагатом). Выстелить дно глиняного горшка оставшимся луком и имбирем, плотно уложить мясо кожей вниз.'</p>
-<p class="p1"><span class="Apple-converted-space">      </span>},</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cue: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>vi: '👁️ Dấu hiệu: Mặt bì hơi phồng rộp nhẹ và vàng óng; đáy nồi được phủ kín thảm hành gừng không hở đáy.',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>ru: '👁️ Признак: Кожа слегка подрумянена; дно горшка полностью защищено подушкой из лука и имбиря.'</p>
-<p class="p1"><span class="Apple-converted-space">      </span>},</p>
-<p class="p1"><span class="Apple-converted-space">      </span>warn: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>vi: '⚠️ Lưu ý: Lớp hành gừng lót đáy đóng vai trò cách nhiệt, tuyệt đối không để mặt bì chạm trực tiếp đáy nồi.',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>ru: '⚠️ Внимание: Подушка из лука и имбиря защищает кожу от пригорания ко дну горшка.'</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>title: { vi: 'Giai đoạn 3: Kho om rượu Thiệu Hưng', ru: 'Этап 3: Медленное томление в вине Шаосин' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>badges: [</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{ vi: '🕯️ Lửa âm ỉ', ru: '🕯️ Минимальный огонь' },</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{ vi: '⏱️ 90 phút', ru: '⏱️ 90 мин' },</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{ vi: '🥘 Đậy kín vung', ru: '🥘 Под крышкой' }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>],</p>
-<p class="p1"><span class="Apple-converted-space">      </span>desc: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>vi: 'Cho đường phèn, hoa hồi, quế, lá nguyệt quế lên trên. Đổ toàn bộ rượu Thiệu Hưng, xì dầu nhạt, hắc xì dầu và nước nóng vào nồi. Đun lửa lớn cho sôi bùng 2 phút rồi hạ về mức lửa nhỏ nhất (li ti), đậy kín vung om trong 60 phút. Mở vung, nhẹ nhàng lật ngửa mặt bì lên trên và om tiếp 30 phút nữa.',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>ru: 'Добавить леденцовый сахар, бадьян, корицу и лавровый лист. Влить вино Шаосин, оба вида соевого соуса и горячую воду. Довести до кипения на сильном огне, затем убавить до минимума и томить под крышкой 60 мин. Аккуратно перевернуть куски кожей вверх и томить еще 30 мин.'</p>
-<p class="p1"><span class="Apple-converted-space">      </span>},</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cue: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>vi: '👁️ Dấu hiệu: Nước kho sôi lăn tăn nhẹ nhàng, hương rượu và thảo mộc tỏa thơm nồng, thịt bắt đầu chuyển màu nâu đỏ.',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>ru: '👁️ Признак: Едва заметное кипение, насыщенный винно-пряный аромат, мясо приобретает красно-коричневый оттенок.'</p>
-<p class="p1"><span class="Apple-converted-space">      </span>},</p>
-<p class="p1"><span class="Apple-converted-space">      </span>warn: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>vi: '⚠️ Lưu ý: Không dùng đũa chọc mạnh khi lật thịt vì kết cấu mỡ lúc này đã rất mềm dễ vỡ.',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>ru: '⚠️ Внимание: Переворачивайте куски широкой лопаткой максимально бережно, чтобы не повредить нежный слой жира.'</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>title: { vi: 'Giai đoạn 4: Hấp cách thủy &amp; Sánh sốt', ru: 'Этап 4: Приготовление на пару и глазировка' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>badges: [</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{ vi: '🔥🔥 Lửa vừa', ru: '🔥🔥 Средний огонь' },</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{ vi: '⏱️ 30 phút', ru: '⏱️ 30 мин' },</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{ vi: '🥘 Đậy kín vung', ru: '🥘 Под крышкой' }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>],</p>
-<p class="p1"><span class="Apple-converted-space">      </span>desc: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>vi: 'Chuyển các khối thịt (ngửa mặt bì lên trên) cùng phần nước sốt đã lọc bỏ xác gia vị vào thố sứ hoặc đĩa sâu lòng, đặt vào xửng hấp cách thủy trong 30 phút cho mỡ tan bớt độ ngấy. Chắt phần nước cốt ra chảo đun lửa vừa 3–5 phút cho sánh bóng rồi rưới đẫm lên mặt thịt, xếp kèm cải chíp chần.',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>ru: 'Переложить куски мяса кожей вверх вместе с процеженным соусом в глубокую пиалу и готовить на пару 30 мин для вытапливания лишнего жира. Слить соус в сотейник, уварить 3–5 мин до глянцевой густоты, полить мясо и подать с бланшированным пак-чоем.'</p>
-<p class="p1"><span class="Apple-converted-space">      </span>},</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cue: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>vi: '👁️ Dấu hiệu: Khối thịt rung rinh như thạch, bì đỏ nâu hổ phách bóng gương, dùng đũa xắn nhẹ là đứt ngọt.',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>ru: '👁️ Признак: Кусок дрожит как желе, кожа зеркально-янтарная, мясо легко разделяется палочками.'</p>
-<p class="p1"><span class="Apple-converted-space">      </span>},</p>
-<p class="p1"><span class="Apple-converted-space">      </span>warn: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>vi: '⚠️ Lưu ý: Bước hấp cách thủy cuối cùng là bí quyết giúp thịt Đông Pha béo mềm mà không hề ngấy.',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>ru: '⚠️ Внимание: Финальное пропаривание — главный секрет тающей текстуры без ощущения тяжести жира.'</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>var NOTES_DATA = [</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>title: { vi: 'Tiêu chuẩn chọn thịt ba chỉ (Ngũ hoa nhục)', ru: 'Выбор идеальной свиной грудинки' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>body: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>vi: 'Bắt buộc chọn phần ba chỉ rút sườn vuông vức, dày tối thiểu 4–5 cm, có đủ 5 tầng nạc – mỡ đan xen đều đặn và lớp bì mỏng phẳng. Tránh phần ba chỉ bụng dưới vì mỡ rời rạc, khi hầm lâu dễ bị tách lớp.',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>ru: 'Выбирайте ровный пласт грудинки толщиной 4–5 см с четким чередованием слоев мяса и сала и тонкой ровной кожей. Избегайте нижней брюшной части, так как она расслаивается при долгом томлении.'</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>title: { vi: 'Bí quyết khử mùi hôi bì lợn triệt để', ru: 'Секрет полного удаления запаха свиной кожи' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>body: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>vi: 'Áp mặt bì trực tiếp xuống chảo gang khô đang nóng già trong 1–2 phút cho đến khi bề mặt hơi xém vàng và bốc khói nhẹ, sau đó dùng dao cạo sạch lớp cháy sém dưới vòi nước. Bước này phá vỡ tuyến nhờn dưới da giúp món ăn thơm thanh tuyệt đối.',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>ru: 'Прижмите кусок кожей к раскаленной сухой сковороде на 1–2 минуты до легкого подпаливания, затем тщательно поскоблите ножом под водой. Это полностью нейтрализует специфический запах кожи.'</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>},</p>
-<p class="p1"><span class="Apple-converted-space">    </span>{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>title: { vi: 'Bảo quản &amp; Thưởng thức chuẩn vị Hàng Châu', ru: 'Хранение и классическая подача' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>body: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>vi: 'Thịt Đông Pha bảo quản trong hộp kín ở ngăn mát tủ lạnh được 3–4 ngày (để qua đêm lớp mỡ đông lại, có thể hớt bỏ bớt váng mỡ trắng trước khi hấp nóng lại 15 phút). Ăn ngon nhất kèm cơm trắng nóng hổi, bánh bao kẹp (Mantou) và trà Ô Long nóng.',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>ru: 'В герметичном контейнере в холодильнике хранится 3–4 дня (застывший белый жир сверху можно легко снять перед разогревом на пару в течение 15 мин). Подавать с горячим рисом, паровыми булочками мантоу и чаем улун.'</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>function getTxt(obj) {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if (!obj) return '';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>return obj[lang] || obj.vi;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>function fmt(val, dec) {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>return dec &gt; 0 ? val.toFixed(dec) : Math.round(val).toString();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>function setLang(newLang) {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>lang = newLang;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('btn-vi').classList.toggle('active', lang === 'vi');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>renderAll();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>function recalculateAll() {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>currentItems = ITEMS_DATA.map(function(item) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>group: item.group,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>name: item.name,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>perKg: item.perKg,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>step: item.step,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>dec: item.dec,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>unit: item.unit,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>prep: item.prep,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>val: item.perKg * meatKg</p>
-<p class="p1"><span class="Apple-converted-space">      </span>};</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>renderAll();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>function renderAll() {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('uiTitle').textContent = getTxt(UI.title);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('uiPrintBtn').textContent = getTxt(UI.printBtn);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('uiSliderTitle').textContent = getTxt(UI.sliderTitle);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('uiResetBtn').textContent = getTxt(UI.resetBtn);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('uiTableTitle').textContent = getTxt(UI.tableTitle);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('uiTableHint').textContent = getTxt(UI.tableHint);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('btnCopy').textContent = getTxt(UI.copyBtn);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('colIng').textContent = getTxt(UI.colIng);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('colQty').textContent = getTxt(UI.colQty);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('colPrep').textContent = getTxt(UI.colPrep);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('uiStepsTitle').textContent = getTxt(UI.stepsTitle);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('uiNotesTitle').textContent = getTxt(UI.notesTitle);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('modalTitle').textContent = getTxt(UI.modalTitle);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('modalDesc').textContent = getTxt(UI.modalDesc);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('modalCloseBtn').textContent = getTxt(UI.modalClose);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('modalPrintBtn').textContent = getTxt(UI.modalPrint);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('kgDisplay').textContent = meatKg.toFixed(1);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>var presets = [0.5, 1.0, 2.0, 3.0, 5.0];</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var presetsHtml = '';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>for (var i = 0; i &lt; presets.length; i++) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>var p = presets[i];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>var act = Math.abs(meatKg - p) &lt; 0.05 ? 'active' : '';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>presetsHtml += '&lt;button class="preset-btn ' + act + '" onclick="setKg(' + p + ')"&gt;' + p.toFixed(1) + ' kg&lt;/button&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('presetList').innerHTML = presetsHtml;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>var ingHtml = '';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>for (var j = 0; j &lt; currentItems.length; j++) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>var item = currentItems[j];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>ingHtml += '&lt;div class="div-grid-row"&gt;' +</p>
-<p class="p1"><span class="Apple-converted-space">                 </span>'&lt;div&gt;&lt;div class="ing-title"&gt;' + getTxt(item.name) + '&lt;/div&gt;&lt;span class="ing-tag"&gt;' + getTxt(item.group) + '&lt;/span&gt;&lt;/div&gt;' +</p>
-<p class="p1"><span class="Apple-converted-space">                 </span>'&lt;div class="val-cell"&gt;' +</p>
-<p class="p1"><span class="Apple-converted-space">                 </span>'&lt;div class="scrub-box" id="scrub-' + j + '" onmousedown="startScrub(event, ' + j + ')" ontouchstart="startScrub(event, ' + j + ')" onwheel="wheelScrub(event, ' + j + ')"&gt;' + fmt(item.val, item.dec) + '&lt;/div&gt;' +</p>
-<p class="p1"><span class="Apple-converted-space">                 </span>'&lt;span class="unit-txt"&gt;' + item.unit + '&lt;/span&gt;' +</p>
-<p class="p1"><span class="Apple-converted-space">                 </span>'&lt;/div&gt;' +</p>
-<p class="p1"><span class="Apple-converted-space">                 </span>'&lt;div class="col-prep prep-txt"&gt;' + getTxt(item.prep) + '&lt;/div&gt;' +</p>
-<p class="p1"><span class="Apple-converted-space">                 </span>'&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('ingTableBody').innerHTML = ingHtml;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>var stepsHtml = '';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>for (var k = 0; k &lt; STEPS_DATA.length; k++) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>var st = STEPS_DATA[k];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>var badgesHtml = '';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>for (var b = 0; b &lt; st.badges.length; b++) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>badgesHtml += '&lt;span class="tech-badge"&gt;' + getTxt(st.badges[b]) + '&lt;/span&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>stepsHtml += '&lt;div class="step-item"&gt;' +</p>
-<p class="p1"><span class="Apple-converted-space">                   </span>'&lt;h3&gt;' + getTxt(st.title) + '&lt;/h3&gt;' +</p>
-<p class="p1"><span class="Apple-converted-space">                   </span>'&lt;div class="badge-row"&gt;' + badgesHtml + '&lt;/div&gt;' +</p>
-<p class="p1"><span class="Apple-converted-space">                   </span>'&lt;p class="step-desc"&gt;' + getTxt(st.desc) + '&lt;/p&gt;' +</p>
-<p class="p1"><span class="Apple-converted-space">                   </span>'&lt;div class="cue-line"&gt;' + getTxt(st.cue) + '&lt;/div&gt;' +</p>
-<p class="p1"><span class="Apple-converted-space">                   </span>'&lt;div class="warn-line"&gt;' + getTxt(st.warn) + '&lt;/div&gt;' +</p>
-<p class="p1"><span class="Apple-converted-space">                   </span>'&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('stepsGrid').innerHTML = stepsHtml;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>var notesHtml = '';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>for (var n = 0; n &lt; NOTES_DATA.length; n++) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>var nt = NOTES_DATA[n];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>notesHtml += '&lt;div class="note-item"&gt;' +</p>
-<p class="p1"><span class="Apple-converted-space">                   </span>'&lt;div class="note-title"&gt;' + getTxt(nt.title) + '&lt;/div&gt;' +</p>
-<p class="p1"><span class="Apple-converted-space">                   </span>'&lt;div&gt;' + getTxt(nt.body) + '&lt;/div&gt;' +</p>
-<p class="p1"><span class="Apple-converted-space">                   </span>'&lt;/div&gt;';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('notesList').innerHTML = notesHtml;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>function setKg(val) {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>meatKg = val;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('masterSlider').value = val;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>recalculateAll();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('masterSlider').addEventListener('input', function(e) {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>meatKg = parseFloat(e.target.value);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>recalculateAll();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>function startScrub(e, idx) {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if (e.cancelable) e.preventDefault();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>scrubIdx = idx;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>startY = e.touches ? e.touches[0].clientY : e.clientY;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>startVal = currentItems[idx].val;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('scrub-' + idx).classList.add('active');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.body.style.cursor = 'ns-resize';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>function onScrub(e) {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if (scrubIdx === null) return;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if (e.cancelable) e.preventDefault();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var curY = e.touches ? e.touches[0].clientY : e.clientY;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var item = currentItems[scrubIdx];</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var steps = Math.round((startY - curY) / 6);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>item.val = Math.max(0, startVal + steps * item.step);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('scrub-' + scrubIdx).textContent = fmt(item.val, item.dec);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>function endScrub() {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if (scrubIdx === null) return;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var el = document.getElementById('scrub-' + scrubIdx);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if (el) el.classList.remove('active');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>scrubIdx = null;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.body.style.cursor = 'default';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>function wheelScrub(e, idx) {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>e.preventDefault();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var item = currentItems[idx];</p>
-<p class="p1"><span class="Apple-converted-space">    </span>item.val = Math.max(0, item.val + (e.deltaY &lt; 0 ? item.step : -item.step));</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('scrub-' + idx).textContent = fmt(item.val, item.dec);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>window.addEventListener('mousemove', onScrub);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>window.addEventListener('touchmove', onScrub, { passive: false });</p>
-<p class="p1"><span class="Apple-converted-space">  </span>window.addEventListener('mouseup', endScrub);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>window.addEventListener('touchend', endScrub);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>function fallbackCopy(text) {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var ta = document.createElement('textarea');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>ta.value = text;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>ta.style.position = 'fixed';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>ta.style.left = '-9999px';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.body.appendChild(ta);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>ta.focus();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>ta.select();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>try { document.execCommand('copy'); } catch (err) {}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.body.removeChild(ta);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>function copyList() {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var titleTxt = getTxt(UI.title) + ' (' + meatKg.toFixed(1) + ' kg)';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var mainLine = '- ' + (lang === 'ru' ? 'Свиная грудинка' : 'Thịt ba chỉ lợn') + ': ' + meatKg.toFixed(1) + ' kg';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var lines = currentItems.map(function(i) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return '- ' + getTxt(i.name) + ': ' + fmt(i.val, i.dec) + ' ' + i.unit;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var fullText = titleTxt + '\n' + mainLine + '\n' + lines.join('\n');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>if (navigator.clipboard &amp;&amp; navigator.clipboard.writeText) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>navigator.clipboard.writeText(fullText).catch(function() { fallbackCopy(fullText); });</p>
-<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>fallbackCopy(fullText);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>var btn = document.getElementById('btnCopy');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>btn.textContent = getTxt(UI.copiedBtn);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>setTimeout(function() { btn.textContent = getTxt(UI.copyBtn); }, 2000);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>function handlePrint() {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if (isMobile) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('printModal').classList.add('open');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>window.print();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>function triggerSystemPrint() {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('printModal').classList.remove('open');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>setTimeout(function() { window.print(); }, 200);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>function closePrintModal(e) {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if (e.target.id === 'printModal') {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('printModal').classList.remove('open');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>recalculateAll();</p>
-<p class="p1">&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+
+<div class="wrap">
+  <!-- HEADER -->
+  <div class="card header">
+    <h1 id="uiTitle">Công thức và quy trình làm Thịt Kho Đông Pha</h1>
+    <div class="controls-top no-print">
+      <div class="lang-group">
+        <button class="lang-btn active" id="btn-vi" onclick="setLang('vi')">VI</button>
+        <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
+      </div>
+      <button class="btn-print" id="uiPrintBtn" onclick="handlePrint()">🖨️ In phiếu</button>
+    </div>
+  </div>
+
+  <!-- MASTER SLIDER PANEL -->
+  <div class="slider-panel">
+    <div class="slider-top">
+      <div class="slider-title" id="uiSliderTitle">Khối lượng thịt ba chỉ lợn (Nguyên liệu gốc)</div>
+      <div>
+        <span class="kg-display" id="kgDisplay">1.0</span><span class="kg-unit">kg</span>
+      </div>
+    </div>
+    <input type="range" id="masterSlider" min="0.5" max="15.0" step="0.1" value="1.0">
+    <div class="presets no-print">
+      <div class="preset-list" id="presetList"></div>
+      <button class="reset-link" id="uiResetBtn" onclick="recalculateAll()">Đặt lại tỷ lệ gốc</button>
+    </div>
+  </div>
+
+  <!-- INGREDIENTS TABLE -->
+  <div class="card">
+    <div class="table-head-bar">
+      <div class="table-title-wrap">
+        <span class="table-title-main" id="uiTableTitle">Bảng định lượng nguyên liệu</span>
+        <span class="table-title-hint" id="uiTableHint">(Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)</span>
+      </div>
+      <button class="btn-copy no-print" id="btnCopy" onclick="copyList()">📋 Danh sách nguyên liệu</button>
+    </div>
+    <div class="div-grid-header">
+      <div id="colIng">Nguyên liệu</div>
+      <div style="text-align:center;" id="colQty">Định lượng</div>
+      <div class="col-prep" id="colPrep">Quy cách sơ chế</div>
+    </div>
+    <div id="ingTableBody"></div>
+  </div>
+
+  <!-- 4 STAGES -->
+  <div class="card section-box">
+    <h2 class="section-title" id="uiStepsTitle">Quy trình thực hiện (4 giai đoạn)</h2>
+    <div class="steps-grid" id="stepsGrid"></div>
+  </div>
+
+  <!-- CHEF NOTES -->
+  <div class="card section-box">
+    <h2 class="section-title" id="uiNotesTitle">Ghi chú & Lưu ý quan trọng</h2>
+    <div class="notes-list" id="notesList"></div>
+  </div>
+</div>
+
+<!-- PRINT MODAL -->
+<div class="modal-backdrop no-print" id="printModal" onclick="closePrintModal(event)">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <h3 id="modalTitle">In hoặc Lưu PDF phiếu công thức</h3>
+    <p id="modalDesc">Nếu trình duyệt trên điện thoại chặn lệnh in tự động, bạn có thể nhấn nút bên dưới hoặc dùng tính năng Chia sẻ → In / Lưu PDF của trình duyệt.</p>
+    <div class="modal-actions">
+      <button class="btn-sec" id="modalCloseBtn" onclick="document.getElementById('printModal').classList.remove('open')">Đóng</button>
+      <button class="btn-copy" id="modalPrintBtn" onclick="triggerSystemPrint()">🖨️ Mở hộp thoại In</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var lang = 'vi';
+  var meatKg = 1.0;
+  var currentItems = [];
+  var scrubIdx = null;
+  var startY = 0;
+  var startVal = 0;
+
+  var UI = {
+    title: { vi: 'Công thức và quy trình làm Thịt Kho Đông Pha', ru: 'Рецепт и технология приготовления Свинины Дунпо' },
+    printBtn: { vi: '🖨️ In phiếu', ru: '🖨️ Печать' },
+    sliderTitle: { vi: 'Khối lượng thịt ba chỉ lợn (Nguyên liệu gốc)', ru: 'Вес свиной грудинки (Базовый ингредиент)' },
+    resetBtn: { vi: 'Đặt lại tỷ lệ gốc', ru: 'Сбросить ручные правки' },
+    tableTitle: { vi: 'Bảng định lượng nguyên liệu', ru: 'Таблица ингредиентов' },
+    tableHint: { vi: '(Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)', ru: '(Тяните числа вверх/вниз для настройки по вкусу)' },
+    copyBtn: { vi: '📋 Danh sách nguyên liệu', ru: '📋 Список ингредиентов' },
+    copiedBtn: { vi: '✅ Đã chép danh sách!', ru: '✅ Скопировано!' },
+    colIng: { vi: 'Nguyên liệu', ru: 'Ингредиент' },
+    colQty: { vi: 'Định lượng', ru: 'Количество' },
+    colPrep: { vi: 'Quy cách sơ chế', ru: 'Способ подготовки' },
+    stepsTitle: { vi: 'Quy trình thực hiện (4 giai đoạn)', ru: 'Пошаговая технология (4 этапа)' },
+    notesTitle: { vi: 'Ghi chú & Lưu ý quan trọng', ru: 'Важные примечания и советы шефа' },
+    modalTitle: { vi: 'In hoặc Lưu PDF phiếu công thức', ru: 'Печать или сохранение в PDF' },
+    modalDesc: { vi: 'Nhấn nút bên dưới để mở trình in của thiết bị (hoặc chọn Chia sẻ → In / Lưu PDF trong trình duyệt).', ru: 'Нажмите кнопку ниже для печати или сохранения документа в PDF.' },
+    modalClose: { vi: 'Đóng', ru: 'Закрыть' },
+    modalPrint: { vi: '🖨️ Mở hộp thoại In', ru: '🖨️ Печать' }
+  };
+
+  var ITEMS_DATA = [
+    {
+      group: { vi: 'Sơ chế & Khử mùi', ru: 'Подготовка и бланширование' },
+      name: { vi: 'Hành lá tươi (lót đáy & chần thịt)', ru: 'Зеленый лук (для дна и варки)' },
+      perKg: 100, step: 10, dec: 0, unit: 'g',
+      prep: { vi: 'Rửa sạch để nguyên cây dài, chia đôi: một nửa chần thịt, một nửa lót kín đáy nồi chống cháy', ru: 'Промыть целыми стеблями: половину для варки, половину выстелить на дно кастрюли' }
+    },
+    {
+      group: { vi: 'Sơ chế & Khử mùi', ru: 'Подготовка и бланширование' },
+      name: { vi: 'Gừng tươi thái lát dày', ru: 'Свежий имбирь ломтиками' },
+      perKg: 50, step: 5, dec: 0, unit: 'g',
+      prep: { vi: 'Cạo vỏ, thái lát dày 3–4 mm, chia đôi cho bước chần và bước xếp lót đáy nồi', ru: 'Очистить, нарезать ломтиками 3–4 мм для бланширования и укладки на дно' }
+    },
+    {
+      group: { vi: 'Sơ chế & Khử mùi', ru: 'Подготовка и бланширование' },
+      name: { vi: 'Rượu nấu ăn (chần khử mùi)', ru: 'Кулинарное вино (для бланширования)' },
+      perKg: 30, step: 5, dec: 0, unit: 'ml',
+      prep: { vi: 'Đổ vào nồi nước lạnh ngay từ đầu khi luộc sơ nguyên tảng ba chỉ', ru: 'Добавить в холодную воду при первичном отваривании грудинки' }
+    },
+    {
+      group: { vi: 'Nước sốt kho cốt lõi', ru: 'Основа соуса для тушения' },
+      name: { vi: 'Rượu Thiệu Hưng (Shaoxing)', ru: 'Шаосинское желтое вино' },
+      perKg: 350, step: 25, dec: 0, unit: 'ml',
+      prep: { vi: 'Dùng rượu Thiệu Hưng ủ lâu năm tạo hương thơm nồng đặc trưng của Đông Pha Hàng Châu', ru: 'Выдержанное вино Шаосин для классического глубокого аромата Дунпо' }
+    },
+    {
+      group: { vi: 'Nước sốt kho cốt lõi', ru: 'Основа соуса для тушения' },
+      name: { vi: 'Xì dầu nhạt (Nước tương)', ru: 'Светлый соевый соус' },
+      perKg: 80, step: 5, dec: 0, unit: 'ml',
+      prep: { vi: 'Tạo vị mặn thanh và hương đậu nành lên men tự nhiên', ru: 'Для чистого соленого вкуса и аромата умами' }
+    },
+    {
+      group: { vi: 'Nước sốt kho cốt lõi', ru: 'Основа соуса для тушения' },
+      name: { vi: 'Hắc xì dầu (Nước tương đen)', ru: 'Темный соевый соус' },
+      perKg: 35, step: 5, dec: 0, unit: 'ml',
+      prep: { vi: 'Tạo màu đỏ nâu hổ phách bóng bẩy cho lớp bì lợn', ru: 'Для насыщенного янтарно-красного глянца на свиной коже' }
+    },
+    {
+      group: { vi: 'Nước sốt kho cốt lõi', ru: 'Основа соуса для тушения' },
+      name: { vi: 'Đường phèn tinh thể', ru: 'Леденцовый сахар' },
+      perKg: 65, step: 5, dec: 0, unit: 'g',
+      prep: { vi: 'Đập nhỏ hạt, giúp tạo vị ngọt thanh và độ sánh óng ả khi cô sốt', ru: 'Расколоть на кусочки; дает мягкую сладость и карамельный блеск' }
+    },
+    {
+      group: { vi: 'Nước sốt kho cốt lõi', ru: 'Основа соуса для тушения' },
+      name: { vi: 'Nước lọc nóng (hoặc nước luộc thịt)', ru: 'Горячая вода (или бульон)' },
+      perKg: 300, step: 25, dec: 0, unit: 'ml',
+      prep: { vi: 'Bổ sung đủ lượng lỏng ngập 2/3 khối thịt trong nồi đất', ru: 'Залить так, чтобы жидкость покрывала 2/3 высоты кусков мяса' }
+    },
+    {
+      group: { vi: 'Thảo mộc tạo hương', ru: 'Ароматические специи' },
+      name: { vi: 'Hoa hồi (Đại hồi)', ru: 'Бадьян (звездчатый анис)' },
+      perKg: 3, step: 0.5, dec: 1, unit: 'g',
+      prep: { vi: 'Khoảng 2–3 cánh nguyên vẹn, rửa sạch bụi', ru: 'Около 2–3 целых звездочек, ополоснуть водой' }
+    },
+    {
+      group: { vi: 'Thảo mộc tạo hương', ru: 'Ароматические специи' },
+      name: { vi: 'Quế thanh (Quế chi)', ru: 'Корица (палочка)' },
+      perKg: 4, step: 1, dec: 0, unit: 'g',
+      prep: { vi: '1 mảnh vỏ quế nhỏ dài khoảng 3–4 cm', ru: 'Небольшой кусочек коры длиной 3–4 см' }
+    },
+    {
+      group: { vi: 'Thảo mộc tạo hương', ru: 'Ароматические специи' },
+      name: { vi: 'Lá nguyệt quế khô', ru: 'Лавровый лист сухой' },
+      perKg: 1.5, step: 0.5, dec: 1, unit: 'g',
+      prep: { vi: '2 lá nguyên vẹn, không vò nát để tránh vị đắng', ru: '2 целых листа, не ломать во избежание горечи' }
+    },
+    {
+      group: { vi: 'Gia vị cân bằng & Rau kèm', ru: 'Баланс вкуса и гарнир' },
+      name: { vi: 'Muối biển tinh khiết', ru: 'Морская соль' },
+      perKg: 4, step: 1, dec: 0, unit: 'g',
+      prep: { vi: 'Nêm chỉnh cuối cùng để khóa vị đậm đà của cốt sốt', ru: 'Для финальной балансировки солености соуса' }
+    },
+    {
+      group: { vi: 'Gia vị cân bằng & Rau kèm', ru: 'Баланс вкуса и гарнир' },
+      name: { vi: 'Rau cải chíp (Bok Choy)', ru: 'Капуста Пак-чой (Бок-чой)' },
+      perKg: 250, step: 25, dec: 0, unit: 'g',
+      prep: { vi: 'Chẻ đôi dọc, chần nước sôi có pha chút muối & dầu ăn để bày viền đĩa', ru: 'Разрезать пополам, бланшировать в подсоленной воде с маслом для подачи' }
+    }
+  ];
+
+  var STEPS_DATA = [
+    {
+      title: { vi: 'Giai đoạn 1: Xử lý bì & Chần định hình', ru: 'Этап 1: Обработка кожи и бланширование' },
+      badges: [
+        { vi: '🔥🔥🔥 Lửa lớn', ru: '🔥🔥🔥 Сильный огонь' },
+        { vi: '⏱️ 25 phút', ru: '⏱️ 25 мин' },
+        { vi: '🍲 Mở vung', ru: '🍲 Без крышки' }
+      ],
+      desc: {
+        vi: 'Khò cháy xém nhẹ mặt bì lợn trên chảo gang khô hoặc đèn khò để khử lông và mùi hôi, cạo rửa sạch. Đặt nguyên tảng ba chỉ vào nồi nước lạnh cùng một nửa hành lá, gừng và 30 ml rượu nấu ăn. Đun sôi bùng, hớt sạch bọt rồi luộc 15–20 phút cho thịt săn định hình. Vớt ra để nguội bớt và thái khối vuông chuẩn 5 × 5 cm.',
+        ru: 'Опалить свиную кожу на сухой сковороде или горелкой, тщательно поскоблить и промыть. Положить целый кусок грудинки в холодную воду с половиной лука, имбиря и 30 мл вина. Довести до кипения, снять пену и варить 15–20 мин. Остудить и нарезать ровными кубами 5 × 5 см.'
+      },
+      cue: {
+        vi: '👁️ Dấu hiệu: Bì lợn vàng sém nhẹ, khối thịt vuông vức sắc cạnh, thớ thịt săn chắc không bị xô lệch.',
+        ru: '👁️ Признак: Кожа слегка подрумянена, куски держат строгую квадратную форму.'
+      },
+      warn: {
+        vi: '⚠️ Lưu ý: Bắt buộc thái vuông sau khi đã chần chín sơ để miếng thịt không bị co rút biến dạng.',
+        ru: '⚠️ Внимание: Нарезайте мясо на квадраты строго после бланширования, чтобы куски не деформировались.'
+      }
+    },
+    {
+      title: { vi: 'Giai đoạn 2: Áp chảo & Lót nền nồi đất', ru: 'Этап 2: Обжарка и закладка в горшок' },
+      badges: [
+        { vi: '🔥🔥 Lửa vừa', ru: '🔥🔥 Средний огонь' },
+        { vi: '⏱️ 10 phút', ru: '⏱️ 10 мин' },
+        { vi: '🍲 Mở vung', ru: '🍲 Без крышки' }
+      ],
+      desc: {
+        vi: 'Áp chảo sơ các mặt thịt (đặc biệt là mặt bì) trên chảo không dính trong 2–3 phút cho tiết bớt mỡ thừa và bì săn bóng (có thể buộc dây lạt chữ thập quanh từng miếng). Lót kín phần hành lá và gừng lát còn lại xuống đáy nồi đất, xếp khít các khối thịt úp mặt bì xuống dưới.',
+        ru: 'Слегка обжарить куски мяса (особенно стороной кожи) на сухой сковороде 2–3 мин для вытапливания лишнего жира (при желании перевязать кулинарным шпагатом). Выстелить дно глиняного горшка оставшимся луком и имбирем, плотно уложить мясо кожей вниз.'
+      },
+      cue: {
+        vi: '👁️ Dấu hiệu: Mặt bì hơi phồng rộp nhẹ và vàng óng; đáy nồi được phủ kín thảm hành gừng không hở đáy.',
+        ru: '👁️ Признак: Кожа слегка подрумянена; дно горшка полностью защищено подушкой из лука и имбиря.'
+      },
+      warn: {
+        vi: '⚠️ Lưu ý: Lớp hành gừng lót đáy đóng vai trò cách nhiệt, tuyệt đối không để mặt bì chạm trực tiếp đáy nồi.',
+        ru: '⚠️ Внимание: Подушка из лука и имбиря защищает кожу от пригорания ко дну горшка.'
+      }
+    },
+    {
+      title: { vi: 'Giai đoạn 3: Kho om rượu Thiệu Hưng', ru: 'Этап 3: Медленное томление в вине Шаосин' },
+      badges: [
+        { vi: '🕯️ Lửa âm ỉ', ru: '🕯️ Минимальный огонь' },
+        { vi: '⏱️ 90 phút', ru: '⏱️ 90 мин' },
+        { vi: '🥘 Đậy kín vung', ru: '🥘 Под крышкой' }
+      ],
+      desc: {
+        vi: 'Cho đường phèn, hoa hồi, quế, lá nguyệt quế lên trên. Đổ toàn bộ rượu Thiệu Hưng, xì dầu nhạt, hắc xì dầu và nước nóng vào nồi. Đun lửa lớn cho sôi bùng 2 phút rồi hạ về mức lửa nhỏ nhất (li ti), đậy kín vung om trong 60 phút. Mở vung, nhẹ nhàng lật ngửa mặt bì lên trên và om tiếp 30 phút nữa.',
+        ru: 'Добавить леденцовый сахар, бадьян, корицу и лавровый лист. Влить вино Шаосин, оба вида соевого соуса и горячую воду. Довести до кипения на сильном огне, затем убавить до минимума и томить под крышкой 60 мин. Аккуратно перевернуть куски кожей вверх и томить еще 30 мин.'
+      },
+      cue: {
+        vi: '👁️ Dấu hiệu: Nước kho sôi lăn tăn nhẹ nhàng, hương rượu và thảo mộc tỏa thơm nồng, thịt bắt đầu chuyển màu nâu đỏ.',
+        ru: '👁️ Признак: Едва заметное кипение, насыщенный винно-пряный аромат, мясо приобретает красно-коричневый оттенок.'
+      },
+      warn: {
+        vi: '⚠️ Lưu ý: Không dùng đũa chọc mạnh khi lật thịt vì kết cấu mỡ lúc này đã rất mềm dễ vỡ.',
+        ru: '⚠️ Внимание: Переворачивайте куски широкой лопаткой максимально бережно, чтобы не повредить нежный слой жира.'
+      }
+    },
+    {
+      title: { vi: 'Giai đoạn 4: Hấp cách thủy & Sánh sốt', ru: 'Этап 4: Приготовление на пару и глазировка' },
+      badges: [
+        { vi: '🔥🔥 Lửa vừa', ru: '🔥🔥 Средний огонь' },
+        { vi: '⏱️ 30 phút', ru: '⏱️ 30 мин' },
+        { vi: '🥘 Đậy kín vung', ru: '🥘 Под крышкой' }
+      ],
+      desc: {
+        vi: 'Chuyển các khối thịt (ngửa mặt bì lên trên) cùng phần nước sốt đã lọc bỏ xác gia vị vào thố sứ hoặc đĩa sâu lòng, đặt vào xửng hấp cách thủy trong 30 phút cho mỡ tan bớt độ ngấy. Chắt phần nước cốt ra chảo đun lửa vừa 3–5 phút cho sánh bóng rồi rưới đẫm lên mặt thịt, xếp kèm cải chíp chần.',
+        ru: 'Переложить куски мяса кожей вверх вместе с процеженным соусом в глубокую пиалу и готовить на пару 30 мин для вытапливания лишнего жира. Слить соус в сотейник, уварить 3–5 мин до глянцевой густоты, полить мясо и подать с бланшированным пак-чоем.'
+      },
+      cue: {
+        vi: '👁️ Dấu hiệu: Khối thịt rung rinh như thạch, bì đỏ nâu hổ phách bóng gương, dùng đũa xắn nhẹ là đứt ngọt.',
+        ru: '👁️ Признак: Кусок дрожит как желе, кожа зеркально-янтарная, мясо легко разделяется палочками.'
+      },
+      warn: {
+        vi: '⚠️ Lưu ý: Bước hấp cách thủy cuối cùng là bí quyết giúp thịt Đông Pha béo mềm mà không hề ngấy.',
+        ru: '⚠️ Внимание: Финальное пропаривание — главный секрет тающей текстуры без ощущения тяжести жира.'
+      }
+    }
+  ];
+
+  var NOTES_DATA = [
+    {
+      title: { vi: 'Tiêu chuẩn chọn thịt ba chỉ (Ngũ hoa nhục)', ru: 'Выбор идеальной свиной грудинки' },
+      body: {
+        vi: 'Bắt buộc chọn phần ba chỉ rút sườn vuông vức, dày tối thiểu 4–5 cm, có đủ 5 tầng nạc – mỡ đan xen đều đặn và lớp bì mỏng phẳng. Tránh phần ba chỉ bụng dưới vì mỡ rời rạc, khi hầm lâu dễ bị tách lớp.',
+        ru: 'Выбирайте ровный пласт грудинки толщиной 4–5 см с четким чередованием слоев мяса и сала и тонкой ровной кожей. Избегайте нижней брюшной части, так как она расслаивается при долгом томлении.'
+      }
+    },
+    {
+      title: { vi: 'Bí quyết khử mùi hôi bì lợn triệt để', ru: 'Секрет полного удаления запаха свиной кожи' },
+      body: {
+        vi: 'Áp mặt bì trực tiếp xuống chảo gang khô đang nóng già trong 1–2 phút cho đến khi bề mặt hơi xém vàng và bốc khói nhẹ, sau đó dùng dao cạo sạch lớp cháy sém dưới vòi nước. Bước này phá vỡ tuyến nhờn dưới da giúp món ăn thơm thanh tuyệt đối.',
+        ru: 'Прижмите кусок кожей к раскаленной сухой сковороде на 1–2 минуты до легкого подпаливания, затем тщательно поскоблите ножом под водой. Это полностью нейтрализует специфический запах кожи.'
+      }
+    },
+    {
+      title: { vi: 'Bảo quản & Thưởng thức chuẩn vị Hàng Châu', ru: 'Хранение и классическая подача' },
+      body: {
+        vi: 'Thịt Đông Pha bảo quản trong hộp kín ở ngăn mát tủ lạnh được 3–4 ngày (để qua đêm lớp mỡ đông lại, có thể hớt bỏ bớt váng mỡ trắng trước khi hấp nóng lại 15 phút). Ăn ngon nhất kèm cơm trắng nóng hổi, bánh bao kẹp (Mantou) và trà Ô Long nóng.',
+        ru: 'В герметичном контейнере в холодильнике хранится 3–4 дня (застывший белый жир сверху можно легко снять перед разогревом на пару в течение 15 мин). Подавать с горячим рисом, паровыми булочками мантоу и чаем улун.'
+      }
+    }
+  ];
+
+  function getTxt(obj) {
+    if (!obj) return '';
+    return obj[lang] || obj.vi;
+  }
+
+  function fmt(val, dec) {
+    return dec > 0 ? val.toFixed(dec) : Math.round(val).toString();
+  }
+
+  function setLang(newLang) {
+    lang = newLang;
+    document.getElementById('btn-vi').classList.toggle('active', lang === 'vi');
+    document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+    renderAll();
+  }
+
+  function recalculateAll() {
+    currentItems = ITEMS_DATA.map(function(item) {
+      return {
+        group: item.group,
+        name: item.name,
+        perKg: item.perKg,
+        step: item.step,
+        dec: item.dec,
+        unit: item.unit,
+        prep: item.prep,
+        val: item.perKg * meatKg
+      };
+    });
+    renderAll();
+  }
+
+  function renderAll() {
+    document.getElementById('uiTitle').textContent = getTxt(UI.title);
+    document.getElementById('uiPrintBtn').textContent = getTxt(UI.printBtn);
+    document.getElementById('uiSliderTitle').textContent = getTxt(UI.sliderTitle);
+    document.getElementById('uiResetBtn').textContent = getTxt(UI.resetBtn);
+    document.getElementById('uiTableTitle').textContent = getTxt(UI.tableTitle);
+    document.getElementById('uiTableHint').textContent = getTxt(UI.tableHint);
+    document.getElementById('btnCopy').textContent = getTxt(UI.copyBtn);
+    document.getElementById('colIng').textContent = getTxt(UI.colIng);
+    document.getElementById('colQty').textContent = getTxt(UI.colQty);
+    document.getElementById('colPrep').textContent = getTxt(UI.colPrep);
+    document.getElementById('uiStepsTitle').textContent = getTxt(UI.stepsTitle);
+    document.getElementById('uiNotesTitle').textContent = getTxt(UI.notesTitle);
+    document.getElementById('modalTitle').textContent = getTxt(UI.modalTitle);
+    document.getElementById('modalDesc').textContent = getTxt(UI.modalDesc);
+    document.getElementById('modalCloseBtn').textContent = getTxt(UI.modalClose);
+    document.getElementById('modalPrintBtn').textContent = getTxt(UI.modalPrint);
+    document.getElementById('kgDisplay').textContent = meatKg.toFixed(1);
+
+    var presets = [0.5, 1.0, 2.0, 3.0, 5.0];
+    var presetsHtml = '';
+    for (var i = 0; i < presets.length; i++) {
+      var p = presets[i];
+      var act = Math.abs(meatKg - p) < 0.05 ? 'active' : '';
+      presetsHtml += '<button class="preset-btn ' + act + '" onclick="setKg(' + p + ')">' + p.toFixed(1) + ' kg</button>';
+    }
+    document.getElementById('presetList').innerHTML = presetsHtml;
+
+    var ingHtml = '';
+    for (var j = 0; j < currentItems.length; j++) {
+      var item = currentItems[j];
+      ingHtml += '<div class="div-grid-row">' +
+                 '<div><div class="ing-title">' + getTxt(item.name) + '</div><span class="ing-tag">' + getTxt(item.group) + '</span></div>' +
+                 '<div class="val-cell">' +
+                 '<div class="scrub-box" id="scrub-' + j + '" onmousedown="startScrub(event, ' + j + ')" ontouchstart="startScrub(event, ' + j + ')" onwheel="wheelScrub(event, ' + j + ')">' + fmt(item.val, item.dec) + '</div>' +
+                 '<span class="unit-txt">' + item.unit + '</span>' +
+                 '</div>' +
+                 '<div class="col-prep prep-txt">' + getTxt(item.prep) + '</div>' +
+                 '</div>';
+    }
+    document.getElementById('ingTableBody').innerHTML = ingHtml;
+
+    var stepsHtml = '';
+    for (var k = 0; k < STEPS_DATA.length; k++) {
+      var st = STEPS_DATA[k];
+      var badgesHtml = '';
+      for (var b = 0; b < st.badges.length; b++) {
+        badgesHtml += '<span class="tech-badge">' + getTxt(st.badges[b]) + '</span>';
+      }
+      stepsHtml += '<div class="step-item">' +
+                   '<h3>' + getTxt(st.title) + '</h3>' +
+                   '<div class="badge-row">' + badgesHtml + '</div>' +
+                   '<p class="step-desc">' + getTxt(st.desc) + '</p>' +
+                   '<div class="cue-line">' + getTxt(st.cue) + '</div>' +
+                   '<div class="warn-line">' + getTxt(st.warn) + '</div>' +
+                   '</div>';
+    }
+    document.getElementById('stepsGrid').innerHTML = stepsHtml;
+
+    var notesHtml = '';
+    for (var n = 0; n < NOTES_DATA.length; n++) {
+      var nt = NOTES_DATA[n];
+      notesHtml += '<div class="note-item">' +
+                   '<div class="note-title">' + getTxt(nt.title) + '</div>' +
+                   '<div>' + getTxt(nt.body) + '</div>' +
+                   '</div>';
+    }
+    document.getElementById('notesList').innerHTML = notesHtml;
+  }
+
+  function setKg(val) {
+    meatKg = val;
+    document.getElementById('masterSlider').value = val;
+    recalculateAll();
+  }
+
+  document.getElementById('masterSlider').addEventListener('input', function(e) {
+    meatKg = parseFloat(e.target.value);
+    recalculateAll();
+  });
+
+  function startScrub(e, idx) {
+    if (e.cancelable) e.preventDefault();
+    scrubIdx = idx;
+    startY = e.touches ? e.touches[0].clientY : e.clientY;
+    startVal = currentItems[idx].val;
+    document.getElementById('scrub-' + idx).classList.add('active');
+    document.body.style.cursor = 'ns-resize';
+  }
+
+  function onScrub(e) {
+    if (scrubIdx === null) return;
+    if (e.cancelable) e.preventDefault();
+    var curY = e.touches ? e.touches[0].clientY : e.clientY;
+    var item = currentItems[scrubIdx];
+    var steps = Math.round((startY - curY) / 6);
+    item.val = Math.max(0, startVal + steps * item.step);
+    document.getElementById('scrub-' + scrubIdx).textContent = fmt(item.val, item.dec);
+  }
+
+  function endScrub() {
+    if (scrubIdx === null) return;
+    var el = document.getElementById('scrub-' + scrubIdx);
+    if (el) el.classList.remove('active');
+    scrubIdx = null;
+    document.body.style.cursor = 'default';
+  }
+
+  function wheelScrub(e, idx) {
+    e.preventDefault();
+    var item = currentItems[idx];
+    item.val = Math.max(0, item.val + (e.deltaY < 0 ? item.step : -item.step));
+    document.getElementById('scrub-' + idx).textContent = fmt(item.val, item.dec);
+  }
+
+  window.addEventListener('mousemove', onScrub);
+  window.addEventListener('touchmove', onScrub, { passive: false });
+  window.addEventListener('mouseup', endScrub);
+  window.addEventListener('touchend', endScrub);
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+
+  function copyList() {
+    var titleTxt = getTxt(UI.title) + ' (' + meatKg.toFixed(1) + ' kg)';
+    var mainLine = '- ' + (lang === 'ru' ? 'Свиная грудинка' : 'Thịt ba chỉ lợn') + ': ' + meatKg.toFixed(1) + ' kg';
+    var lines = currentItems.map(function(i) {
+      return '- ' + getTxt(i.name) + ': ' + fmt(i.val, i.dec) + ' ' + i.unit;
+    });
+    var fullText = titleTxt + '\n' + mainLine + '\n' + lines.join('\n');
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(fullText).catch(function() { fallbackCopy(fullText); });
+    } else {
+      fallbackCopy(fullText);
+    }
+
+    var btn = document.getElementById('btnCopy');
+    btn.textContent = getTxt(UI.copiedBtn);
+    setTimeout(function() { btn.textContent = getTxt(UI.copyBtn); }, 2000);
+  }
+
+  function handlePrint() {
+    var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    if (isMobile) {
+      document.getElementById('printModal').classList.add('open');
+    } else {
+      window.print();
+    }
+  }
+
+  function triggerSystemPrint() {
+    document.getElementById('printModal').classList.remove('open');
+    setTimeout(function() { window.print(); }, 200);
+  }
+
+  function closePrintModal(e) {
+    if (e.target.id === 'printModal') {
+      document.getElementById('printModal').classList.remove('open');
+    }
+  }
+
+  recalculateAll();
+</script>
 </body>
 </html>
