@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Súp hải sản Bouillabaisse & Sốt tỏi nghệ tây</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      line-height: 1.5;
+      padding: 16px 12px 48px;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+
+    /* Khoi 1: Header toi gian */
+    .header {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .controls-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lang-group {
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      display: flex;
+      gap: 4px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lang-btn.active {
+      background: #ffffff;
+      color: #2563eb;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    .btn-print {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-print:hover { opacity: 0.9; }
+
+    /* Khoi 2: Thanh truot trong tam duy nhat */
+    .slider-panel {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 24px;
+      border-radius: 16px;
+    }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .slider-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .slider-right-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .kg-display-wrap {
+      display: flex;
+      align-items: baseline;
+    }
+    .kg-display {
+      font-size: 40px;
+      font-weight: 900;
+      color: #fbbf24;
+      font-family: monospace;
+      line-height: 1;
+    }
+    .kg-unit {
+      font-size: 18px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-left: 4px;
+    }
+    .btn-copy-top {
+      background: #2563eb;
+      border: 1.5px solid #60a5fa;
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-copy-top:hover { background: #1d4ed8; }
+    input[type="range"] {
+      width: 100%;
+      margin: 18px 0 12px;
+      height: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      accent-color: #f59e0b;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .preset-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-family: monospace;
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    /* Khoi 3: Bang dinh luong nguyen lieu */
+    .table-head-bar {
+      padding: 16px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .table-title-main {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .div-grid-header, .div-grid-row {
+      display: grid;
+      grid-template-columns: 2.2fr 1.1fr 2.5fr;
+      align-items: center;
+      padding: 12px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      gap: 10px;
+    }
+    .div-grid-header {
+      background: #f1f5f9;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #64748b;
+      letter-spacing: 0.03em;
+    }
+    .div-grid-row:last-child { border-bottom: none; }
+    .div-grid-row:hover { background: #f8fafc; }
+
+    @media (max-width: 640px) {
+      .div-grid-header, .div-grid-row {
+        grid-template-columns: 1.6fr 1.1fr;
+        padding: 12px 14px;
+      }
+      .col-prep {
+        grid-column: 1 / -1;
+        font-size: 12px;
+        color: #64748b;
+        padding-top: 2px;
+      }
+    }
+
+    .ing-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .ing-tag {
+      display: inline-block;
+      font-size: 11px;
+      background: #f1f5f9;
+      color: #64748b;
+      padding: 1px 7px;
+      border-radius: 5px;
+      margin-top: 3px;
+    }
+    .val-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .qty-box {
+      min-width: 74px;
+      text-align: center;
+      padding: 6px 10px;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: #2563eb;
+    }
+    .unit-txt {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      width: 26px;
+    }
+    .prep-txt {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    /* Khoi 4: Quy trinh che bien 4 giai doan */
+    .section-box { padding: 20px; }
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    .step-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .step-item h3 {
+      font-size: 12px;
+      font-weight: 800;
+      color: #2563eb;
+      text-transform: uppercase;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 8px;
+    }
+    .tech-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+    }
+    .step-desc {
+      font-size: 13px;
+      color: #334155;
+    }
+    .cue-line {
+      font-size: 12px;
+      color: #0f766e;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .warn-line {
+      font-size: 12px;
+      color: #b45309;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Khoi 5: Chuoi thao tac Truc doc */
+    .chain-block {
+      margin-bottom: 18px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .chain-block:last-child { margin-bottom: 0; }
+    .chain-header {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .metro-row {
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      gap: 12px;
+      position: relative;
+      padding-bottom: 14px;
+      align-items: flex-start;
+    }
+    .metro-row:last-child { padding-bottom: 0; }
+    @media (max-width: 640px) {
+      .metro-row { grid-template-columns: 44px 1fr auto; gap: 8px; }
+    }
+    .metro-rail-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      height: 100%;
+    }
+    .metro-line {
+      position: absolute;
+      top: 44px;
+      bottom: -14px;
+      width: 3px;
+      background: #cbd5e1;
+      z-index: 1;
+    }
+    .metro-row:last-child .metro-line { display: none; }
+    .metro-node {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #0f172a;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+    .metro-node.step-node {
+      border-radius: 13px;
+    }
+    .metro-main-col {
+      padding-top: 2px;
+    }
+    .metro-node-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .metro-node-desc {
+      font-size: 12.5px;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .metro-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 5px;
+    }
+    .metro-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+    .metro-right-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      padding-top: 4px;
+    }
+    .metro-qty-pill {
+      font-family: monospace;
+      font-size: 13px;
+      font-weight: 800;
+      color: #2563eb;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-timer {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-family: monospace;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .btn-timer.running { background: #f97316; color: #ffffff; }
+    .btn-timer.danger { background: #dc2626; color: #ffffff; }
+    .btn-timer-reset {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-timer-reset:hover { background: #f1f5f9; }
+    .step-timer-bar-wrap {
+      width: 100%;
+      max-width: 140px;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .step-timer-bar {
+      height: 100%;
+      width: 0%;
+      background: #f97316;
+      transition: width 0.25s linear, background 0.2s;
+    }
+
+    @keyframes flamePulse {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.08) translateY(-1px); }
+    }
+    @keyframes snowSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .svg-flame { animation: flamePulse 1.4s infinite ease-in-out; transform-origin: center bottom; }
+    .svg-snow { animation: snowSpin 12s infinite linear; transform-origin: center; }
+
+    /* Khoi 6: Ghi chu ky thuat */
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .note-item {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .note-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400e;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* Canh bao het gio toan man hinh */
+    .alarm-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #b91c1c;
+      color: #ffffff;
+      z-index: 2000;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 24px;
+    }
+    .alarm-overlay.open { display: flex; }
+    @keyframes bellShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(18deg); }
+      40% { transform: rotate(-18deg); }
+      60% { transform: rotate(12deg); }
+      80% { transform: rotate(-12deg); }
+    }
+    .alarm-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .alarm-bell {
+      font-size: 56px;
+      animation: bellShake 0.8s infinite;
+    }
+    .alarm-title {
+      font-size: 32px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .alarm-sub {
+      font-size: 20px;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 14px 22px;
+      border-radius: 14px;
+      max-width: 560px;
+    }
+    .btn-stop-alarm {
+      background: #ffffff;
+      color: #b91c1c;
+      border: none;
+      padding: 18px 36px;
+      border-radius: 16px;
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Hop thoai in di dong */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    }
+    .modal-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .modal-card p {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 16px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .btn-sec {
+      background: #f1f5f9;
+      color: #334155;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; }
+      .slider-panel { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- KHOI 1: HEADER TOI GIAN -->
+  <div class="card header">
+    <h1 id="uiTitle">Súp hải sản Bouillabaisse & Sốt tỏi nghệ tây</h1>
+    <div class="controls-top no-print">
+      <div class="lang-group">
+        <button class="lang-btn active" id="btn-vi" onclick="setLang('vi')">VI</button>
+        <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
+      </div>
+      <button class="btn-print" id="uiPrintBtn" onclick="handlePrint()">🖨️ In phiếu</button>
+    </div>
+  </div>
+
+  <!-- KHOI 2: THANH TRUOT TRONG TAM DUY NHAT -->
+  <div class="slider-panel">
+    <div class="slider-top">
+      <div class="slider-title" id="uiSliderTitle">Tổng khối lượng cá phi lê và tôm thịt làm súp</div>
+      <div class="slider-right-cluster">
+        <div class="kg-display-wrap">
+          <span class="kg-display" id="kgDisplay">1.0</span><span class="kg-unit">kg</span>
+        </div>
+        <button class="btn-copy-top no-print" id="btnCopy" onclick="copyList()">📋 Danh sách nguyên liệu</button>
+      </div>
+    </div>
+    <input type="range" id="masterSlider" min="0.5" max="15.0" step="0.1" value="1.0">
+    <div class="presets no-print" id="presetList"></div>
+  </div>
+
+  <!-- KHOI 3: BANG DINH LUONG NGUYEN LIEU -->
+  <div class="card">
+    <div class="table-head-bar">
+      <div class="table-title-main" id="uiTableTitle">Bảng định lượng nguyên liệu</div>
+    </div>
+    <div class="div-grid-header">
+      <div id="colIng">Nguyên liệu</div>
+      <div style="text-align:center;" id="colQty">Định lượng</div>
+      <div class="col-prep" id="colPrep">Quy cách sơ chế</div>
+    </div>
+    <div id="ingTableBody"></div>
+  </div>
+
+  <!-- KHOI 4: QUY TRINH CHE BIEN 4 GIAI DOAN -->
+  <div class="card section-box">
+    <h2 class="section-title" id="uiStepsTitle">Quy trình thực hiện (4 giai đoạn)</h2>
+    <div class="steps-grid" id="stepsGrid"></div>
+  </div>
+
+  <!-- KHOI 5: CHUOI THAO TAC TRUC DOC -->
+  <div class="card section-box">
+    <h2 class="section-title" id="uiChainsTitle">Chuỗi thao tác</h2>
+    <div id="chainsContainer"></div>
+  </div>
+
+  <!-- KHOI 6: GHI CHU KY THUAT -->
+  <div class="card section-box">
+    <h2 class="section-title" id="uiNotesTitle">Ghi chú kỹ thuật & Lưu ý quan trọng</h2>
+    <div class="notes-list" id="notesList"></div>
+  </div>
+</div>
+
+<!-- CANH BAO HET GIO TOAN MAN HINH -->
+<div class="alarm-overlay no-print" id="alarmOverlay">
+  <div class="alarm-head">
+    <div class="alarm-bell">🔔</div>
+    <div class="alarm-title" id="alarmTitle">Hết thời gian</div>
+  </div>
+  <div class="alarm-sub" id="alarmSub">Hầm nước dùng cá 50 phút - 50p00</div>
+  <button class="btn-stop-alarm" id="btnStopAlarm" onclick="stopAlarm()">Tắt chuông</button>
+</div>
+
+<!-- HOP THOAI IN DI DONG -->
+<div class="modal-backdrop no-print" id="printModal" onclick="closePrintModal(event)">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <h3 id="modalTitle">In hoặc Lưu PDF phiếu công thức</h3>
+    <p id="modalDesc">Nhấn nút bên dưới để mở trình in của thiết bị hoặc dùng tính năng Chia sẻ để lưu PDF.</p>
+    <div class="modal-actions">
+      <button class="btn-sec" id="modalCloseBtn" onclick="document.getElementById('printModal').classList.remove('open')">Đóng</button>
+      <button class="btn-copy-top" id="modalPrintBtn" onclick="triggerSystemPrint()">🖨️ Mở hộp thoại In</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var lang = 'vi';
+  var masterKg = 1.0;
+
+  var UI = {
+    title: { vi: 'Súp hải sản Bouillabaisse & Sốt tỏi nghệ tây', ru: 'Рыбный суп Буйабес и соус Руй с шафраном' },
+    printBtn: { vi: '🖨️ In phiếu', ru: '🖨️ Печать' },
+    sliderTitle: { vi: 'Tổng khối lượng cá phi lê và tôm thịt làm súp', ru: 'Общий вес филе рыбы и креветок для супа' },
+    copyBtn: { vi: '📋 Danh sách nguyên liệu', ru: '📋 Список ингредиентов' },
+    copiedBtn: { vi: '✅ Đã chép danh sách', ru: '✅ Скопировано' },
+    tableTitle: { vi: 'Bảng định lượng nguyên liệu', ru: 'Таблица ингредиентов' },
+    colIng: { vi: 'Nguyên liệu', ru: 'Ингредиент' },
+    colQty: { vi: 'Định lượng', ru: 'Количество' },
+    colPrep: { vi: 'Quy cách sơ chế', ru: 'Способ подготовки' },
+    stepsTitle: { vi: 'Quy trình thực hiện (4 giai đoạn)', ru: 'Пошаговая технология (4 этапа)' },
+    chainsTitle: { vi: 'Chuỗi thao tác', ru: 'Последовательность операций' },
+    notesTitle: { vi: 'Ghi chú kỹ thuật & Lưu ý quan trọng', ru: 'Технические примечания и советы' },
+    alarmTitle: { vi: 'Hết thời gian', ru: 'Время вышло' },
+    stopAlarm: { vi: 'Tắt chuông', ru: 'Выключить сигнал' },
+    modalTitle: { vi: 'In hoặc Lưu PDF phiếu công thức', ru: 'Печать или сохранение в PDF' },
+    modalDesc: { vi: 'Nhấn nút bên dưới để mở trình in của thiết bị hoặc dùng tính năng Chia sẻ để lưu PDF.', ru: 'Нажмите кнопку ниже для печати или сохранения документа в PDF.' },
+    modalClose: { vi: 'Đóng', ru: 'Закрыть' },
+    modalPrint: { vi: '🖨️ Mở hộp thoại In', ru: '🖨️ Печать' }
+  };
+
+  var ITEMS_DATA = [
+    {
+      id: 'halibut',
+      group: { vi: 'Hải sản chính', ru: 'Основные морепродукты' },
+      name: { vi: 'Cá bơn phi lê', ru: 'Филе палтуса' },
+      perKg: 250, dec: 0, unit: 'g',
+      prep: { vi: 'Lọc bỏ da xương, cắt miếng vuông 55 g, có thể thay bằng cá chẽm', ru: 'Снять кожу, удалить кости, нарезать кубиками по 55 г' }
+    },
+    {
+      id: 'grouper',
+      group: { vi: 'Hải sản chính', ru: 'Основные морепродукты' },
+      name: { vi: 'Cá mú phi lê', ru: 'Филе групера' },
+      perKg: 250, dec: 0, unit: 'g',
+      prep: { vi: 'Chọn cá thịt trắng chắc, lọc bỏ da xương, cắt miếng vuông 55 g', ru: 'Выбрать плотное белое филе без кожи и костей, нарезать по 55 г' }
+    },
+    {
+      id: 'snapper',
+      group: { vi: 'Hải sản chính', ru: 'Основные морепродукты' },
+      name: { vi: 'Cá hồng phi lê', ru: 'Филе красного луциана' },
+      perKg: 250, dec: 0, unit: 'g',
+      prep: { vi: 'Lọc sạch xương, cắt miếng vừa ăn, thả sau cùng vì thịt mỏng nhanh chín', ru: 'Очистить от костей, нарезать порционно, закладывать в конце' }
+    },
+    {
+      id: 'shrimp',
+      group: { vi: 'Hải sản chính', ru: 'Основные морепродукты' },
+      name: { vi: 'Tôm sú hoặc tôm thẻ cỡ lớn', ru: 'Крупные очищенные креветки' },
+      perKg: 250, dec: 0, unit: 'g',
+      prep: { vi: 'Bóc vỏ, rút chỉ đen lưng, giữ lại vỏ tôm để hầm nước dùng', ru: 'Очистить от панциря, удалить вену, панцири сохранить для бульона' }
+    },
+    {
+      id: 'scallops',
+      group: { vi: 'Hải sản vỏ, cồi', ru: 'Моллюски' },
+      name: { vi: 'Cồi sò điệp biển lớn', ru: 'Крупные морские гребешки' },
+      perKg: 165, dec: 0, unit: 'g',
+      prep: { vi: 'Thấm khô bằng giấy ăn, thả vào nồi đầu tiên trước cá 3 phút', ru: 'Обсушить салфеткой, опускать в суп первыми за 3 минуты до рыбы' }
+    },
+    {
+      id: 'mussels',
+      group: { vi: 'Hải sản vỏ, cồi', ru: 'Моллюски' },
+      name: { vi: 'Vẹm xanh tươi nguyên vỏ', ru: 'Свежие мидии в раковинах' },
+      perKg: 250, dec: 0, unit: 'g',
+      prep: { vi: 'Chà sạch vỏ, rút râu, bỏ ngay con hé miệng mà gõ nhẹ không khép lại', ru: 'Почистить раковины, удалить биссус, выбросить мертвые открытые мидии' }
+    },
+    {
+      id: 'fish_bones',
+      group: { vi: 'Nền nước dùng cá', ru: 'Рыбный бульон' },
+      name: { vi: 'Xương cá thịt trắng và vỏ tôm sạch', ru: 'Рыбные кости и панцири креветок' },
+      perKg: 830, dec: 0, unit: 'g',
+      prep: { vi: 'Rửa sạch máu bầm, bỏ hoàn toàn mang và nội tạng cá để tránh đắng', ru: 'Тщательно промыть от крови, удалить жабры и внутренности' }
+    },
+    {
+      id: 'stock_veg',
+      group: { vi: 'Nền nước dùng cá', ru: 'Рыбный бульон' },
+      name: { vi: 'Rau củ hầm nước dùng (hành tây, cà rốt, cần tây, tỏi tây)', ru: 'Овощная база для бульона (лук, морковь, сельдерей, порей)' },
+      perKg: 660, dec: 0, unit: 'g',
+      prep: { vi: 'Gồm 140 g hành tây, 210 g cà rốt, 200 g cần tây, 110 g gốc trắng tỏi tây thái hạt lựu', ru: 'Нарезать кубиком 140 г лука, 210 г моркови, 200 г сельдерея, 110 г порея' }
+    },
+    {
+      id: 'stock_fennel_herbs',
+      group: { vi: 'Nền nước dùng cá', ru: 'Рыбный бульон' },
+      name: { vi: 'Củ thì là Tây, cỏ xạ hương tươi và tỏi nguyên tép', ru: 'Фенхель, свежий тимьян и целые зубчики чеснока' },
+      perKg: 165, dec: 0, unit: 'g',
+      prep: { vi: 'Gồm 140 g củ thì là Tây thái hạt lựu, 6 g cỏ xạ hương tươi, 20 g tỏi bóc vỏ nguyên tép', ru: '140 г нарезанного фенхеля, 6 г тимьяна и 20 г целых зубчиков чеснока' }
+    },
+    {
+      id: 'canned_tomatoes',
+      group: { vi: 'Nền nước dùng cá', ru: 'Рыбный бульон' },
+      name: { vi: 'Cà chua đóng hộp thái nhỏ', ru: 'Консервированные рубленые томаты' },
+      perKg: 445, dec: 0, unit: 'g',
+      prep: { vi: 'Đổ cả nước và cái vào nồi nước dùng tạo vị chua thanh tự nhiên', ru: 'Добавить вместе с соком в кастрюлю для мягкой кислинки' }
+    },
+    {
+      id: 'stock_water',
+      group: { vi: 'Nền nước dùng cá', ru: 'Рыбный бульон' },
+      name: { vi: 'Nước lọc hầm nước dùng', ru: 'Холодная вода для бульона' },
+      perKg: 1330, dec: 0, unit: 'ml',
+      prep: { vi: 'Đổ ngập mặt xương cá khoảng 5 cm, hầm lửa nhỏ 50 phút rồi lọc trong', ru: 'Залить на 5 см выше продуктов, варить 50 минут на слабом огне, процедить' }
+    },
+    {
+      id: 'soup_veg',
+      group: { vi: 'Nền súp chính', ru: 'Основа супа' },
+      name: { vi: 'Rau củ xào nền súp (hành tây, củ thì là Tây, tỏi tây)', ru: 'Овощная заправка в суп (лук, фенхель, порей)' },
+      perKg: 335, dec: 0, unit: 'g',
+      prep: { vi: 'Gồm 140 g hành tây, 140 g củ thì là Tây, 55 g tỏi tây thái nhỏ, giữ ít lá non trang trí', ru: 'Мелкий кубик из 140 г лука, 140 г фенхеля, 55 г порея, зелень отложить' }
+    },
+    {
+      id: 'white_wine',
+      group: { vi: 'Nền súp chính', ru: 'Основа супа' },
+      name: { vi: 'Rượu vang trắng khô', ru: 'Сухое белое вино' },
+      perKg: 400, dec: 0, unit: 'ml',
+      prep: { vi: 'Đun sôi cùng nhụy hoa nghệ tây cho bay hơi cồn, cô đặc còn 1/4 lượng đầu', ru: 'Уварить вместе с шафраном на сильном огне до четверти объема' }
+    },
+    {
+      id: 'fresh_tomatoes',
+      group: { vi: 'Nền súp chính', ru: 'Основа супа' },
+      name: { vi: 'Cà chua tươi bỏ vỏ bỏ hạt', ru: 'Свежие томаты без кожицы и семян' },
+      perKg: 195, dec: 0, unit: 'g',
+      prep: { vi: 'Chần qua nước sôi bóc vỏ, bỏ ruột hạt, thái hạt lựu nhỏ', ru: 'Бланшировать, снять кожицу, удалить семена, нарезать кубиком' }
+    },
+    {
+      id: 'saffron_garlic_soup',
+      group: { vi: 'Gia vị tạo hương', ru: 'Специи и ароматика' },
+      name: { vi: 'Nhụy hoa nghệ tây và tỏi băm (cho nồi súp)', ru: 'Шафран и измельченный чеснок (в суп)' },
+      perKg: 18, dec: 0, unit: 'g',
+      prep: { vi: 'Gồm 1 g nhụy hoa nghệ tây nguyên sợi và 17 g tỏi băm nhuyễn', ru: '1 г нитей шафрана для настоя в вине и 17 г рубленого чеснока' }
+    },
+    {
+      id: 'pernod',
+      group: { vi: 'Gia vị tạo hương', ru: 'Специи и ароматика' },
+      name: { vi: 'Rượu mùi hồi kiểu Pháp (tùy chọn)', ru: 'Французский анисовый ликер (по желанию)' },
+      perKg: 8, dec: 0, unit: 'ml',
+      prep: { vi: 'Rót lượng nhỏ vào nồi súp ngay trước khi thả cá để tạo hương hồi', ru: 'Влить небольшое количество перед закладкой рыбы для аромата аниса' }
+    },
+    {
+      id: 'olive_oil_all',
+      group: { vi: 'Chất béo, nhũ hóa', ru: 'Жиры и эмульсия' },
+      name: { vi: 'Dầu ô liu nguyên chất (tổng các công đoạn)', ru: 'Оливковое масло первого отжима (общее)' },
+      perKg: 158, dec: 0, unit: 'ml',
+      prep: { vi: 'Dùng 17 ml xào nước dùng, 8 ml xào nền súp, 133 ml rót từ từ đánh sốt tỏi nghệ tây', ru: '17 мл для бульона, 8 мл для заправки супа и 133 мл тонкой струйкой в соус' }
+    },
+    {
+      id: 'rouille_base',
+      group: { vi: 'Sốt tỏi nghệ tây', ru: 'Чесночно-шафрановый соус' },
+      name: { vi: 'Lòng đỏ trứng gà và mù tạt vàng Pháp', ru: 'Яичные желтки и дижонская горчица' },
+      perKg: 34, dec: 0, unit: 'g',
+      prep: { vi: 'Gồm 22 g lòng đỏ trứng (khoảng 1 quả lớn) và 12 g mù tạt vàng ở nhiệt độ phòng', ru: '22 г желтков и 12 г дижонской горчицы комнатной температуры' }
+    },
+    {
+      id: 'rouille_flavor',
+      group: { vi: 'Sốt tỏi nghệ tây', ru: 'Чесночно-шафрановый соус' },
+      name: { vi: 'Ớt chuông đỏ nướng, ruột bánh mì, tương ớt, tỏi và nghệ tây', ru: 'Печеный перец, мякиш хлеба, острая паста, чеснок и шафран' },
+      perKg: 75, dec: 0, unit: 'g',
+      prep: { vi: 'Gồm 45 g ớt nướng bỏ vỏ hạt, 17 g ruột bánh mì bỏ viền, 6 g tương ớt, 8 g tỏi, 0.5 g nghệ tây', ru: '45 г печеного перца, 17 г мякиша без корки, 6 г острой пасты, 8 г чеснока, 0.5 г шафрана' }
+    }
+  ];
+
+  var STEPS_DATA = [
+    {
+      title: { vi: 'Giai đoạn 1: Sơ chế, hầm nước dùng cá', ru: 'Этап 1: Подготовка, варка рыбного бульона' },
+      badges: [
+        { vi: '🔥 Lửa nhỏ', ru: '🔥 Слабый огонь' },
+        { vi: '⏱️ 50 phút', ru: '⏱️ 50 мин' },
+        { vi: '🍲 Mở vung', ru: '🍲 Без крышки' }
+      ],
+      desc: {
+        vi: 'Đun nóng dầu ô liu trong nồi lớn ở lửa vừa, xào mềm hành tây thái hạt lựu trong 5 phút, trút xương cá sạch, vỏ tôm, cà rốt, cần tây, tỏi tây, củ thì là Tây, cỏ xạ hương, tỏi nguyên tép, cà chua hộp và nước lọc ngập 5 cm, đun sôi rồi hạ lửa nhỏ liu riu 50 phút, lọc lấy nước dùng trong.',
+        ru: 'Разогрейте оливковое масло в большой кастрюле, пассеруйте лук 5 минут, добавьте промытые рыбные кости, панцири креветок, морковь, сельдерей, порей, фенхель, тимьян, чеснок, консервированные томаты и воду на 5 см выше продуктов, доведите до кипения и томите на слабом огне 50 минут, процедите.'
+      },
+      cue: {
+        vi: '👁️ Dấu hiệu: Nước dùng có màu hổ phách nhạt, thơm ngọt thanh mùi hải sản và thảo mộc, không tanh nồng.',
+        ru: '👁️ Признак: Бульон прозрачный янтарный, с чистым сладковатым ароматом морепродуктов и трав.'
+      },
+      warn: {
+        vi: '⚠️ Lưu ý: Tuyệt đối không nêm muối tiêu lúc hầm nước dùng và không hầm quá 60 phút vì xương cá tiết chất đắng.',
+        ru: '⚠️ Внимание: Не солите и не перчите бульон при варке и не варите дольше 60 минут во избежание горечи.'
+      }
+    },
+    {
+      title: { vi: 'Giai đoạn 2: Xay sốt tỏi nghệ tây, cô đặc rượu vang', ru: 'Этап 2: Приготовление соуса, упаривание вина' },
+      badges: [
+        { vi: '🔥🔥🔥 Lửa lớn', ru: '🔥🔥🔥 Сильный огонь' },
+        { vi: '⏱️ 10 phút', ru: '⏱️ 10 мин' },
+        { vi: '🍲 Mở vung', ru: '🍲 Без крышки' }
+      ],
+      desc: {
+        vi: 'Xay quyện lòng đỏ trứng, mù tạt vàng, nhụy hoa nghệ tây, tỏi băm rồi rót từ từ dầu ô liu đến khi đặc sánh, thêm ớt nướng, ruột bánh mì, tương ớt, muối tiêu xay mịn, ở nồi gang khác xào vàng hành tây với dầu ô liu, thêm thì là Tây, tỏi tây, nghệ tây và rượu vang trắng đun cạn còn 1/4 lượng đầu.',
+        ru: 'Взбейте в блендере желтки, горчицу, шафран и чеснок, вливая масло тонкой струйкой до густоты, добавьте печеный перец, мякиш, острую пасту, соль и перец, в чугунной кастрюле обжарьте лук, добавьте фенхель, порей, шафран и белое вино, уварите до четверти объема.'
+      },
+      cue: {
+        vi: '👁️ Dấu hiệu: Sốt ăn kèm có màu đỏ cam gỉ sét đặc sánh, cốt rượu trong nồi chuyển màu vàng nghệ rực rỡ.',
+        ru: '👁️ Признак: Соус густой ржаво-оранжевого оттенка, винная основа в кастрюле стала ярко-золотистой.'
+      },
+      warn: {
+        vi: '⚠️ Lưu ý: Cô đặc rượu vang cùng nghệ tây giúp khử sạch vị cồn gắt và chiết xuất tối đa màu cùng hương thơm.',
+        ru: '⚠️ Внимание: Упаривание вина с шафраном удаляет резкость алкоголя и полностью раскрывает аромат пряности.'
+      }
+    },
+    {
+      title: { vi: 'Giai đoạn 3: Nấu nền súp, chần hải sản phân tầng', ru: 'Этап 3: Сборка супа, припускание морепродуктов' },
+      badges: [
+        { vi: '🔥🔥 Lửa vừa', ru: '🔥🔥 Средний огонь' },
+        { vi: '⏱️ 11 phút', ru: '⏱️ 11 мин' },
+        { vi: '🥘 Đậy kín vung', ru: '🥘 Под плотной крышкой' }
+      ],
+      desc: {
+        vi: 'Đổ cà chua tươi thái lựu, tỏi băm và khoảng 550 ml nước dùng cá (cho mỗi 1.0 kg hải sản chính) vào nồi cốt rượu nghệ tây, nêm muối tiêu đun sôi, thả cồi sò điệp trước 3 phút, rót rượu mùi hồi rồi thả cá bơn, cá mú, tôm bóc vỏ nấu 4 phút, thả cá hồng và vẹm xanh sau cùng, đậy kín vung nấu thêm 4 phút.',
+        ru: 'Влейте в винно-шафрановую основу около 550 мл рыбного бульона (на 1.0 кг рыбы и креветок), добавьте свежие томаты, чеснок, соль и перец, доведите до кипения, опустите гребешки на 3 минуты, влейте ликер и добавьте палтус, групер и креветки на 4 минуты, в конце заложите луциана и мидии под крышку на 4 минуты.'
+      },
+      cue: {
+        vi: '👁️ Dấu hiệu: Thịt cá trắng đục tách thớ mọng nước, tôm cong hồng tươi, toàn bộ vỏ vẹm mở bung hoàn toàn.',
+        ru: '👁️ Признак: Рыба стала матовой и сочной, креветки порозовели, все створки мидий полностью раскрылись.'
+      },
+      warn: {
+        vi: '⚠️ Lưu ý: Bất kỳ con vẹm nào không tự mở vỏ sau khi nấu chín đều là vẹm đã chết trước đó, phải loại bỏ ngay.',
+        ru: '⚠️ Внимание: Нераскрывшиеся после варки мидии были мертвы до готовки, их необходимо сразу выбросить.'
+      }
+    },
+    {
+      title: { vi: 'Giai đoạn 4: Hoàn thiện, trình bày chuẩn Marseille', ru: 'Этап 4: Подача по-марсельски' },
+      badges: [
+        { vi: '❄️ Không nhiệt', ru: '❄️ Без нагрева' },
+        { vi: '⏱️ 3 phút', ru: '⏱️ 3 мин' }
+      ],
+      desc: {
+        vi: 'Tắt bếp ngay khi hải sản vừa chín tới để tránh khô bở, chia đều cá, tôm, cồi sò điệp và vẹm xanh vào đĩa súp lòng sâu, chan ngập nước súp vàng cam nóng hổi lên trên, trang trí lá non củ thì là Tây, phết dày sốt tỏi nghệ tây lên bánh mì nướng giòn đặt cạnh đĩa súp.',
+        ru: 'Сразу снимите кастрюлю с огня, разложите рыбу, креветки, гребешки и мидии по глубоким тарелкам, залейте горячим золотистым бульоном, украсьте зеленью фенхеля, подавайте с хрустящими гренками, намазанными чесночно-шафрановым соусом.'
+      },
+      cue: {
+        vi: '👁️ Dấu hiệu: Đĩa súp nóng bốc khói, nước dùng vàng cam sóng sánh ánh dầu quyện hương hồi và nghệ tây.',
+        ru: '👁️ Признак: Горячий ароматный суп с золотисто-оранжевым бульоном, нотами шафрана, аниса и чеснока.'
+      },
+      warn: {
+        vi: '⚠️ Lưu ý: Phần nước dùng cá còn dư có thể để nguội hoàn toàn và cấp đông dùng dần trong tối đa 3 tháng.',
+        ru: '⚠️ Внимание: Оставшийся рыбный бульон полностью остудите и заморозьте в контейнерах на срок до 3 месяцев.'
+      }
+    }
+  ];
+
+  var CHAINS_DATA = [
+    {
+      id: 'chain_a',
+      title: { vi: 'Công đoạn A: Nấu nước dùng cá nền', ru: 'Этап А: Варка базового рыбного бульона' },
+      nodes: [
+        {
+          type: 'ing',
+          symbol: 'N1',
+          ingRef: 'fish_bones',
+          title: { vi: 'Xương cá thịt trắng và vỏ tôm sạch', ru: 'Рыбные кости и панцири креветок' },
+          desc: { vi: 'Rửa sạch máu bầm, bỏ hoàn toàn mang và nội tạng cá', ru: 'Тщательно промыть от крови, удалить жабры и внутренности' }
+        },
+        {
+          type: 'ing',
+          symbol: 'N2',
+          ingRef: 'stock_veg',
+          title: { vi: 'Rau củ hầm, thảo mộc, cà chua hộp, nước lọc', ru: 'Овощи, травы, консервированные томаты, вода' },
+          desc: { vi: 'Xào thơm hành tây với 17 ml dầu ô liu rồi đổ toàn bộ nguyên liệu và nước ngập 5 cm', ru: 'Пассеровать лук на 17 мл масла, добавить овощи, томаты и залить водой на 5 см выше' }
+        },
+        {
+          type: 'step',
+          heat: 'low',
+          timerId: 't_stock',
+          durationSec: 3000,
+          alarmLabel: { vi: 'Hầm nước dùng cá lửa nhỏ 50 phút - 50p00', ru: 'Томление рыбного бульона 50 минут - 50м00' },
+          title: { vi: 'Hầm nước dùng cá lửa nhỏ liu riu (Đầu ra A)', ru: 'Томление рыбного бульона на слабом огне (Выход А)' },
+          desc: { vi: 'Đun sôi bùng rồi hạ lửa nhỏ hầm mở vung 50 phút, lọc rây mịn lấy nước dùng trong', ru: 'Довести до кипения, убавить огонь и варить без крышки 50 минут, процедить через сито' },
+          badges: [
+            { vi: '🔥 Lửa nhỏ', ru: '🔥 Слабый огонь' },
+            { vi: '🍲 Mở vung', ru: '🍲 Без крышки' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'chain_b',
+      title: { vi: 'Công đoạn B: Xay sốt tỏi nghệ tây ăn kèm', ru: 'Этап Б: Приготовление чесночно-шафранового соуса' },
+      nodes: [
+        {
+          type: 'ing',
+          symbol: 'N3',
+          ingRef: 'rouille_base',
+          title: { vi: 'Lòng đỏ trứng, mù tạt vàng, nghệ tây, tỏi băm', ru: 'Желтки, дижонская горчица, шафран, чеснок' },
+          desc: { vi: 'Cho vào máy xay quyện đều trước khi rót dầu ô liu tạo nhũ tương', ru: 'Взбить в блендере до однородности перед добавлением оливкового масла' }
+        },
+        {
+          type: 'step',
+          heat: 'cold',
+          timerId: 't_sauce',
+          durationSec: 300,
+          alarmLabel: { vi: 'Đánh nhũ tương sốt tỏi nghệ tây 5 phút - 5p00', ru: 'Взбивание соуса с оливковым маслом 5 минут - 5м00' },
+          title: { vi: 'Rót 133 ml dầu ô liu đánh sánh sốt (Đầu ra B)', ru: 'Взбивание соуса со 133 мл масла (Выход Б)' },
+          desc: { vi: 'Rót từ từ dầu ô liu khi máy chạy đến khi đặc sánh, cho tiếp ớt nướng, ruột bánh mì, tương ớt xay mịn', ru: 'Вливать масло тонкой струйкой до густоты майонеза, добавить печеный перец, мякиш и острую пасту' },
+          badges: [{ vi: '❄️ Không nhiệt', ru: '❄️ Без нагрева' }]
+        }
+      ]
+    },
+    {
+      id: 'chain_c',
+      title: { vi: 'Công đoạn C: Hợp nhất nấu súp, chần hải sản hoàn thiện', ru: 'Этап В: Сборка супа, припускание морепродуктов' },
+      nodes: [
+        {
+          type: 'ing',
+          symbol: 'A',
+          ingRef: 'white_wine',
+          title: { vi: 'Nước dùng cá (A) + Rau củ nền súp + Rượu vang nghệ tây', ru: 'Рыбный бульон (А) + Овощная заправка + Вино с шафраном' },
+          desc: { vi: 'Xào vàng hành tây với 8 ml dầu ô liu, thêm thì là Tây, tỏi tây, nghệ tây và rượu vang trắng', ru: 'Обжарить лук на 8 мл масла, добавить фенхель, порей, шафран и белое сухое вино' }
+        },
+        {
+          type: 'step',
+          heat: 'high',
+          timerId: 't_reduce',
+          durationSec: 600,
+          alarmLabel: { vi: 'Cô đặc rượu vang nghệ tây 10 phút - 10p00', ru: 'Упаривание вина с шафраном 10 минут - 10м00' },
+          title: { vi: 'Đun sôi cô đặc rượu vang nghệ tây còn 1/4 lượng đầu', ru: 'Упаривание винной основы с шафраном до четверти объема' },
+          desc: { vi: 'Đun mở vung ở lửa lớn cho bay hơi hết cồn gắt và chiết xuất màu vàng cam nghệ tây', ru: 'Уваривать без крышки на сильном огне до испарения алкоголя и насыщенного золотого цвета' },
+          badges: [
+            { vi: '🔥🔥🔥 Lửa lớn', ru: '🔥🔥🔥 Сильный огонь' },
+            { vi: '🍲 Mở vung', ru: '🍲 Без крышки' }
+          ]
+        },
+        {
+          type: 'ing',
+          symbol: 'N4',
+          ingRef: 'scallops',
+          title: { vi: 'Nước dùng cá (A) 550 ml/kg + Cà chua tươi + Cồi sò điệp', ru: 'Рыбный бульон (А) 550 мл/кг + Свежие томаты + Гребешки' },
+          desc: { vi: 'Đổ nước dùng cá, cà chua tươi, nêm muối tiêu đun sôi rồi thả cồi sò điệp dày vào trước', ru: 'Влить рыбный бульон, добавить свежие томаты, соль, перец, довести до кипения и опустить гребешки' }
+        },
+        {
+          type: 'step',
+          heat: 'med',
+          timerId: 't_scallops',
+          durationSec: 180,
+          alarmLabel: { vi: 'Chần cồi sò điệp biển 3 phút - 3p00', ru: 'Припускание морских гребешков 3 минуты - 3м00' },
+          title: { vi: 'Chần cồi sò điệp bước đầu', ru: 'Первичное припускание морских гребешков' },
+          desc: { vi: 'Giữ lửa vừa sôi lăn tăn trong 3 phút để cồi sò điệp săn mặt ngoài', ru: 'Готовить на среднем огне при слабом кипении 3 минуты до схватывания поверхности' },
+          badges: [
+            { vi: '🔥🔥 Lửa vừa', ru: '🔥🔥 Средний огонь' },
+            { vi: '🍲 Mở vung', ru: '🍲 Без крышки' }
+          ]
+        },
+        {
+          type: 'ing',
+          symbol: 'N5',
+          ingRef: 'halibut',
+          title: { vi: 'Cá bơn, cá mú, tôm bóc vỏ + Rượu mùi hồi', ru: 'Палтус, групер, очищенные креветки + Анисовый ликер' },
+          desc: { vi: 'Rót lượng nhỏ rượu mùi hồi rồi thả các loại cá thịt dày chắc và tôm vào nồi', ru: 'Влить немного анисового ликера и опустить плотное филе палтуса, групера и креветки' }
+        },
+        {
+          type: 'step',
+          heat: 'med',
+          timerId: 't_firm_fish',
+          durationSec: 240,
+          alarmLabel: { vi: 'Chần cá bơn, cá mú và tôm 4 phút - 4p00', ru: 'Припускание палтуса, групера и креветок 4 минуты - 4м00' },
+          title: { vi: 'Chần cá thịt chắc và tôm bóc vỏ', ru: 'Припускание плотной рыбы и креветок' },
+          desc: { vi: 'Giữ nước súp sôi lăn tăn nhẹ nhàng trong 4 phút để thịt cá chín từ từ không nát', ru: 'Поддерживать легкое кипение 4 минуты для равномерного прогрева без разваривания' },
+          badges: [
+            { vi: '🔥🔥 Lửa vừa', ru: '🔥🔥 Средний огонь' },
+            { vi: '🍲 Mở vung', ru: '🍲 Без крышки' }
+          ]
+        },
+        {
+          type: 'ing',
+          symbol: 'N6',
+          ingRef: 'mussels',
+          title: { vi: 'Cá hồng phi lê + Vẹm xanh tươi nguyên vỏ', ru: 'Филе красного луциана + Свежие мидии в раковинах' },
+          desc: { vi: 'Thả cá hồng thịt mỏng và vẹm xanh vào sau cùng rồi đậy kín vung nồi', ru: 'Закладывать нежное филе луциана и мидии в самом конце и накрыть крышкой' }
+        },
+        {
+          type: 'step',
+          heat: 'med',
+          timerId: 't_mussels',
+          durationSec: 240,
+          alarmLabel: { vi: 'Nấu chín cá hồng và mở vỏ vẹm 4 phút - 4p00', ru: 'Варка луциана и раскрытие мидий 4 минуты - 4м00' },
+          title: { vi: 'Đậy kín vung nấu chín cá hồng và mở vỏ vẹm', ru: 'Варка под крышкой до раскрытия створок мидий' },
+          desc: { vi: 'Đậy kín vung 4 phút đến khi toàn bộ vẹm mở vỏ, tắt bếp và trình bày cùng sốt B', ru: 'Готовить под крышкой 4 минуты до полного раскрытия раковин, снять с огня и подать с соусом Б' },
+          badges: [
+            { vi: '🔥🔥 Lửa vừa', ru: '🔥🔥 Средний огонь' },
+            { vi: '🥘 Đậy kín vung', ru: '🥘 Под плотной крышкой' }
+          ]
+        }
+      ]
+    }
+  ];
+
+  var NOTES_DATA = [
+    {
+      title: { vi: 'Nguyên tắc thả hải sản theo phân tầng độ chín', ru: 'Последовательность закладки морепродуктов' },
+      body: {
+        vi: 'Mỗi loại hải sản có thời gian chín khác nhau, cồi sò điệp dày nên vào nồi đầu tiên, tiếp đến là cá bơn, cá mú và tôm thịt chắc, sau cùng mới là cá hồng thịt mỏng và vẹm xanh, tuân thủ đúng nhịp thả giúp hải sản chín đồng đều, ngọt mọng mà không bị bở nát.',
+        ru: 'Крупные гребешки готовятся дольше всего и идут первыми, затем плотное филе палтуса, групера и креветки, а нежный красный луциан и мидии закладываются в самом конце, это гарантирует сочность каждого кусочка.'
+      }
+    },
+    {
+      title: { vi: 'Cách làm sánh nước súp và bảo quản đúng chuẩn', ru: 'Регулировка густоты и правильное хранение' },
+      body: {
+        vi: 'Nước súp truyền thống có độ sánh tự nhiên từ ruột bánh mì trong sốt tỏi nghệ tây hòa tan khi ăn, nhưng nếu thích súp đặc hơn có thể khuấy thêm 1 thìa nhỏ bột bắp hòa nước lạnh ở cuối giai đoạn 3, khi hâm nóng súp thừa chỉ đun lửa nhỏ để cá không bị khô.',
+        ru: 'Традиционно суп загущается за счет хлебного мякиша из соуса при еде, но при желании можно добавить немного разведенного кукурузного крахмала в конце 3 этапа, разогревайте готовый суп только на слабом огне, чтобы не пересушить рыбу.'
+      }
+    },
+    {
+      title: { vi: 'Mẹo thay thế nguyên liệu linh hoạt', ru: 'Взаимозаменяемость ингредиентов' },
+      body: {
+        vi: 'Nếu không có nhụy hoa nghệ tây có thể thay bằng tinh bột nghệ để tạo sắc vàng đặc trưng, có thể thay thế các loại cá trong công thức bằng bất kỳ loại cá biển thịt trắng chắc nào như cá chẽm, cá tuyết hoặc cá thu ảo.',
+        ru: 'При отсутствии шафрана используйте куркуму для цвета, палтус и групер легко заменяются любой плотной белой морской рыбой, такой как сибас, треска или дорадо.'
+      }
+    }
+  ];
+
+  var timers = {};
+  var activeAlarmTimerId = null;
+  var bgAudio = null;
+  var alarmAudio = null;
+  var alarmInterval = null;
+
+  function initTimers() {
+    for (var c = 0; c < CHAINS_DATA.length; c++) {
+      var nodes = CHAINS_DATA[c].nodes;
+      for (var n = 0; n < nodes.length; n++) {
+        if (nodes[n].type === 'step') {
+          var st = nodes[n];
+          timers[st.timerId] = {
+            id: st.timerId,
+            durationSec: st.durationSec,
+            remainingSec: st.durationSec,
+            running: false,
+            endTimeMs: null,
+            alarmLabel: st.alarmLabel
+          };
+        }
+      }
+    }
+  }
+
+  function getTxt(obj) {
+    if (!obj) return '';
+    return obj[lang] || obj.vi;
+  }
+
+  function fmt(val, dec) {
+    return dec > 0 ? val.toFixed(dec) : Math.round(val).toString();
+  }
+
+  function formatDuration(sec) {
+    var s = Math.max(0, Math.ceil(sec));
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var r = s % 60;
+    var mm = (m < 10 ? '0' : '') + m;
+    var ss = (r < 10 ? '0' : '') + r;
+    if (h > 0) {
+      var hh = (h < 10 ? '0' : '') + h;
+      return hh + ':' + mm + ':' + ss;
+    }
+    return mm + ':' + ss;
+  }
+
+  function getItemQtyText(ingRef) {
+    if (!ingRef) return '';
+    for (var i = 0; i < ITEMS_DATA.length; i++) {
+      if (ITEMS_DATA[i].id === ingRef) {
+        var val = ITEMS_DATA[i].perKg * masterKg;
+        return fmt(val, ITEMS_DATA[i].dec) + ' ' + ITEMS_DATA[i].unit;
+      }
+    }
+    return '';
+  }
+
+  function getSvgIcon(heat) {
+    if (heat === 'cold') {
+      return '<svg class="svg-snow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/><line x1="19.1" y1="4.9" x2="4.9" y2="19.1"/></svg>';
+    }
+    if (heat === 'high') {
+      return '<svg class="svg-flame" width="26" height="22" viewBox="0 0 36 24" fill="#f97316" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"><path d="M8 3C6 6.5 4 8.5 4 12.5a4 4 0 0 0 8 0c0-2-1.2-3.8-2.4-5.4-.4 1.2-1.2 2-2 2 0-2 .4-4 1.2-6.1z"/><path d="M18 2C15.8 6 13.5 8.5 13.5 13a4.5 4.5 0 0 0 9 0c0-2.3-1.4-4.2-2.7-6-.4 1.4-1.3 2.3-2.2 2.3 0-2.3.4-4.5 1.4-7.3z"/><path d="M28 3C26 6.5 24 8.5 24 12.5a4 4 0 0 0 8 0c0-2-1.2-3.8-2.4-5.4-.4 1.2-1.2 2-2 2 0-2 .4-4 1.2-6.1z"/></svg>';
+    }
+    if (heat === 'med') {
+      return '<svg class="svg-flame" width="24" height="22" viewBox="0 0 30 24" fill="#f97316" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"><path d="M10 2.5C7.8 6.2 5.5 8.5 5.5 12.8a4.5 4.5 0 0 0 9 0c0-2.2-1.3-4-2.6-5.8-.4 1.3-1.3 2.2-2.2 2.2 0-2.2.4-4.4 1.3-6.7z"/><path d="M20 2.5C17.8 6.2 15.5 8.5 15.5 12.8a4.5 4.5 0 0 0 9 0c0-2.2-1.3-4-2.6-5.8-.4 1.3-1.3 2.2-2.2 2.2 0-2.2.4-4.4 1.3-6.7z"/></svg>';
+    }
+    return '<svg class="svg-flame" width="22" height="22" viewBox="0 0 24 24" fill="#f97316" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"><path d="M12 2C9.5 6 7 8.5 7 13a5 5 0 0 0 10 0c0-2.5-1.5-4.5-3-6.5-.5 1.5-1.5 2.5-2.5 2.5 0-2.5.5-5 1.5-7z"/></svg>';
+  }
+
+  function setLang(newLang) {
+    lang = newLang;
+    document.getElementById('btn-vi').classList.toggle('active', lang === 'vi');
+    document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+    renderAll();
+  }
+
+  function renderAll() {
+    document.getElementById('uiTitle').textContent = getTxt(UI.title);
+    document.getElementById('uiPrintBtn').textContent = getTxt(UI.printBtn);
+    document.getElementById('uiSliderTitle').textContent = getTxt(UI.sliderTitle);
+    document.getElementById('btnCopy').textContent = getTxt(UI.copyBtn);
+    document.getElementById('uiTableTitle').textContent = getTxt(UI.tableTitle);
+    document.getElementById('colIng').textContent = getTxt(UI.colIng);
+    document.getElementById('colQty').textContent = getTxt(UI.colQty);
+    document.getElementById('colPrep').textContent = getTxt(UI.colPrep);
+    document.getElementById('uiStepsTitle').textContent = getTxt(UI.stepsTitle);
+    document.getElementById('uiChainsTitle').textContent = getTxt(UI.chainsTitle);
+    document.getElementById('uiNotesTitle').textContent = getTxt(UI.notesTitle);
+    document.getElementById('alarmTitle').textContent = getTxt(UI.alarmTitle);
+    document.getElementById('btnStopAlarm').textContent = getTxt(UI.stopAlarm);
+    document.getElementById('modalTitle').textContent = getTxt(UI.modalTitle);
+    document.getElementById('modalDesc').textContent = getTxt(UI.modalDesc);
+    document.getElementById('modalCloseBtn').textContent = getTxt(UI.modalClose);
+    document.getElementById('modalPrintBtn').textContent = getTxt(UI.modalPrint);
+    document.getElementById('kgDisplay').textContent = masterKg.toFixed(1);
+
+    var presets = [0.5, 1.0, 1.8, 3.0, 5.0, 10.0];
+    var presetsHtml = '';
+    for (var i = 0; i < presets.length; i++) {
+      var p = presets[i];
+      var act = Math.abs(masterKg - p) < 0.05 ? 'active' : '';
+      presetsHtml += '<button class="preset-btn ' + act + '" data-kg="' + p + '" onclick="setKg(parseFloat(this.getAttribute(&quot;data-kg&quot;)))">' + p.toFixed(1) + ' kg</button>';
+    }
+    document.getElementById('presetList').innerHTML = presetsHtml;
+
+    var ingHtml = '';
+    for (var j = 0; j < ITEMS_DATA.length; j++) {
+      var item = ITEMS_DATA[j];
+      var val = item.perKg * masterKg;
+      ingHtml += '<div class="div-grid-row">' +
+                 '<div><div class="ing-title">' + (j + 1) + '. ' + getTxt(item.name) + '</div><span class="ing-tag">' + getTxt(item.group) + '</span></div>' +
+                 '<div class="val-cell">' +
+                 '<div class="qty-box">' + fmt(val, item.dec) + '</div>' +
+                 '<span class="unit-txt">' + item.unit + '</span>' +
+                 '</div>' +
+                 '<div class="col-prep prep-txt">' + getTxt(item.prep) + '</div>' +
+                 '</div>';
+    }
+    document.getElementById('ingTableBody').innerHTML = ingHtml;
+
+    var stepsHtml = '';
+    for (var k = 0; k < STEPS_DATA.length; k++) {
+      var st = STEPS_DATA[k];
+      var badgesHtml = '';
+      for (var b = 0; b < st.badges.length; b++) {
+        badgesHtml += '<span class="tech-badge">' + getTxt(st.badges[b]) + '</span>';
+      }
+      stepsHtml += '<div class="step-item">' +
+                   '<h3>' + getTxt(st.title) + '</h3>' +
+                   '<div class="badge-row">' + badgesHtml + '</div>' +
+                   '<p class="step-desc">' + getTxt(st.desc) + '</p>' +
+                   '<div class="cue-line">' + getTxt(st.cue) + '</div>' +
+                   '<div class="warn-line">' + getTxt(st.warn) + '</div>' +
+                   '</div>';
+    }
+    document.getElementById('stepsGrid').innerHTML = stepsHtml;
+
+    var chainsHtml = '';
+    for (var c = 0; c < CHAINS_DATA.length; c++) {
+      var ch = CHAINS_DATA[c];
+      var nodes = ch.nodes;
+      var totalN = nodes.length;
+      var rowsHtml = '';
+      for (var idx = 0; idx < totalN; idx++) {
+        var nd = nodes[idx];
+        var ratio = totalN > 1 ? (idx / (totalN - 1)) : 0;
+        var sat = Math.round(70 + ratio * 20);
+        var light = Math.round(92 - ratio * 36);
+        var bgNode = 'hsl(206, ' + sat + '%, ' + light + '%)';
+
+        var nodeClass = nd.type === 'step' ? 'metro-node step-node' : 'metro-node';
+        var nodeInner = nd.type === 'step' ? getSvgIcon(nd.heat) : nd.symbol;
+
+        var badgesRow = '';
+        if (nd.badges && nd.badges.length > 0) {
+          badgesRow = '<div class="metro-badges">';
+          for (var mb = 0; mb < nd.badges.length; mb++) {
+            badgesRow += '<span class="metro-badge">' + getTxt(nd.badges[mb]) + '</span>';
+          }
+          badgesRow += '</div>';
+        }
+
+        var rightColHtml = '';
+        if (nd.type === 'ing') {
+          var qTxt = getItemQtyText(nd.ingRef);
+          if (qTxt) {
+            rightColHtml = '<div class="metro-qty-pill">' + qTxt + '</div>';
+          }
+        } else {
+          var tm = timers[nd.timerId];
+          var pct = Math.min(100, Math.max(0, ((tm.durationSec - tm.remainingSec) / tm.durationSec) * 100));
+          var barColor = pct >= 80 ? '#dc2626' : '#f97316';
+          var btnCls = 'btn-timer' + (tm.running ? (pct >= 80 ? ' danger' : ' running') : '');
+          rightColHtml = '<div class="timer-controls no-print">' +
+                         '<button class="' + btnCls + '" id="tbtn-' + tm.id + '" data-tid="' + tm.id + '" onclick="toggleTimer(this.getAttribute(&quot;data-tid&quot;))">⏱️ ' + formatDuration(tm.remainingSec) + '</button>' +
+                         '<button class="btn-timer-reset" title="Reset" data-tid="' + tm.id + '" onclick="resetTimer(this.getAttribute(&quot;data-tid&quot;))">↺</button>' +
+                         '</div>' +
+                         '<div class="step-timer-bar-wrap no-print">' +
+                         '<div class="step-timer-bar" id="tbar-' + tm.id + '" style="width:' + pct + '%;background:' + barColor + ';"></div>' +
+                         '</div>';
+        }
+
+        rowsHtml += '<div class="metro-row">' +
+                    '<div class="metro-rail-col">' +
+                    '<div class="' + nodeClass + '" style="background:' + bgNode + ';">' + nodeInner + '</div>' +
+                    '<div class="metro-line"></div>' +
+                    '</div>' +
+                    '<div class="metro-main-col">' +
+                    '<div class="metro-node-title">' + getTxt(nd.title) + '</div>' +
+                    '<div class="metro-node-desc">' + getTxt(nd.desc) + '</div>' +
+                    badgesRow +
+                    '</div>' +
+                    '<div class="metro-right-col">' + rightColHtml + '</div>' +
+                    '</div>';
+      }
+      chainsHtml += '<div class="chain-block">' +
+                    '<div class="chain-header">' + getTxt(ch.title) + '</div>' +
+                    rowsHtml +
+                    '</div>';
+    }
+    document.getElementById('chainsContainer').innerHTML = chainsHtml;
+
+    var notesHtml = '';
+    for (var ntIdx = 0; ntIdx < NOTES_DATA.length; ntIdx++) {
+      var nt = NOTES_DATA[ntIdx];
+      notesHtml += '<div class="note-item">' +
+                   '<div class="note-title">' + getTxt(nt.title) + '</div>' +
+                   '<div>' + getTxt(nt.body) + '</div>' +
+                   '</div>';
+    }
+    document.getElementById('notesList').innerHTML = notesHtml;
+
+    if (activeAlarmTimerId && timers[activeAlarmTimerId]) {
+      document.getElementById('alarmSub').textContent = getTxt(timers[activeAlarmTimerId].alarmLabel);
+    }
+  }
+
+  function setKg(val) {
+    masterKg = val;
+    document.getElementById('masterSlider').value = val;
+    renderAll();
+  }
+
+  document.getElementById('masterSlider').addEventListener('input', function(e) {
+    masterKg = parseFloat(e.target.value);
+    renderAll();
+  });
+
+  function createSilentWavUrl() {
+    var sampleRate = 8000;
+    var numSamples = sampleRate * 2;
+    var buffer = new ArrayBuffer(44 + numSamples);
+    var view = new DataView(buffer);
+    function writeStr(off, s) {
+      for (var i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+    }
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + numSamples, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate, true);
+    view.setUint16(32, 1, true);
+    view.setUint16(34, 8, true);
+    writeStr(36, 'data');
+    view.setUint32(40, numSamples, true);
+    for (var i = 0; i < numSamples; i++) view.setUint8(44 + i, 128);
+    var blob = new Blob([buffer], { type: 'audio/wav' });
+    return URL.createObjectURL(blob);
+  }
+
+  function createRadialWavUrl() {
+    var sampleRate = 22050;
+    var duration = 0.8;
+    var numSamples = Math.floor(sampleRate * duration);
+    var buffer = new ArrayBuffer(44 + numSamples * 2);
+    var view = new DataView(buffer);
+    function writeStr(off, s) {
+      for (var i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+    }
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + numSamples * 2, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, numSamples * 2, true);
+    for (var i = 0; i < numSamples; i++) {
+      var t = i / sampleRate;
+      var freq = t < 0.35 ? 1760 : 2093;
+      var env = Math.sin(Math.PI * Math.min(1, (t % 0.35) / 0.35));
+      var sample = Math.sin(2 * Math.PI * freq * t) * env * 0.75;
+      view.setInt16(44 + i * 2, Math.floor(sample * 32767), true);
+    }
+    var blob = new Blob([buffer], { type: 'audio/wav' });
+    return URL.createObjectURL(blob);
+  }
+
+  function updateBackgroundAudioState() {
+    var anyRunning = false;
+    var keys = Object.keys(timers);
+    for (var i = 0; i < keys.length; i++) {
+      if (timers[keys[i]].running) {
+        anyRunning = true;
+        break;
+      }
+    }
+    if (anyRunning) {
+      if (!bgAudio) {
+        bgAudio = new Audio(createSilentWavUrl());
+        bgAudio.loop = true;
+      }
+      bgAudio.play().catch(function() {});
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.playbackState = 'playing';
+      }
+    } else {
+      if (bgAudio) {
+        bgAudio.pause();
+      }
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.playbackState = 'none';
+      }
+    }
+  }
+
+  function toggleTimer(id) {
+    var tm = timers[id];
+    if (!tm) return;
+    if (tm.running) {
+      tm.remainingSec = Math.max(0, (tm.endTimeMs - Date.now()) / 1000);
+      tm.running = false;
+      tm.endTimeMs = null;
+    } else {
+      if (tm.remainingSec <= 0) tm.remainingSec = tm.durationSec;
+      tm.running = true;
+      tm.endTimeMs = Date.now() + tm.remainingSec * 1000;
+    }
+    updateBackgroundAudioState();
+    updateTimerDom(id);
+  }
+
+  function resetTimer(id) {
+    var tm = timers[id];
+    if (!tm) return;
+    tm.running = false;
+    tm.endTimeMs = null;
+    tm.remainingSec = tm.durationSec;
+    updateBackgroundAudioState();
+    updateTimerDom(id);
+  }
+
+  function updateTimerDom(id) {
+    var tm = timers[id];
+    if (!tm) return;
+    var btn = document.getElementById('tbtn-' + id);
+    var bar = document.getElementById('tbar-' + id);
+    var pct = Math.min(100, Math.max(0, ((tm.durationSec - tm.remainingSec) / tm.durationSec) * 100));
+    var barColor = pct >= 80 ? '#dc2626' : '#f97316';
+    if (btn) {
+      btn.textContent = '⏱️ ' + formatDuration(tm.remainingSec);
+      btn.className = 'btn-timer' + (tm.running ? (pct >= 80 ? ' danger' : ' running') : '');
+    }
+    if (bar) {
+      bar.style.width = pct + '%';
+      bar.style.background = barColor;
+    }
+  }
+
+  function triggerAlarm(id) {
+    activeAlarmTimerId = id;
+    var tm = timers[id];
+    document.getElementById('alarmTitle').textContent = getTxt(UI.alarmTitle);
+    document.getElementById('alarmSub').textContent = getTxt(tm.alarmLabel);
+    document.getElementById('btnStopAlarm').textContent = getTxt(UI.stopAlarm);
+    document.getElementById('alarmOverlay').classList.add('open');
+
+    if (!alarmAudio) {
+      alarmAudio = new Audio(createRadialWavUrl());
+    }
+    function playOnce() {
+      if (alarmAudio) {
+        alarmAudio.currentTime = 0;
+        alarmAudio.play().catch(function() {});
+      }
+      if (navigator.vibrate) {
+        navigator.vibrate([400, 200, 400]);
+      }
+    }
+    playOnce();
+    if (alarmInterval) clearInterval(alarmInterval);
+    alarmInterval = setInterval(playOnce, 1400);
+  }
+
+  function stopAlarm() {
+    document.getElementById('alarmOverlay').classList.remove('open');
+    if (alarmInterval) {
+      clearInterval(alarmInterval);
+      alarmInterval = null;
+    }
+    if (alarmAudio) {
+      alarmAudio.pause();
+    }
+    if (navigator.vibrate) {
+      navigator.vibrate(0);
+    }
+    activeAlarmTimerId = null;
+  }
+
+  setInterval(function() {
+    var keys = Object.keys(timers);
+    var stateChanged = false;
+    for (var i = 0; i < keys.length; i++) {
+      var tm = timers[keys[i]];
+      if (tm.running) {
+        var rem = (tm.endTimeMs - Date.now()) / 1000;
+        if (rem <= 0) {
+          tm.remainingSec = 0;
+          tm.running = false;
+          tm.endTimeMs = null;
+          stateChanged = true;
+          updateTimerDom(tm.id);
+          triggerAlarm(tm.id);
+        } else {
+          tm.remainingSec = rem;
+          updateTimerDom(tm.id);
+        }
+      }
+    }
+    if (stateChanged) {
+      updateBackgroundAudioState();
+    }
+  }, 250);
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+
+  function copyList() {
+    var nl = String.fromCharCode(10);
+    var titleTxt = getTxt(UI.title) + ' (' + masterKg.toFixed(1) + ' kg)';
+    var lines = [];
+    for (var i = 0; i < ITEMS_DATA.length; i++) {
+      var item = ITEMS_DATA[i];
+      var val = item.perKg * masterKg;
+      lines.push((i + 1) + '. ' + getTxt(item.name) + ': ' + fmt(val, item.dec) + ' ' + item.unit);
+    }
+    var fullText = titleTxt + nl + lines.join(nl);
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(fullText).catch(function() { fallbackCopy(fullText); });
+    } else {
+      fallbackCopy(fullText);
+    }
+
+    var btn = document.getElementById('btnCopy');
+    btn.textContent = getTxt(UI.copiedBtn);
+    setTimeout(function() { btn.textContent = getTxt(UI.copyBtn); }, 2000);
+  }
+
+  function handlePrint() {
+    var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    if (isMobile) {
+      document.getElementById('printModal').classList.add('open');
+    } else {
+      window.print();
+    }
+  }
+
+  function triggerSystemPrint() {
+    document.getElementById('printModal').classList.remove('open');
+    setTimeout(function() { window.print(); }, 200);
+  }
+
+  function closePrintModal(e) {
+    if (e.target.id === 'printModal') {
+      document.getElementById('printModal').classList.remove('open');
+    }
+  }
+
+  initTimers();
+  renderAll();
+</script>
+</body>
+</html>
