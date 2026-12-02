@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Công thức và qui trình làm kimchi</title>
+  <title>Công thức và qui trình làm Kimchi truyền thống</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -82,7 +82,7 @@
     }
     .btn-print:hover { opacity: 0.9; }
 
-    /* Khoi 2: Thanh truot trong tam duy nhat */
+    /* Khoi 2: Khung Thanh truot trong tam duy nhat */
     .slider-panel {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: #ffffff;
@@ -628,7 +628,7 @@
 <div class="wrap">
   <!-- KHOI 1: HEADER TOI GIAN -->
   <div class="card header">
-    <h1 id="uiTitle">Công thức và qui trình làm kimchi</h1>
+    <h1 id="uiTitle">Công thức và qui trình làm Kimchi truyền thống</h1>
     <div class="controls-top no-print">
       <div class="lang-group">
         <button class="lang-btn active" id="btn-vi" onclick="setLang('vi')">VI</button>
@@ -691,7 +691,7 @@
     <div class="alarm-bell">🔔</div>
     <div class="alarm-title" id="alarmTitle">Hết thời gian</div>
   </div>
-  <div class="alarm-sub" id="alarmSub">Thao tác - 30p00</div>
+  <div class="alarm-sub" id="alarmSub">Rắc muối ướp rút nước 30 phút - 30p00</div>
   <button class="btn-stop-alarm" id="btnStopAlarm" onclick="stopAlarm()">Tắt chuông</button>
 </div>
 
@@ -712,7 +712,7 @@
   var cabbageKg = 2.7;
 
   var UI = {
-    title: { vi: 'Công thức và qui trình làm kimchi', ru: 'Рецепт и технология приготовления кимчи' },
+    title: { vi: 'Công thức và qui trình làm Kimchi truyền thống', ru: 'Рецепт и технология приготовления традиционного кимчи' },
     printBtn: { vi: '🖨️ In phiếu', ru: '🖨️ Печать' },
     sliderTitle: { vi: 'Khối lượng cải thảo tươi (Nguyên liệu gốc)', ru: 'Вес свежей пекинской капусты (База)' },
     copyBtn: { vi: '📋 Danh sách nguyên liệu', ru: '📋 Список ингредиентов' },
@@ -752,7 +752,7 @@
       group: { vi: 'Hồ nếp nền', ru: 'Рисовый клейстер' },
       name: { vi: 'Nước lọc nấu hồ', ru: 'Вода для клейстера' },
       perKg: 177.8, dec: 0, unit: 'ml',
-      prep: { vi: 'Đun cùng bột nếp 10 phút, để nguội 100% trước khi trộn ớt', ru: 'Варить с мукой 10 мин, полностью остудить до комнатной температуры' }
+      prep: { vi: 'Đun cùng bột nếp 10 phút, để nguội hoàn toàn trước khi trộn gia vị cay', ru: 'Варить с мукой 10 мин, полностью остудить до комнатной температуры' }
     },
     {
       id: 'brown_sugar',
@@ -764,9 +764,9 @@
     {
       id: 'radish',
       group: { vi: 'Rau củ giòn', ru: 'Овощной наполнитель' },
-      name: { vi: 'Củ cải trắng Hàn Quốc', ru: 'Корейская редька' },
+      name: { vi: 'Củ cải trắng', ru: 'Редька белая' },
       perKg: 92.6, dec: 0, unit: 'g',
-      prep: { vi: 'Gọt vỏ, rửa sạch, thái que sợi chỉ 2-3 mm', ru: 'Очистить, нарезать тонкой соломкой 2-3 мм' }
+      prep: { vi: 'Gọt vỏ, rửa sạch, thái que sợi nhỏ 2-3 mm', ru: 'Очистить, нарезать тонкой соломкой 2-3 мм' }
     },
     {
       id: 'scallion',
@@ -778,14 +778,14 @@
     {
       id: 'chives',
       group: { vi: 'Rau thơm', ru: 'Зелень и травы' },
-      name: { vi: 'Hẹ lá châu Á', ru: 'Азиатский лук-джусай' },
+      name: { vi: 'Hẹ lá', ru: 'Лук джусай' },
       perKg: 22.2, dec: 0, unit: 'g',
       prep: { vi: 'Cắt khúc 4-5 cm, có thể tăng thêm hành lá nếu thiếu', ru: 'Нарезать по 4-5 см, можно заменить зеленым луком' }
     },
     {
       id: 'minari',
       group: { vi: 'Rau thơm', ru: 'Зелень и травы' },
-      name: { vi: 'Rau cần nước', ru: 'Омежник японский' },
+      name: { vi: 'Rau cần nước', ru: 'Омежник' },
       perKg: 14.8, dec: 0, unit: 'g',
       prep: { vi: 'Nhặt bỏ cọng già, cắt khúc 4-5 cm', ru: 'Удалить жесткие стебли, нарезать 4-5 см' }
     },
@@ -813,21 +813,21 @@
     {
       id: 'fish_sauce',
       group: { vi: 'Nước mắm, tép muối', ru: 'Рыбная основа' },
-      name: { vi: 'Nước mắm cá cơm ngon', ru: 'Рыбный соус анчоусный' },
+      name: { vi: 'Nước mắm cá cơm ngon', ru: 'Рыбный соус из анчоусов' },
       perKg: 44.4, dec: 0, unit: 'ml',
       prep: { vi: 'Độ đạm 35-40 độ, đổ trực tiếp vào sốt hồ nếp nguội', ru: 'Плотность 35-40 градусов, влить в остывший клейстер' }
     },
     {
       id: 'shrimp',
       group: { vi: 'Nước mắm, tép muối', ru: 'Рыбная основа' },
-      name: { vi: 'Tép muối lên men Hàn Quốc', ru: 'Соленые креветки' },
+      name: { vi: 'Tép muối lên men', ru: 'Соленые креветки' },
       perKg: 16.7, dec: 0, unit: 'g',
       prep: { vi: 'Vắt nhẹ nước cốt vào âu, băm nhuyễn phần xác tép', ru: 'Отжать сок в миску, креветки мелко порубить ножом' }
     },
     {
       id: 'chili',
       group: { vi: 'Ớt bột tạo màu', ru: 'Острый перец' },
-      name: { vi: 'Ớt bột Hàn Quốc vảy thô', ru: 'Красный перец хлопьями' },
+      name: { vi: 'Ớt bột vảy thô', ru: 'Красный перец хлопьями' },
       perKg: 66.7, dec: 0, unit: 'g',
       prep: { vi: 'Trộn đều khi hồ nếp đã nguội hoàn toàn', ru: 'Вмешать в полностью остывший клейстер' }
     }
@@ -849,7 +849,7 @@
         ru: '👁️ Признак: Листья мягкие и гибкие, свободно сгибаются дугой без хруста и излома.'
       },
       warn: {
-        vi: '⚠️ Lưu ý: Không dùng muối tinh i-ốt hạt mịn vì làm nhũn cải, xát kỹ muối vào phần cuống trắng dày.',
+        vi: '⚠️ Lưu ý: Không dùng muối tinh hạt mịn vì làm nhũn cải, xát kỹ muối vào phần cuống trắng dày.',
         ru: '⚠️ Внимание: Не используйте мелкую соль, тщательно промажьте белое основание.'
       }
     },
@@ -1043,7 +1043,7 @@
     {
       title: { vi: 'Vai trò bắt buộc của hồ nếp, tép muối', ru: 'Роль рисового клейстера, соленых креветок' },
       body: {
-        vi: 'Hồ nếp tạo lớp keo tự nhiên giữ gia vị bám chặt vào bề mặt trơn của lá cải thảo thay vì chảy loãng xuống đáy hộp, tép muối lên men mang lại hậu vị ngọt sâu đậm đà chuẩn truyền thống Hàn Quốc.',
+        vi: 'Hồ nếp tạo lớp keo tự nhiên giữ gia vị bám chặt vào bề mặt trơn của lá cải thảo thay vì chảy loãng xuống đáy hộp, tép muối lên men mang lại hậu vị ngọt sâu đậm đà chuẩn truyền thống.',
         ru: 'Рисовый клейстер удерживает специи на гладких листьях капусты, не давая пасте стекать на дно, ферментированные креветки обеспечивают глубокий традиционный вкус.'
       }
     },
