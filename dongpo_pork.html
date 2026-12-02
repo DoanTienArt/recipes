@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Công thức và quy trình làm Thịt Kho Đông Pha (Dongpo Pork)</title>
+  <title>Thịt Kho Đông Pha (Dongpo Pork)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: #f1f5f9;
       color: #1e293b;
-      padding: 16px 12px 48px;
       line-height: 1.5;
+      padding: 16px 12px 48px;
     }
     .wrap {
       max-width: 960px;
@@ -20,8 +20,6 @@
       flex-direction: column;
       gap: 16px;
     }
-
-    /* Card */
     .card {
       background: #ffffff;
       border-radius: 16px;
@@ -30,13 +28,13 @@
       overflow: hidden;
     }
 
-    /* Header */
+    /* Khoi 1: Header toi gian */
     .header {
       padding: 20px 24px;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
     }
     .header h1 {
@@ -44,68 +42,79 @@
       font-weight: 800;
       color: #0f172a;
     }
-    .controls-top {
+    .header-actions {
       display: flex;
-      gap: 8px;
       align-items: center;
-      flex-wrap: wrap;
+      gap: 10px;
     }
     .lang-group {
-      display: flex;
       background: #f1f5f9;
       padding: 4px;
       border-radius: 10px;
+      display: flex;
+      gap: 4px;
     }
     .lang-btn {
       border: none;
       background: transparent;
-      padding: 6px 12px;
+      color: #64748b;
       font-size: 12px;
       font-weight: 600;
-      color: #64748b;
+      padding: 6px 12px;
       border-radius: 7px;
       cursor: pointer;
-      transition: all 0.15s;
     }
     .lang-btn.active {
       background: #ffffff;
       color: #2563eb;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
     }
-    .btn-print {
-      border: none;
+    .print-btn {
       background: #0f172a;
       color: #ffffff;
+      border: none;
       padding: 8px 14px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-print:hover { opacity: 0.9; }
 
-    /* Master Slider Panel */
+    /* Khoi 2: Thanh truot trong tam */
     .slider-panel {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: #ffffff;
       padding: 24px;
       border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
     }
     .slider-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
+      align-items: center;
       flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
     }
     .slider-title {
       font-size: 12px;
       font-weight: 800;
       color: #fbbf24;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.4px;
+    }
+    .slider-right-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-left: auto;
     }
     .kg-display {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+    .kg-num {
       font-size: 40px;
       font-weight: 900;
       color: #fbbf24;
@@ -114,40 +123,43 @@
     }
     .kg-unit {
       font-size: 18px;
-      color: #e2e8f0;
       font-weight: 700;
-      margin-left: 4px;
+      color: #e2e8f0;
     }
+    .copy-list-btn {
+      background: #2563eb;
+      border: 1.5px solid #60a5fa;
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-list-btn:hover { background: #1d4ed8; }
     input[type="range"] {
       width: 100%;
-      margin: 18px 0 12px;
       height: 10px;
-      border-radius: 8px;
-      cursor: pointer;
       accent-color: #f59e0b;
+      cursor: pointer;
+      margin-bottom: 16px;
     }
-    .presets {
+    .presets-bar {
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 14px;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
       gap: 8px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
-    }
-    .preset-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
     }
     .preset-btn {
-      background: rgba(255, 255, 255, 0.14);
-      border: none;
+      background: rgba(255,255,255,0.14);
       color: #ffffff;
-      padding: 5px 10px;
-      border-radius: 7px;
+      border: none;
       font-size: 12px;
-      font-family: monospace;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
       cursor: pointer;
     }
     .preset-btn.active {
@@ -155,147 +167,84 @@
       color: #0f172a;
       font-weight: 800;
     }
-    .reset-link {
-      background: none;
-      border: none;
-      color: #93c5fd;
-      font-size: 12px;
-      text-decoration: underline;
-      cursor: pointer;
-    }
 
-    /* Ingredients Div Grid */
-    .table-head-bar {
-      padding: 16px 20px;
+    /* Khoi 3: Bang dinh luong nguyen lieu */
+    .table-header {
       background: #f8fafc;
       border-bottom: 1px solid #e2e8f0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      padding: 16px 20px;
     }
-    .table-title-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 6px;
-    }
-    .table-title-main {
+    .table-title {
       font-size: 16px;
       font-weight: 800;
       color: #0f172a;
     }
-    .table-title-hint {
-      font-size: 14px;
-      font-weight: 400;
-      font-style: italic;
-      color: #475569;
-    }
-    .btn-copy {
-      background: #2563eb;
-      color: #ffffff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-copy:hover { background: #1d4ed8; }
-
-    .div-grid-header, .div-grid-row {
+    .grid-head {
       display: grid;
-      grid-template-columns: 2.2fr 1.2fr 2.4fr;
-      align-items: center;
-      padding: 12px 20px;
-      border-bottom: 1px solid #e2e8f0;
-      gap: 10px;
-    }
-    .div-grid-header {
+      grid-template-columns: 2.2fr 1.1fr 2.5fr;
+      padding: 10px 20px;
       background: #f1f5f9;
+      color: #64748b;
       font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
-      color: #64748b;
-      letter-spacing: 0.03em;
+      border-bottom: 1px solid #e2e8f0;
     }
-    .div-grid-row:last-child { border-bottom: none; }
-    .div-grid-row:hover { background: #f8fafc; }
-
-    @media (max-width: 640px) {
-      .div-grid-header, .div-grid-row {
-        grid-template-columns: 1.6fr 1.1fr;
-        padding: 12px 14px;
-      }
-      .col-prep {
-        grid-column: 1 / -1;
-        font-size: 12px;
-        color: #64748b;
-        padding-top: 2px;
-      }
+    .grid-row {
+      display: grid;
+      grid-template-columns: 2.2fr 1.1fr 2.5fr;
+      padding: 12px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      align-items: center;
+      gap: 10px;
     }
-
-    .ing-title {
-      font-weight: 700;
+    .grid-row:last-child { border-bottom: none; }
+    .ing-name {
       font-size: 14px;
+      font-weight: 700;
       color: #0f172a;
     }
-    .ing-tag {
+    .ing-group {
       display: inline-block;
+      margin-top: 3px;
       font-size: 11px;
       background: #f1f5f9;
       color: #64748b;
-      padding: 1px 7px;
       border-radius: 5px;
-      margin-top: 3px;
+      padding: 1px 7px;
+      font-weight: 600;
     }
-    .val-cell {
+    .qty-cell {
       display: flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
     }
-    .scrub-box {
-      min-width: 76px;
+    .qty-box {
+      min-width: 74px;
       text-align: center;
-      padding: 6px 10px;
       background: #eff6ff;
       border: 1.5px solid #bfdbfe;
       border-radius: 8px;
-      font-family: monospace;
+      color: #2563eb;
       font-size: 15px;
       font-weight: 800;
-      color: #2563eb;
-      cursor: ns-resize;
-      user-select: none;
-      touch-action: none;
-      transition: transform 0.1s, background 0.15s;
+      font-family: monospace;
+      padding: 5px 8px;
     }
-    .scrub-box:hover {
-      border-color: #2563eb;
-      background: #dbeafe;
-    }
-    .scrub-box.active {
-      background: #2563eb;
-      color: #ffffff;
-      border-color: #2563eb;
-      transform: scale(1.06);
-    }
-    .unit-txt {
+    .qty-unit {
       font-size: 13px;
-      font-weight: 600;
-      color: #64748b;
-      width: 26px;
-    }
-    .prep-txt {
-      font-size: 13px;
+      font-weight: 700;
       color: #475569;
+      font-family: monospace;
+    }
+    .prep-cell {
+      font-size: 13px;
+      color: #334155;
     }
 
-    /* 4 Stages Section */
-    .section-box { padding: 20px; }
-    .section-title {
+    /* Khoi 4: Quy trinh 4 giai doan */
+    .section-card { padding: 20px; }
+    .section-heading {
       font-size: 16px;
       font-weight: 800;
       color: #0f172a;
@@ -306,28 +255,27 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
-    @media (max-width: 720px) {
-      .steps-grid { grid-template-columns: 1fr; }
-    }
     .step-item {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 12px;
       padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
     }
-    .step-item h3 {
+    .step-title {
       font-size: 12px;
       font-weight: 800;
       color: #2563eb;
       text-transform: uppercase;
     }
-    .badge-row {
+    .badges-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin: 6px 0 8px;
     }
-    .tech-badge {
+    .badge {
       font-size: 11px;
       font-weight: 700;
       padding: 2px 8px;
@@ -337,23 +285,193 @@
       color: #334155;
     }
     .step-desc {
-      font-size: 13px;
-      color: #334155;
+      font-size: 13.5px;
+      color: #1e293b;
+      line-height: 1.55;
     }
-    .cue-line {
+    .step-cue {
       font-size: 12px;
       color: #0f766e;
       font-weight: 600;
-      margin-top: 6px;
+      margin-top: 8px;
     }
-    .warn-line {
+    .step-warn {
       font-size: 12px;
       color: #b45309;
       font-weight: 600;
       margin-top: 4px;
     }
 
-    /* Notes List */
+    /* Khoi 5: Chuoi thao tac truc doc */
+    .track-block {
+      margin-bottom: 20px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+    .track-block:last-child { margin-bottom: 0; }
+    .track-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .metro-row {
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      gap: 12px;
+      position: relative;
+      padding-bottom: 16px;
+    }
+    .metro-row:last-child { padding-bottom: 0; }
+    .metro-rail-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .metro-line {
+      position: absolute;
+      top: 44px;
+      bottom: -16px;
+      width: 4px;
+      background: #cbd5e1;
+      z-index: 1;
+    }
+    .metro-row:last-child .metro-line { display: none; }
+    .metro-node {
+      width: 44px;
+      height: 44px;
+      border: 2px solid #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #0f172a;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+    .metro-node.is-circle { border-radius: 50%; }
+    .metro-node.is-step { border-radius: 13px; }
+    .metro-main-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .metro-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .metro-desc {
+      font-size: 12.5px;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .metro-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .metro-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+    }
+    .metro-right-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+    }
+    .metro-qty-pill {
+      font-family: monospace;
+      font-size: 13px;
+      font-weight: 800;
+      color: #2563eb;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .timer-btn {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: monospace;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .timer-btn.running {
+      background: #f97316;
+      color: #ffffff;
+    }
+    .timer-btn.urgent {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    .reset-timer-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-timer-bar-wrap {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 6px;
+      display: none;
+    }
+    .step-timer-bar-wrap.visible { display: block; }
+    .step-timer-bar {
+      height: 100%;
+      width: 0%;
+      background: #f97316;
+      transition: width 0.25s linear, background 0.25s;
+    }
+
+    @keyframes pulseScale {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
+    .svg-pulse {
+      animation: pulseScale 1.6s infinite ease-in-out;
+      transform-origin: center;
+    }
+
+    /* Khoi 6: Ghi chu ky thuat */
     .notes-list {
       display: flex;
       flex-direction: column;
@@ -375,553 +493,1053 @@
       margin-bottom: 4px;
     }
 
-    /* Mobile Print Modal */
-    .modal-backdrop {
+    /* Alarm Overlay Toan Man Hinh */
+    .alarm-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #b91c1c;
+      color: #ffffff;
+      z-index: 9999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 24px;
+    }
+    .alarm-overlay.active { display: flex; }
+    .alarm-header {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+    .alarm-detail {
+      font-size: 20px;
+      font-weight: 700;
+      background: rgba(0,0,0,0.22);
+      padding: 14px 22px;
+      border-radius: 12px;
+      max-width: 520px;
+    }
+    .alarm-stop-btn {
+      background: #ffffff;
+      color: #b91c1c;
+      border: none;
+      padding: 16px 36px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+
+    /* Toast & Print Modal */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.25s;
+      z-index: 3000;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.6);
-      z-index: 999;
+      z-index: 4000;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
+    .modal-overlay.open { display: flex; }
+    .modal-box {
       background: #ffffff;
       border-radius: 16px;
+      padding: 20px;
       max-width: 400px;
       width: 100%;
-      padding: 20px;
-      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+      text-align: center;
     }
-    .modal-card h3 {
-      font-size: 16px;
-      font-weight: 800;
-      color: #0f172a;
-      margin-bottom: 8px;
-    }
-    .modal-card p {
-      font-size: 13px;
-      color: #475569;
-      margin-bottom: 16px;
-    }
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-    }
-    .btn-sec {
-      background: #f1f5f9;
-      color: #334155;
-      border: none;
-      padding: 8px 14px;
+    .modal-box h3 { font-size: 16px; margin-bottom: 8px; color: #0f172a; }
+    .modal-box p { font-size: 13px; color: #475569; margin-bottom: 16px; }
+    .modal-btns { display: flex; gap: 8px; justify-content: center; }
+    .modal-btns button {
+      padding: 8px 16px;
       border-radius: 8px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
+      border: none;
       cursor: pointer;
     }
+    .btn-primary { background: #2563eb; color: #ffffff; }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
 
+    @media (max-width: 720px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-head { display: none; }
+      .grid-row {
+        grid-template-columns: 1.6fr 1.1fr;
+        padding: 12px 16px;
+      }
+      .prep-cell {
+        grid-column: 1 / -1;
+        font-size: 12px;
+        color: #64748b;
+        border-top: 1px dashed #e2e8f0;
+        padding-top: 6px;
+      }
+      .metro-row {
+        grid-template-columns: 44px 1fr auto;
+        gap: 8px;
+      }
+      .metro-node {
+        width: 38px;
+        height: 38px;
+        font-size: 13px;
+      }
+      .metro-line { top: 38px; }
+    }
     @media print {
-      .no-print { display: none !important; }
       body { background: #ffffff; padding: 0; }
-      .card { box-shadow: none; border: 1px solid #cbd5e1; }
-      .slider-panel { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .slider-panel input[type="range"], .presets-bar, .copy-list-btn, .print-btn, .lang-group, .modal-overlay, .alarm-overlay, .reset-timer-btn { display: none !important; }
+      .slider-panel { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000; padding: 12px; }
+      .kg-num, .slider-title, .kg-unit { color: #000000 !important; }
+      .card { box-shadow: none; border: 1px solid #cccccc; }
     }
   </style>
 </head>
 <body>
-
-<div class="wrap">
-  <!-- HEADER -->
-  <div class="card header">
-    <h1 id="uiTitle">Công thức và quy trình làm Thịt Kho Đông Pha</h1>
-    <div class="controls-top no-print">
-      <div class="lang-group">
-        <button class="lang-btn active" id="btn-vi" onclick="setLang('vi')">VI</button>
-        <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
-      </div>
-      <button class="btn-print" id="uiPrintBtn" onclick="handlePrint()">🖨️ In phiếu</button>
-    </div>
-  </div>
-
-  <!-- MASTER SLIDER PANEL -->
-  <div class="slider-panel">
-    <div class="slider-top">
-      <div class="slider-title" id="uiSliderTitle">Khối lượng thịt ba chỉ lợn (Nguyên liệu gốc)</div>
-      <div>
-        <span class="kg-display" id="kgDisplay">1.0</span><span class="kg-unit">kg</span>
+  <div class="wrap">
+    <!-- Khoi 1: Header toi gian -->
+    <div class="card header">
+      <h1 id="appTitle">Thịt Kho Đông Pha</h1>
+      <div class="header-actions">
+        <div class="lang-group">
+          <button class="lang-btn active" id="btnVi" onclick="setLang('vi')">VI</button>
+          <button class="lang-btn" id="btnRu" onclick="setLang('ru')">RU</button>
+        </div>
+        <button class="print-btn" id="btnPrint" onclick="handlePrint()">🖨️ In phiếu</button>
       </div>
     </div>
-    <input type="range" id="masterSlider" min="0.5" max="15.0" step="0.1" value="1.0">
-    <div class="presets no-print">
-      <div class="preset-list" id="presetList"></div>
-      <button class="reset-link" id="uiResetBtn" onclick="recalculateAll()">Đặt lại tỷ lệ gốc</button>
-    </div>
-  </div>
 
-  <!-- INGREDIENTS TABLE -->
-  <div class="card">
-    <div class="table-head-bar">
-      <div class="table-title-wrap">
-        <span class="table-title-main" id="uiTableTitle">Bảng định lượng nguyên liệu</span>
-        <span class="table-title-hint" id="uiTableHint">(Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)</span>
+    <!-- Khoi 2: Thanh truot trong tam -->
+    <div class="slider-panel">
+      <div class="slider-top">
+        <div class="slider-title" id="sliderLabel">KHỐI LƯỢNG THỊT BA CHỈ CHUẨN</div>
+        <div class="slider-right-cluster">
+          <div class="kg-display">
+            <span class="kg-num" id="kgDisplay">1.0</span>
+            <span class="kg-unit">kg</span>
+          </div>
+          <button class="copy-list-btn" id="btnCopy" onclick="copyIngredients()">📋 Danh sách nguyên liệu</button>
+        </div>
       </div>
-      <button class="btn-copy no-print" id="btnCopy" onclick="copyList()">📋 Danh sách nguyên liệu</button>
+      <input type="range" id="kgSlider" min="0.5" max="15.0" step="0.1" value="1.0">
+      <div class="presets-bar" id="presetsContainer"></div>
     </div>
-    <div class="div-grid-header">
-      <div id="colIng">Nguyên liệu</div>
-      <div style="text-align:center;" id="colQty">Định lượng</div>
-      <div class="col-prep" id="colPrep">Quy cách sơ chế</div>
+
+    <!-- Khoi 3: Bang dinh luong nguyen lieu -->
+    <div class="card">
+      <div class="table-header">
+        <div class="table-title" id="tableTitle">Bảng định lượng nguyên liệu</div>
+      </div>
+      <div class="grid-head">
+        <div id="colIng">Nguyên liệu</div>
+        <div id="colQty">Định lượng</div>
+        <div id="colPrep">Quy cách sơ chế & Kỹ thuật</div>
+      </div>
+      <div id="ingredientsBody"></div>
     </div>
-    <div id="ingTableBody"></div>
-  </div>
 
-  <!-- 4 STAGES -->
-  <div class="card section-box">
-    <h2 class="section-title" id="uiStepsTitle">Quy trình thực hiện (4 giai đoạn)</h2>
-    <div class="steps-grid" id="stepsGrid"></div>
-  </div>
+    <!-- Khoi 4: Quy trinh che bien 4 giai doan -->
+    <div class="card section-card">
+      <div class="section-heading" id="stepsHeading">Quy trình chế biến chuẩn hóa 4 giai đoạn</div>
+      <div class="steps-grid" id="stepsGrid"></div>
+    </div>
 
-  <!-- CHEF NOTES -->
-  <div class="card section-box">
-    <h2 class="section-title" id="uiNotesTitle">Ghi chú & Lưu ý quan trọng</h2>
-    <div class="notes-list" id="notesList"></div>
-  </div>
-</div>
+    <!-- Khoi 5: Chuoi thao tac -->
+    <div class="card section-card">
+      <div class="section-heading" id="metroHeading">Chuỗi thao tác</div>
+      <div id="metroContainer"></div>
+    </div>
 
-<!-- PRINT MODAL -->
-<div class="modal-backdrop no-print" id="printModal" onclick="closePrintModal(event)">
-  <div class="modal-card" onclick="event.stopPropagation()">
-    <h3 id="modalTitle">In hoặc Lưu PDF phiếu công thức</h3>
-    <p id="modalDesc">Nếu trình duyệt trên điện thoại chặn lệnh in tự động, bạn có thể nhấn nút bên dưới hoặc dùng tính năng Chia sẻ → In / Lưu PDF của trình duyệt.</p>
-    <div class="modal-actions">
-      <button class="btn-sec" id="modalCloseBtn" onclick="document.getElementById('printModal').classList.remove('open')">Đóng</button>
-      <button class="btn-copy" id="modalPrintBtn" onclick="triggerSystemPrint()">🖨️ Mở hộp thoại In</button>
+    <!-- Khoi 6: Ghi chu ky thuat -->
+    <div class="card section-card">
+      <div class="section-heading" id="notesHeading">Ghi chú kỹ thuật & Lưu ý quan trọng</div>
+      <div class="notes-list" id="notesList"></div>
     </div>
   </div>
-</div>
 
-<script>
-  var lang = 'vi';
-  var meatKg = 1.0;
-  var currentItems = [];
-  var scrubIdx = null;
-  var startY = 0;
-  var startVal = 0;
+  <!-- Alarm Overlay Toan Man Hinh -->
+  <div class="alarm-overlay" id="alarmOverlay">
+    <div class="alarm-header" id="alarmHeader">🔔 Hết thời gian</div>
+    <div class="alarm-detail" id="alarmDetail"></div>
+    <button class="alarm-stop-btn" id="alarmStopBtn" onclick="stopAlarm()">Tắt chuông</button>
+  </div>
 
-  var UI = {
-    title: { vi: 'Công thức và quy trình làm Thịt Kho Đông Pha', ru: 'Рецепт и технология приготовления Свинины Дунпо' },
-    printBtn: { vi: '🖨️ In phiếu', ru: '🖨️ Печать' },
-    sliderTitle: { vi: 'Khối lượng thịt ba chỉ lợn (Nguyên liệu gốc)', ru: 'Вес свиной грудинки (Базовый ингредиент)' },
-    resetBtn: { vi: 'Đặt lại tỷ lệ gốc', ru: 'Сбросить ручные правки' },
-    tableTitle: { vi: 'Bảng định lượng nguyên liệu', ru: 'Таблица ингредиентов' },
-    tableHint: { vi: '(Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)', ru: '(Тяните числа вверх/вниз для настройки по вкусу)' },
-    copyBtn: { vi: '📋 Danh sách nguyên liệu', ru: '📋 Список ингредиентов' },
-    copiedBtn: { vi: '✅ Đã chép danh sách!', ru: '✅ Скопировано!' },
-    colIng: { vi: 'Nguyên liệu', ru: 'Ингредиент' },
-    colQty: { vi: 'Định lượng', ru: 'Количество' },
-    colPrep: { vi: 'Quy cách sơ chế', ru: 'Способ подготовки' },
-    stepsTitle: { vi: 'Quy trình thực hiện (4 giai đoạn)', ru: 'Пошаговая технология (4 этапа)' },
-    notesTitle: { vi: 'Ghi chú & Lưu ý quan trọng', ru: 'Важные примечания и советы шефа' },
-    modalTitle: { vi: 'In hoặc Lưu PDF phiếu công thức', ru: 'Печать или сохранение в PDF' },
-    modalDesc: { vi: 'Nhấn nút bên dưới để mở trình in của thiết bị (hoặc chọn Chia sẻ → In / Lưu PDF trong trình duyệt).', ru: 'Нажмите кнопку ниже для печати или сохранения документа в PDF.' },
-    modalClose: { vi: 'Đóng', ru: 'Закрыть' },
-    modalPrint: { vi: '🖨️ Mở hộp thoại In', ru: '🖨️ Печать' }
-  };
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
 
-  var ITEMS_DATA = [
-    {
-      group: { vi: 'Sơ chế & Khử mùi', ru: 'Подготовка и бланширование' },
-      name: { vi: 'Hành lá tươi (lót đáy & chần thịt)', ru: 'Зеленый лук (для дна и варки)' },
-      perKg: 100, step: 10, dec: 0, unit: 'g',
-      prep: { vi: 'Rửa sạch để nguyên cây dài, chia đôi: một nửa chần thịt, một nửa lót kín đáy nồi chống cháy', ru: 'Промыть целыми стеблями: половину для варки, половину выстелить на дно кастрюли' }
-    },
-    {
-      group: { vi: 'Sơ chế & Khử mùi', ru: 'Подготовка и бланширование' },
-      name: { vi: 'Gừng tươi thái lát dày', ru: 'Свежий имбирь ломтиками' },
-      perKg: 50, step: 5, dec: 0, unit: 'g',
-      prep: { vi: 'Cạo vỏ, thái lát dày 3–4 mm, chia đôi cho bước chần và bước xếp lót đáy nồi', ru: 'Очистить, нарезать ломтиками 3–4 мм для бланширования и укладки на дно' }
-    },
-    {
-      group: { vi: 'Sơ chế & Khử mùi', ru: 'Подготовка и бланширование' },
-      name: { vi: 'Rượu nấu ăn (chần khử mùi)', ru: 'Кулинарное вино (для бланширования)' },
-      perKg: 30, step: 5, dec: 0, unit: 'ml',
-      prep: { vi: 'Đổ vào nồi nước lạnh ngay từ đầu khi luộc sơ nguyên tảng ba chỉ', ru: 'Добавить в холодную воду при первичном отваривании грудинки' }
-    },
-    {
-      group: { vi: 'Nước sốt kho cốt lõi', ru: 'Основа соуса для тушения' },
-      name: { vi: 'Rượu Thiệu Hưng (Shaoxing)', ru: 'Шаосинское желтое вино' },
-      perKg: 350, step: 25, dec: 0, unit: 'ml',
-      prep: { vi: 'Dùng rượu Thiệu Hưng ủ lâu năm tạo hương thơm nồng đặc trưng của Đông Pha Hàng Châu', ru: 'Выдержанное вино Шаосин для классического глубокого аромата Дунпо' }
-    },
-    {
-      group: { vi: 'Nước sốt kho cốt lõi', ru: 'Основа соуса для тушения' },
-      name: { vi: 'Xì dầu nhạt (Nước tương)', ru: 'Светлый соевый соус' },
-      perKg: 80, step: 5, dec: 0, unit: 'ml',
-      prep: { vi: 'Tạo vị mặn thanh và hương đậu nành lên men tự nhiên', ru: 'Для чистого соленого вкуса и аромата умами' }
-    },
-    {
-      group: { vi: 'Nước sốt kho cốt lõi', ru: 'Основа соуса для тушения' },
-      name: { vi: 'Hắc xì dầu (Nước tương đen)', ru: 'Темный соевый соус' },
-      perKg: 35, step: 5, dec: 0, unit: 'ml',
-      prep: { vi: 'Tạo màu đỏ nâu hổ phách bóng bẩy cho lớp bì lợn', ru: 'Для насыщенного янтарно-красного глянца на свиной коже' }
-    },
-    {
-      group: { vi: 'Nước sốt kho cốt lõi', ru: 'Основа соуса для тушения' },
-      name: { vi: 'Đường phèn tinh thể', ru: 'Леденцовый сахар' },
-      perKg: 65, step: 5, dec: 0, unit: 'g',
-      prep: { vi: 'Đập nhỏ hạt, giúp tạo vị ngọt thanh và độ sánh óng ả khi cô sốt', ru: 'Расколоть на кусочки; дает мягкую сладость и карамельный блеск' }
-    },
-    {
-      group: { vi: 'Nước sốt kho cốt lõi', ru: 'Основа соуса для тушения' },
-      name: { vi: 'Nước lọc nóng (hoặc nước luộc thịt)', ru: 'Горячая вода (или бульон)' },
-      perKg: 300, step: 25, dec: 0, unit: 'ml',
-      prep: { vi: 'Bổ sung đủ lượng lỏng ngập 2/3 khối thịt trong nồi đất', ru: 'Залить так, чтобы жидкость покрывала 2/3 высоты кусков мяса' }
-    },
-    {
-      group: { vi: 'Thảo mộc tạo hương', ru: 'Ароматические специи' },
-      name: { vi: 'Hoa hồi (Đại hồi)', ru: 'Бадьян (звездчатый анис)' },
-      perKg: 3, step: 0.5, dec: 1, unit: 'g',
-      prep: { vi: 'Khoảng 2–3 cánh nguyên vẹn, rửa sạch bụi', ru: 'Около 2–3 целых звездочек, ополоснуть водой' }
-    },
-    {
-      group: { vi: 'Thảo mộc tạo hương', ru: 'Ароматические специи' },
-      name: { vi: 'Quế thanh (Quế chi)', ru: 'Корица (палочка)' },
-      perKg: 4, step: 1, dec: 0, unit: 'g',
-      prep: { vi: '1 mảnh vỏ quế nhỏ dài khoảng 3–4 cm', ru: 'Небольшой кусочек коры длиной 3–4 см' }
-    },
-    {
-      group: { vi: 'Thảo mộc tạo hương', ru: 'Ароматические специи' },
-      name: { vi: 'Lá nguyệt quế khô', ru: 'Лавровый лист сухой' },
-      perKg: 1.5, step: 0.5, dec: 1, unit: 'g',
-      prep: { vi: '2 lá nguyên vẹn, không vò nát để tránh vị đắng', ru: '2 целых листа, не ломать во избежание горечи' }
-    },
-    {
-      group: { vi: 'Gia vị cân bằng & Rau kèm', ru: 'Баланс вкуса и гарнир' },
-      name: { vi: 'Muối biển tinh khiết', ru: 'Морская соль' },
-      perKg: 4, step: 1, dec: 0, unit: 'g',
-      prep: { vi: 'Nêm chỉnh cuối cùng để khóa vị đậm đà của cốt sốt', ru: 'Для финальной балансировки солености соуса' }
-    },
-    {
-      group: { vi: 'Gia vị cân bằng & Rau kèm', ru: 'Баланс вкуса и гарнир' },
-      name: { vi: 'Rau cải chíp (Bok Choy)', ru: 'Капуста Пак-чой (Бок-чой)' },
-      perKg: 250, step: 25, dec: 0, unit: 'g',
-      prep: { vi: 'Chẻ đôi dọc, chần nước sôi có pha chút muối & dầu ăn để bày viền đĩa', ru: 'Разрезать пополам, бланшировать в подсоленной воде с маслом для подачи' }
+  <!-- Print Modal -->
+  <div class="modal-overlay" id="printModal">
+    <div class="modal-box">
+      <h3 id="modalTitle">In phiếu hoặc Lưu PDF</h3>
+      <p id="modalDesc">Nếu trình duyệt trong ứng dụng chặn lệnh in, hãy mở bằng Safari hoặc Chrome để in.</p>
+      <div class="modal-btns">
+        <button class="btn-secondary" id="modalClose" onclick="closeModal()">Đóng</button>
+        <button class="btn-primary" id="modalConfirm" onclick="executePrint()">🖨️ In ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgSilentAudio" loop playsinline></audio>
+  <audio id="alarmAudio" loop playsinline></audio>
+
+  <script>
+    var currentLang = 'vi';
+    var masterKg = 1.0;
+
+    var recipeData = [
+      {
+        id: 'pork',
+        perKg: 1.0,
+        unit: 'kg',
+        dec: 1,
+        vi: { name: 'Thịt ba chỉ heo rút sườn còn bì', group: 'Nguyên liệu chính', prep: 'Khò cháy xém nhẹ mặt bì khử lông và mùi hôi, cạo rửa sạch, cắt khối vuông 5x5 cm (khoảng 150-170g mỗi miếng).' },
+        ru: { name: 'Свиная грудинка на коже без ребер', group: 'Основной продукт', prep: 'Опалить кожу горелкой, соскоблить нагар, промыть и нарезать квадратами 5x5 см (по 150-170 г).' }
+      },
+      {
+        id: 'straw',
+        perKg: 3,
+        unit: 'g',
+        dec: 0,
+        vi: { name: 'Rơm khô sạch hoặc dây lạt tre', group: 'Định hình & Tạo hương', prep: 'Ngâm nước ấm cho mềm dẻo, dùng buộc chữ thập quanh từng khối thịt giúp giữ dáng vuông không nát.' },
+        ru: { name: 'Сухая рисовая солома или шпагат', group: 'Формовка', prep: 'Замочить в теплой воде для эластичности, перевязать каждый кусок крест-накрест для сохранения формы.' }
+      },
+      {
+        id: 'reed',
+        perKg: 15,
+        unit: 'g',
+        dec: 0,
+        vi: { name: 'Lá sậy khô hoặc lá tre lót nồi', group: 'Lót đáy chống cháy', prep: 'Rửa sạch, ngâm mềm, xếp kín dưới đáy chảo sâu lòng trước khi đặt thịt úp mặt bì xuống dưới.' },
+        ru: { name: 'Листья тростника или бамбука', group: 'Подложка на дно', prep: 'Промыть, размочить и выстелить дно вока перед укладкой мяса кожей вниз против пригорания.' }
+      },
+      {
+        id: 'wine',
+        perKg: 530,
+        unit: 'ml',
+        dec: 0,
+        vi: { name: 'Rượu nấu ăn Thiệu Hưng', group: 'Gia vị kho', prep: 'Đổ trực tiếp vào nồi kho để khử mùi tanh thịt heo và tạo hương rượu nồng đặc trưng.' },
+        ru: { name: 'Шаосинское кулинарное вино', group: 'Основа тушения', prep: 'Влить напрямую в вок для устранения запаха свинины и создания глубокого винного аромата.' }
+      },
+      {
+        id: 'soy',
+        perKg: 530,
+        unit: 'ml',
+        dec: 0,
+        vi: { name: 'Nước tương xì dầu', group: 'Gia vị kho', prep: 'Phối tỷ lệ 1:1 với rượu Thiệu Hưng (pha 430ml xì dầu nhạt với 100ml hắc xì dầu để lên màu hổ phách).' },
+        ru: { name: 'Соевый соус', group: 'Основа тушения', prep: 'Смешать 1:1 с вином (430 мл светлого и 100 мл темного соевого соуса для янтарного оттенка).' }
+      },
+      {
+        id: 'sugar',
+        perKg: 130,
+        unit: 'g',
+        dec: 0,
+        vi: { name: 'Đường phèn vàng đập nhỏ', group: 'Gia vị kho', prep: 'Đập vụn để nhanh tan, tạo vị ngọt thanh dịu và độ sánh bóng tự nhiên cho nước sốt.' },
+        ru: { name: 'Тростниковый леденцовый сахар', group: 'Основа тушения', prep: 'Измельчить для быстрого растворения, дает мягкую сладость и глянцевый блеск соуса.' }
+      },
+      {
+        id: 'scallion',
+        perKg: 45,
+        unit: 'g',
+        dec: 0,
+        vi: { name: 'Hành lá tươi nguyên gốc', group: 'Thảo mộc tạo hương', prep: 'Rửa sạch, giữ nguyên cây hoặc cắt khúc dài 8-10 cm, đập nhẹ phần đầu trắng.' },
+        ru: { name: 'Зеленый лук целыми перьями', group: 'Ароматика', prep: 'Промыть, оставить целым или нарезать отрезками по 8-10 см, слегка раздавить белую часть.' }
+      },
+      {
+        id: 'ginger',
+        perKg: 35,
+        unit: 'g',
+        dec: 0,
+        vi: { name: 'Gừng tươi già', group: 'Thảo mộc tạo hương', prep: 'Rửa sạch giữ vỏ, thái lát dày 3-4 mm (khoảng 8-10 lát cho 1 kg thịt).' },
+        ru: { name: 'Свежий корень имбиря', group: 'Ароматика', prep: 'Тщательно промыть с кожурой, нарезать ломтиками толщиной 3-4 мм (8-10 ломтиков на 1 кг).' }
+      },
+      {
+        id: 'five_spice',
+        perKg: 25,
+        unit: 'g',
+        dec: 0,
+        vi: { name: 'Bột ngũ vị hương', group: 'Thảo mộc khô', prep: 'Cho trực tiếp vào nước kho để hòa quyện hương thảo mộc.' },
+        ru: { name: 'Порошок пять специй', group: 'Сухие специи', prep: 'Добавить непосредственно в бульон для насыщенного пряного профиля.' }
+      },
+      {
+        id: 'cinnamon',
+        perKg: 8,
+        unit: 'g',
+        dec: 0,
+        vi: { name: 'Quế thanh khô', group: 'Thảo mộc khô', prep: 'Rửa sạch bụi, bẻ làm đôi (khoảng 2 thanh nhỏ cho 1 kg thịt).' },
+        ru: { name: 'Корица в палочках', group: 'Сухие специи', prep: 'Ополоснуть от пыли, разломить пополам (около 2 небольших палочек на 1 кг мяса).' }
+      },
+      {
+        id: 'anise',
+        perKg: 4,
+        unit: 'g',
+        dec: 0,
+        vi: { name: 'Hoa hồi khô', group: 'Thảo mộc khô', prep: 'Chọn hoa nguyên cánh (khoảng 3-4 hoa), rửa sạch.' },
+        ru: { name: 'Бадьян звездчатый анис', group: 'Сухие специи', prep: 'Отобрать целые звездочки (3-4 шт.), ополоснуть водой.' }
+      },
+      {
+        id: 'bay',
+        perKg: 2,
+        unit: 'g',
+        dec: 0,
+        vi: { name: 'Lá nguyệt quế khô', group: 'Thảo mộc khô', prep: 'Rửa sạch (khoảng 3-4 lá), không dùng quá nhiều để tránh vị đắng.' },
+        ru: { name: 'Лавровый лист сухой', group: 'Сухие специи', prep: 'Промыть (3-4 листа), не превышать норму во избежание горечи.' }
+      },
+      {
+        id: 'water_braise',
+        perKg: 800,
+        unit: 'ml',
+        dec: 0,
+        vi: { name: 'Nước lọc dùng khi kho', group: 'Chất lỏng kho', prep: 'Đổ lượng nước vừa đủ ngập xâm xấp mặt các khối thịt trong chảo.' },
+        ru: { name: 'Вода питьевая для тушения', group: 'Жидкость тушения', prep: 'Залить в вок ровно столько, чтобы жидкость полностью покрыла куски мяса.' }
+      },
+      {
+        id: 'lotus',
+        perKg: 25,
+        unit: 'g',
+        dec: 0,
+        vi: { name: 'Lá sen khô bịt miệng thố', group: 'Hấp hoàn thiện', prep: 'Ngâm nước ấm cho mềm dẻo, dùng phủ kín miệng bát hấp và buộc cố định bằng sợi rơm.' },
+        ru: { name: 'Сушеный лист лотоса', group: 'Паровая баня', prep: 'Размочить в теплой воде, накрыть пиалу с мясом и обвязать по краю соломой.' }
+      },
+      {
+        id: 'water_steam',
+        perKg: 2650,
+        unit: 'ml',
+        dec: 0,
+        vi: { name: 'Nước đun xửng hấp 3 giờ', group: 'Hấp hoàn thiện', prep: 'Đổ vào nồi dưới xửng tre, châm thêm nước sôi giữa chừng nếu cạn.' },
+        ru: { name: 'Вода для пароварки на 3 часа', group: 'Паровая баня', prep: 'Налить в нижний котел под бамбуковую пароварку, подливать кипяток по мере выкипания.' }
+      }
+    ];
+
+    var tracksData = [
+      {
+        id: 'track_prep',
+        viTitle: 'Chuỗi 1: Sơ chế & Buộc định hình thịt (Đầu ra A)',
+        ruTitle: 'Цепь 1: Подготовка и перевязка мяса (Выход А)',
+        nodes: [
+          { type: 'ing', code: '1', ingId: 'pork', viName: 'Thịt ba chỉ heo rút sườn', ruName: 'Свиная грудинка на коже', viDesc: 'Khò cháy xém mặt bì, cạo sạch lông, cắt khối vuông 5x5 cm', ruDesc: 'Опалить кожу горелкой, соскоблить нагар, нарезать квадратами 5x5 см' },
+          { type: 'ing', code: '2', ingId: 'straw', viName: 'Rơm khô sạch hoặc dây lạt', ruName: 'Сухая рисовая солома', viDesc: 'Ngâm nước ấm cho mềm dẻo trước khi buộc', ruDesc: 'Замочить в теплой воде для эластичности перед обвязкой' },
+          { type: 'step', heat: 'cold', sec: 1800, viDur: '30p00', ruDur: '30м00', viName: 'Khò bì, làm sạch & Buộc chữ thập', ruName: 'Опаливание, чистка и крестообразная обвязка', viDesc: 'Buộc chặt dây chữ thập quanh từng khối thịt 5x5 cm để cố định lớp mỡ và nạc', ruDesc: 'Плотно перевязать каждый кусок крест-накрест для фиксации слоев', viBadge: '❄️ Không nhiệt • ⏱️ 30 phút', ruBadge: '❄️ Без нагрева • ⏱️ 30 мин' },
+          { type: 'out', code: 'A', viName: 'Đầu ra A: Khối thịt đã buộc định hình', ruName: 'Выход А: Перевязанные куски грудинки', viDesc: 'Sẵn sàng xếp vào chảo kho', ruDesc: 'Готово к закладке в вок' }
+        ]
+      },
+      {
+        id: 'track_braise',
+        viTitle: 'Chuỗi 2: Lót nồi & Kho liu riu thấm vị (Đầu ra B)',
+        ruTitle: 'Цепь 2: Подложка и медленное тушение (Выход Б)',
+        nodes: [
+          { type: 'ing', code: '1', ingId: 'reed', viName: 'Lá sậy khô lót đáy nồi', ruName: 'Листья тростника на дно', viDesc: 'Ngâm mềm, xếp kín đáy chảo chống bén đáy', ruDesc: 'Размочить и выстелить дно вока против пригорания' },
+          { type: 'ing', code: 'A', refOutput: true, viName: 'Đầu ra A: Khối thịt đã buộc', ruName: 'Выход А: Перевязанное мясо', viDesc: 'Đặt lên lớp lá sậy theo chiều úp mặt bì xuống dưới', ruDesc: 'Уложить на листья кожей вниз' },
+          { type: 'ing', code: '2', ingId: 'wine', viName: 'Rượu Thiệu Hưng & Nước tương', ruName: 'Шаосинское вино и соевый соус', viDesc: 'Đổ trực tiếp vào chảo theo tỷ lệ 1:1', ruDesc: 'Влить в вок в пропорции 1:1' },
+          { type: 'ing', code: '3', ingId: 'sugar', viName: 'Đường phèn & Thảo mộc khô', ruName: 'Леденцовый сахар и специи', viDesc: 'Đường phèn, quế, hồi, nguyệt quế, ngũ vị hương, hành, gừng, nước lọc', ruDesc: 'Сахар, корица, бадьян, лавр, пять специй, лук, имбирь, вода' },
+          { type: 'step', heat: 'high', sec: 600, viDur: '10p00', ruDur: '10м00', viName: 'Đun sôi bùng hòa tan đường phèn', ruName: 'Бурное кипячение до растворения сахара', viDesc: 'Bật lửa lớn đun sôi bùng, hớt bọt nếu có', ruDesc: 'Довести до активного кипения на сильном огне', viBadge: '🔥🔥🔥 Lửa lớn • 🍲 Mở vung • ⏱️ 10 phút', ruBadge: '🔥🔥🔥 Сильный огонь • 🍲 Без крышки • ⏱️ 10 мин' },
+          { type: 'step', heat: 'simmer', sec: 5400, viDur: '1h30', ruDur: '1ч30', viName: 'Kho liu riu thấm vị 90 phút', ruName: 'Медленное томление 90 минут', viDesc: 'Hạ lửa âm ỉ, đậy kín vung, rưới nước sốt lên mặt thịt 2-3 lần', ruDesc: 'Убавить огонь до минимума, накрыть крышкой, поливать соусом 2-3 раза', viBadge: '🕯️ Lửa âm ỉ • 🥘 Đậy kín vung • ⏱️ 90 phút', ruBadge: '🕯️ Томящий огонь • 🥘 Под крышкой • ⏱️ 90 мин' },
+          { type: 'out', code: 'B', viName: 'Đầu ra B: Thịt kho chín săn & Nước sốt đậm', ruName: 'Выход Б: Томленая свинина и бульон', viDesc: 'Chuyển sang thố sứ để hấp cách thủy', ruDesc: 'Переложить в пиалы для паровой бани' }
+        ]
+      },
+      {
+        id: 'track_steam',
+        viTitle: 'Chuỗi 3: Bịt lá sen & Hấp cách thủy hoàn thiện',
+        ruTitle: 'Цепь 3: Запечатывание листом лотоса и паровая баня',
+        nodes: [
+          { type: 'ing', code: 'B', refOutput: true, viName: 'Đầu ra B: Thịt kho & Nước sốt', ruName: 'Выход Б: Томленая свинина и соус', viDesc: 'Xếp thịt ngửa mặt bì lên trên vào bát sứ, chan ngập sốt', ruDesc: 'Уложить мясо в пиалы кожей вверх, залить бульоном' },
+          { type: 'ing', code: '1', ingId: 'lotus', viName: 'Lá sen khô & Rơm buộc vành', ruName: 'Лист лотоса и солома', viDesc: 'Phủ kín miệng bát bằng lá sen ngâm mềm, buộc chặt vành bát', ruDesc: 'Накрыть пиалу размоченным листом лотоса, обвязать край', viBadge: '❄️ Không nhiệt', ruBadge: '❄️ Без нагрева' },
+          { type: 'step', heat: 'med', sec: 10800, viDur: '3h00', ruDur: '3ч00', viName: 'Hấp cách thủy liên tục 3 giờ', ruName: 'Паровая баня в пароварке 3 часа', viDesc: 'Đặt vào xửng tre hấp lửa vừa, châm thêm nước sôi mỗi 45 phút', ruDesc: 'Готовить на пару на среднем огне, подливать кипяток каждые 45 мин', viBadge: '🔥🔥 Lửa vừa • 🥘 Đậy kín xửng • ⏱️ 3 giờ', ruBadge: '🔥🔥 Средний огонь • 🥘 Закрытая пароварка • ⏱️ 3 часа' },
+          { type: 'out', code: '✓', viName: 'Hoàn thành: Thịt kho Đông Pha mềm tan', ruName: 'Готово: Нежная свинина Дунпо', viDesc: 'Bày ra đĩa sâu lòng, rưới nước sốt sánh bóng lên mặt thịt', ruDesc: 'Выложить на блюдо, полить глянцевым соусом' }
+        ]
+      }
+    ];
+
+    var uiText = {
+      vi: {
+        title: 'Thịt Kho Đông Pha',
+        printBtn: '🖨️ In phiếu',
+        sliderLabel: 'KHỐI LƯỢNG THỊT BA CHỈ CHUẨN',
+        copyBtn: '📋 Danh sách nguyên liệu',
+        tableTitle: 'Bảng định lượng nguyên liệu',
+        colIng: 'Nguyên liệu',
+        colQty: 'Định lượng',
+        colPrep: 'Quy cách sơ chế & Kỹ thuật',
+        stepsHeading: 'Quy trình chế biến chuẩn hóa 4 giai đoạn',
+        metroHeading: 'Chuỗi thao tác',
+        notesHeading: 'Ghi chú kỹ thuật & Lưu ý quan trọng',
+        copiedMsg: 'Đã sao chép danh sách nguyên liệu',
+        alarmHeader: '🔔 Hết thời gian',
+        alarmStop: 'Tắt chuông',
+        modalTitle: 'In phiếu hoặc Lưu PDF',
+        modalDesc: 'Nếu trình duyệt trong ứng dụng chặn lệnh in, hãy mở bằng Safari hoặc Chrome để in.',
+        modalClose: 'Đóng',
+        modalConfirm: '🖨️ In ngay',
+        steps: [
+          {
+            title: 'Giai đoạn 1: Sơ chế, Khò bì & Buộc định hình',
+            badges: ['🔥🔥 Lửa vừa', '⏱️ 30 phút', '❄️ Không nhiệt'],
+            desc: 'Dùng đèn khò gas khò xém đều phần da heo để loại bỏ lông tơ và tuyến mồ hôi gây mùi. Ngâm nước ấm rồi cạo sạch lớp cháy xém, rửa sạch. Thái thịt ba chỉ thành các khối vuông đều cạnh 5x5 cm. Dùng dây rơm đã ngâm mềm buộc chặt hình chữ thập quanh từng khối thịt.',
+            cue: 'Mặt bì sạch bóng, không còn lông, khối thịt vuông vức được cố định chắc chắn.',
+            warn: 'Bắt buộc buộc dây chữ thập để thịt không bị tách rời lớp mỡ và nạc khi hầm lâu.'
+          },
+          {
+            title: 'Giai đoạn 2: Lót lá sậy & Phối nước kho',
+            badges: ['🔥🔥🔥 Lửa lớn', '⏱️ 10 phút', '🍲 Mở vung'],
+            desc: 'Xếp kín lá sậy đã ngâm mềm xuống đáy chảo sâu lòng hoặc nồi đất. Đặt các khối thịt lên lớp lá sậy theo chiều úp mặt bì xuống dưới. Cho rượu Thiệu Hưng, nước tương, đường phèn, quế, hồi, lá nguyệt quế, ngũ vị hương, hành lá, gừng lát và đổ nước lọc ngập xâm xấp mặt thịt. Bật lửa lớn đun sôi bùng.',
+            cue: 'Nước kho sôi bùng, đường phèn tan hết, dậy mùi thơm nồng của rượu Thiệu Hưng và thảo mộc.',
+            warn: 'Lớp lá sậy dưới đáy giúp cách nhiệt, ngăn mặt bì tiếp xúc trực tiếp đáy chảo gây cháy khét.'
+          },
+          {
+            title: 'Giai đoạn 3: Kho liu riu thấm vị',
+            badges: ['🕯️ Lửa âm ỉ', '⏱️ 90 phút', '🥘 Đậy kín vung'],
+            desc: 'Ngay khi nước sôi bùng, hạ lửa xuống mức nhỏ nhất, đậy kín vung và kho liên tục trong 90 phút. Trong quá trình kho, dùng muôi múc nước sốt rưới đều lên mặt thịt 2-3 lần để thịt ngấm gia vị và lên màu đồng đều.',
+            cue: 'Nước kho rút bớt, sánh nhẹ màu nâu đỏ hổ phách, thịt săn lại nhưng chưa nát.',
+            warn: 'Giữ lửa thật nhỏ để mỡ tiết ra từ từ mà không làm đục nước sốt.'
+          },
+          {
+            title: 'Giai đoạn 4: Bịt lá sen & Hấp cách thủy',
+            badges: ['🔥🔥 Lửa vừa', '⏱️ 3 giờ', '🥘 Đậy kín xửng'],
+            desc: 'Gắp từng khối thịt cho vào bát sứ nhỏ theo chiều ngửa mặt bì lên trên, chan ngập nước sốt kho còn lại vào bát. Dùng lá sen đã ngâm mềm phủ kín miệng bát và buộc dây rơm quanh vành cố định. Đặt vào xửng tre hấp cách thủy liên tục trong 3 giờ. Lấy ra đĩa sâu lòng, rưới nước sốt sánh bóng lên trên.',
+            cue: 'Miếng thịt núng nính như thạch, phần mỡ trong veo béo tan ngay đầu lưỡi, phần nạc mềm rục.',
+            warn: 'Kiểm tra mực nước nồi hấp mỗi 45 phút và châm thêm nước sôi để tránh cháy nồi.'
+          }
+        ],
+        notes: [
+          {
+            title: 'Kỹ thuật kho 90 phút kết hợp hấp 3 giờ',
+            body: 'Việc hấp cách thủy 3 giờ sau khi kho giúp nhiệt lượng thẩm thấu êm ái, làm tan chảy toàn bộ collagen trong bì và mỡ mà miếng thịt vẫn giữ nguyên khối vuông hoàn hảo, không bị khô bã ở mặt ngoài.'
+          },
+          {
+            title: 'Thay thế nguyên liệu gói và lót nồi',
+            body: 'Nếu không có rơm khô, dùng dây lạt tre hoặc chỉ cotton nấu ăn không nhuộm màu. Có thể thay lá sậy lót đáy nồi bằng lớp hành lá nguyên cây và gừng đập dập xếp dày, thay lá sen bịt miệng bát bằng giấy bạc chịu nhiệt.'
+          },
+          {
+            title: 'Cô sánh nước sốt khi trình bày',
+            body: 'Sau khi hấp xong 3 giờ, chắt phần nước sốt từ các bát thịt ra chảo nhỏ, đun lửa lớn cô nhẹ 2-3 phút (hoặc thêm chút nước bột năng loãng) để tạo độ sánh bóng như gương rồi mới rưới lên mặt thịt.'
+          }
+        ]
+      },
+      ru: {
+        title: 'Свинина Дунпо',
+        printBtn: '🖨️ Печать',
+        sliderLabel: 'ВЕС СВИНОЙ ГРУДИНКИ',
+        copyBtn: '📋 Список ингредиентов',
+        tableTitle: 'Таблица дозировки ингредиентов',
+        colIng: 'Ингредиент',
+        colQty: 'Количество',
+        colPrep: 'Подготовка и техника',
+        stepsHeading: 'Пошаговая технология приготовления 4 этапа',
+        metroHeading: 'Последовательность операций',
+        notesHeading: 'Технические примечания и советы',
+        copiedMsg: 'Список ингредиентов скопирован',
+        alarmHeader: '🔔 Время вышло',
+        alarmStop: 'Выключить сигнал',
+        modalTitle: 'Печать или сохранение в PDF',
+        modalDesc: 'Если встроенный браузер блокирует печать, откройте страницу в Safari или Chrome.',
+        modalClose: 'Закрыть',
+        modalConfirm: '🖨️ Печатать',
+        steps: [
+          {
+            title: 'Этап 1: Опаливание кожи и перевязка',
+            badges: ['🔥🔥 Средний огонь', '⏱️ 30 мин', '❄️ Без нагрева'],
+            desc: 'Опалите кожу свиной грудинки газовой горелкой для удаления остатков щетины и запаха. Замочите в теплой воде, соскоблите нагар ножом и промойте. Нарежьте мясо ровными квадратами 5x5 см. Перевяжите каждый кусок крест-накрест размоченной рисовой соломой.',
+            cue: 'Кожа чистая и гладкая, куски плотно зафиксированы в квадратной форме.',
+            warn: 'Крестообразная обвязка обязательна, иначе при долгом томлении слои жира и мяса расслоятся.'
+          },
+          {
+            title: 'Этап 2: Подложка из листьев и закладка',
+            badges: ['🔥🔥🔥 Сильный огонь', '⏱️ 10 мин', '🍲 Без крышки'],
+            desc: 'Выстелите дно глубокого вока размоченными листьями тростника. Уложите куски свинины на листья кожей вниз. Добавьте шаосинское вино, соевый соус, леденцовый сахар, корицу, бадьян, лавровый лист, порошок пять специй, зеленый лук, ломтики имбиря и залейте водой вровень с мясом. Доведите до бурного кипения.',
+            cue: 'Бульон активно кипит, сахар полностью растворился, раскрылся аромат вина и пряностей.',
+            warn: 'Листья тростника на дне защищают кожу свинины от прямого контакта с металлом и пригорания.'
+          },
+          {
+            title: 'Этап 3: Медленное томление',
+            badges: ['🕯️ Томящий огонь', '⏱️ 90 мин', '🥘 Под крышкой'],
+            desc: 'После закипания убавьте огонь до минимального, плотно накройте крышкой и томите 90 минут. В процессе 2-3 раза полейте верхнюю часть кусков соусом из вока для равномерного прокрашивания.',
+            cue: 'Бульон уварился и приобрел насыщенный янтарно-коричневый оттенок, мясо уплотнилось.',
+            warn: 'Не допускайте бурного кипения, чтобы вытапливаемый жир не сделал соус мутным.'
+          },
+          {
+            title: 'Этап 4: Запечатывание листом лотоса и пар',
+            badges: ['🔥🔥 Средний огонь', '⏱️ 3 часа', '🥘 Закрытая пароварка'],
+            desc: 'Переложите куски мяса в порционные пиалы кожей вверх и залейте оставшимся в воке бульоном. Накройте каждую пиалу размоченным листом лотоса и плотно обвяжите по краю соломой. Готовьте в бамбуковой пароварке 3 часа. Подавайте на блюде, полив глянцевым соусом.',
+            cue: 'Мясо дрожит как желе, прослойка жира стала прозрачной и тает во рту, постная часть нежнейшая.',
+            warn: 'Каждые 45 минут проверяйте уровень воды под пароваркой и подливайте кипяток.'
+          }
+        ],
+        notes: [
+          {
+            title: 'Двойная термообработка 90 минут тушения и 3 часа на пару',
+            body: 'Длительное пропаривание после тушения позволяет коллагену в коже и жировой прослойке полностью желироваться без пересушивания мясных волокон, сохраняя идеальную геометрию куска.'
+          },
+          {
+            title: 'Замена растительных материалов',
+            body: 'Рисовую солому можно заменить натуральным хлопковым кулинарным шпагатом. Вместо листьев тростника на дно вока укладывают толстую подушку из перьев зеленого лука и ломтиков имбиря, лист лотоса заменяется фольгой.'
+          },
+          {
+            title: 'Доведение соуса до зеркального глянца',
+            body: 'Перед подачей слейте бульон из пиал в сотейник и уварите на сильном огне 2-3 минуты (при необходимости затянув каплей крахмала) до густой глянцевой консистенции.'
+          }
+        ]
+      }
+    };
+
+    var presetValues = [0.5, 1.0, 2.0, 3.0, 5.0, 10.0];
+
+    function getAmount(ingId) {
+      var item = null;
+      for (var i = 0; i < recipeData.length; i++) {
+        if (recipeData[i].id === ingId) {
+          item = recipeData[i];
+          break;
+        }
+      }
+      if (!item) return '';
+      var val = +(item.perKg * masterKg).toFixed(item.dec);
+      return val.toFixed(item.dec) + ' ' + item.unit;
     }
-  ];
 
-  var STEPS_DATA = [
-    {
-      title: { vi: 'Giai đoạn 1: Xử lý bì & Chần định hình', ru: 'Этап 1: Обработка кожи и бланширование' },
-      badges: [
-        { vi: '🔥🔥🔥 Lửa lớn', ru: '🔥🔥🔥 Сильный огонь' },
-        { vi: '⏱️ 25 phút', ru: '⏱️ 25 мин' },
-        { vi: '🍲 Mở vung', ru: '🍲 Без крышки' }
-      ],
-      desc: {
-        vi: 'Khò cháy xém nhẹ mặt bì lợn trên chảo gang khô hoặc đèn khò để khử lông và mùi hôi, cạo rửa sạch. Đặt nguyên tảng ba chỉ vào nồi nước lạnh cùng một nửa hành lá, gừng và 30 ml rượu nấu ăn. Đun sôi bùng, hớt sạch bọt rồi luộc 15–20 phút cho thịt săn định hình. Vớt ra để nguội bớt và thái khối vuông chuẩn 5 × 5 cm.',
-        ru: 'Опалить свиную кожу на сухой сковороде или горелкой, тщательно поскоблить и промыть. Положить целый кусок грудинки в холодную воду с половиной лука, имбиря и 30 мл вина. Довести до кипения, снять пену и варить 15–20 мин. Остудить и нарезать ровными кубами 5 × 5 см.'
-      },
-      cue: {
-        vi: '👁️ Dấu hiệu: Bì lợn vàng sém nhẹ, khối thịt vuông vức sắc cạnh, thớ thịt săn chắc không bị xô lệch.',
-        ru: '👁️ Признак: Кожа слегка подрумянена, куски держат строгую квадратную форму.'
-      },
-      warn: {
-        vi: '⚠️ Lưu ý: Bắt buộc thái vuông sau khi đã chần chín sơ để miếng thịt không bị co rút biến dạng.',
-        ru: '⚠️ Внимание: Нарезайте мясо на квадраты строго после бланширования, чтобы куски не деформировались.'
+    function renderPresets() {
+      var container = document.getElementById('presetsContainer');
+      var html = '';
+      for (var i = 0; i < presetValues.length; i++) {
+        var val = presetValues[i];
+        var cls = Math.abs(masterKg - val) < 0.01 ? 'preset-btn active' : 'preset-btn';
+        html += '<button class="' + cls + '" onclick="setMasterKg(' + val + ')">' + val.toFixed(1) + ' kg</button>';
       }
-    },
-    {
-      title: { vi: 'Giai đoạn 2: Áp chảo & Lót nền nồi đất', ru: 'Этап 2: Обжарка и закладка в горшок' },
-      badges: [
-        { vi: '🔥🔥 Lửa vừa', ru: '🔥🔥 Средний огонь' },
-        { vi: '⏱️ 10 phút', ru: '⏱️ 10 мин' },
-        { vi: '🍲 Mở vung', ru: '🍲 Без крышки' }
-      ],
-      desc: {
-        vi: 'Áp chảo sơ các mặt thịt (đặc biệt là mặt bì) trên chảo không dính trong 2–3 phút cho tiết bớt mỡ thừa và bì săn bóng (có thể buộc dây lạt chữ thập quanh từng miếng). Lót kín phần hành lá và gừng lát còn lại xuống đáy nồi đất, xếp khít các khối thịt úp mặt bì xuống dưới.',
-        ru: 'Слегка обжарить куски мяса (особенно стороной кожи) на сухой сковороде 2–3 мин для вытапливания лишнего жира (при желании перевязать кулинарным шпагатом). Выстелить дно глиняного горшка оставшимся луком и имбирем, плотно уложить мясо кожей вниз.'
-      },
-      cue: {
-        vi: '👁️ Dấu hiệu: Mặt bì hơi phồng rộp nhẹ và vàng óng; đáy nồi được phủ kín thảm hành gừng không hở đáy.',
-        ru: '👁️ Признак: Кожа слегка подрумянена; дно горшка полностью защищено подушкой из лука и имбиря.'
-      },
-      warn: {
-        vi: '⚠️ Lưu ý: Lớp hành gừng lót đáy đóng vai trò cách nhiệt, tuyệt đối không để mặt bì chạm trực tiếp đáy nồi.',
-        ru: '⚠️ Внимание: Подушка из лука и имбиря защищает кожу от пригорания ко дну горшка.'
+      container.innerHTML = html;
+    }
+
+    function setMasterKg(val) {
+      masterKg = Math.max(0.5, Math.min(15.0, +val.toFixed(1)));
+      document.getElementById('kgSlider').value = masterKg;
+      document.getElementById('kgDisplay').textContent = masterKg.toFixed(1);
+      renderPresets();
+      renderIngredients();
+      updateMetroQuantities();
+    }
+
+    function renderIngredients() {
+      var body = document.getElementById('ingredientsBody');
+      var html = '';
+      for (var i = 0; i < recipeData.length; i++) {
+        var item = recipeData[i];
+        var info = item[currentLang];
+        var val = +(item.perKg * masterKg).toFixed(item.dec);
+        html += '<div class="grid-row">' +
+          '<div><div class="ing-name">' + info.name + '</div><span class="ing-group">' + info.group + '</span></div>' +
+          '<div class="qty-cell"><div class="qty-box">' + val.toFixed(item.dec) + '</div><span class="qty-unit">' + item.unit + '</span></div>' +
+          '<div class="prep-cell">' + info.prep + '</div>' +
+        '</div>';
       }
-    },
-    {
-      title: { vi: 'Giai đoạn 3: Kho om rượu Thiệu Hưng', ru: 'Этап 3: Медленное томление в вине Шаосин' },
-      badges: [
-        { vi: '🕯️ Lửa âm ỉ', ru: '🕯️ Минимальный огонь' },
-        { vi: '⏱️ 90 phút', ru: '⏱️ 90 мин' },
-        { vi: '🥘 Đậy kín vung', ru: '🥘 Под крышкой' }
-      ],
-      desc: {
-        vi: 'Cho đường phèn, hoa hồi, quế, lá nguyệt quế lên trên. Đổ toàn bộ rượu Thiệu Hưng, xì dầu nhạt, hắc xì dầu và nước nóng vào nồi. Đun lửa lớn cho sôi bùng 2 phút rồi hạ về mức lửa nhỏ nhất (li ti), đậy kín vung om trong 60 phút. Mở vung, nhẹ nhàng lật ngửa mặt bì lên trên và om tiếp 30 phút nữa.',
-        ru: 'Добавить леденцовый сахар, бадьян, корицу и лавровый лист. Влить вино Шаосин, оба вида соевого соуса и горячую воду. Довести до кипения на сильном огне, затем убавить до минимума и томить под крышкой 60 мин. Аккуратно перевернуть куски кожей вверх и томить еще 30 мин.'
-      },
-      cue: {
-        vi: '👁️ Dấu hiệu: Nước kho sôi lăn tăn nhẹ nhàng, hương rượu và thảo mộc tỏa thơm nồng, thịt bắt đầu chuyển màu nâu đỏ.',
-        ru: '👁️ Признак: Едва заметное кипение, насыщенный винно-пряный аромат, мясо приобретает красно-коричневый оттенок.'
-      },
-      warn: {
-        vi: '⚠️ Lưu ý: Không dùng đũa chọc mạnh khi lật thịt vì kết cấu mỡ lúc này đã rất mềm dễ vỡ.',
-        ru: '⚠️ Внимание: Переворачивайте куски широкой лопаткой максимально бережно, чтобы не повредить нежный слой жира.'
+      body.innerHTML = html;
+    }
+
+    function renderSteps() {
+      var grid = document.getElementById('stepsGrid');
+      var t = uiText[currentLang];
+      var cuePrefix = currentLang === 'vi' ? '👁️ Dấu hiệu: ' : '👁️ Признак: ';
+      var warnPrefix = currentLang === 'vi' ? '⚠️ Lưu ý: ' : '⚠️ Важно: ';
+      var html = '';
+      for (var i = 0; i < t.steps.length; i++) {
+        var s = t.steps[i];
+        var badgesHtml = '';
+        for (var j = 0; j < s.badges.length; j++) {
+          badgesHtml += '<span class="badge">' + s.badges[j] + '</span>';
+        }
+        html += '<div class="step-item">' +
+          '<div class="step-title">' + s.title + '</div>' +
+          '<div class="badges-row">' + badgesHtml + '</div>' +
+          '<div class="step-desc">' + s.desc + '</div>' +
+          '<div class="step-cue">' + cuePrefix + s.cue + '</div>' +
+          '<div class="step-warn">' + warnPrefix + s.warn + '</div>' +
+        '</div>';
       }
-    },
-    {
-      title: { vi: 'Giai đoạn 4: Hấp cách thủy & Sánh sốt', ru: 'Этап 4: Приготовление на пару и глазировка' },
-      badges: [
-        { vi: '🔥🔥 Lửa vừa', ru: '🔥🔥 Средний огонь' },
-        { vi: '⏱️ 30 phút', ru: '⏱️ 30 мин' },
-        { vi: '🥘 Đậy kín vung', ru: '🥘 Под крышкой' }
-      ],
-      desc: {
-        vi: 'Chuyển các khối thịt (ngửa mặt bì lên trên) cùng phần nước sốt đã lọc bỏ xác gia vị vào thố sứ hoặc đĩa sâu lòng, đặt vào xửng hấp cách thủy trong 30 phút cho mỡ tan bớt độ ngấy. Chắt phần nước cốt ra chảo đun lửa vừa 3–5 phút cho sánh bóng rồi rưới đẫm lên mặt thịt, xếp kèm cải chíp chần.',
-        ru: 'Переложить куски мяса кожей вверх вместе с процеженным соусом в глубокую пиалу и готовить на пару 30 мин для вытапливания лишнего жира. Слить соус в сотейник, уварить 3–5 мин до глянцевой густоты, полить мясо и подать с бланшированным пак-чоем.'
-      },
-      cue: {
-        vi: '👁️ Dấu hiệu: Khối thịt rung rinh như thạch, bì đỏ nâu hổ phách bóng gương, dùng đũa xắn nhẹ là đứt ngọt.',
-        ru: '👁️ Признак: Кусок дрожит как желе, кожа зеркально-янтарная, мясо легко разделяется палочками.'
-      },
-      warn: {
-        vi: '⚠️ Lưu ý: Bước hấp cách thủy cuối cùng là bí quyết giúp thịt Đông Pha béo mềm mà không hề ngấy.',
-        ru: '⚠️ Внимание: Финальное пропаривание — главный секрет тающей текстуры без ощущения тяжести жира.'
+      grid.innerHTML = html;
+    }
+
+    function getHeatSvg(heat) {
+      if (heat === 'cold') {
+        return '<svg class="svg-pulse" width="24" height="24" viewBox="0 0 24 24" fill="none">' +
+          '<path d="M12 2V22M2 12H22M4.93 4.93L19.07 19.07M19.07 4.93L4.93 19.07" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<circle cx="12" cy="12" r="3" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>' +
+        '</svg>';
+      }
+      if (heat === 'simmer') {
+        return '<svg class="svg-pulse" width="24" height="24" viewBox="0 0 24 24" fill="none">' +
+          '<rect x="9" y="12" width="6" height="9" rx="1.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
+          '<path d="M12 4C12 4 9.5 7 9.5 8.8C9.5 10.2 10.6 11.2 12 11.2C13.4 11.2 14.5 10.2 14.5 8.8C14.5 7 12 4 12 4Z" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>' +
+        '</svg>';
+      }
+      if (heat === 'high') {
+        return '<svg class="svg-pulse" width="26" height="24" viewBox="0 0 28 24" fill="none">' +
+          '<path d="M7 5C7 5 4 9 4 12.5C4 14.8 5.4 16.5 7 16.5C8.6 16.5 10 14.8 10 12.5C10 9 7 5 7 5Z" fill="#f97316" stroke="#0f172a" stroke-width="2"/>' +
+          '<path d="M14 3C14 3 10.5 8 10.5 12C10.5 14.8 12.1 17 14 17C15.9 17 17.5 14.8 17.5 12C17.5 8 14 3 14 3Z" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>' +
+          '<path d="M21 5C21 5 18 9 18 12.5C18 14.8 19.4 16.5 21 16.5C22.6 16.5 24 14.8 24 12.5C24 9 21 5 21 5Z" fill="#f97316" stroke="#0f172a" stroke-width="2"/>' +
+        '</svg>';
+      }
+      return '<svg class="svg-pulse" width="24" height="24" viewBox="0 0 24 24" fill="none">' +
+        '<path d="M9 4C9 4 5.5 8.5 5.5 12.5C5.5 15.2 7.1 17.2 9 17.2C10.9 17.2 12.5 15.2 12.5 12.5C12.5 8.5 9 4 9 4Z" fill="#f97316" stroke="#0f172a" stroke-width="2"/>' +
+        '<path d="M15.5 5C15.5 5 12.5 9 12.5 12.5C12.5 14.8 13.8 16.8 15.5 16.8C17.2 16.8 18.5 14.8 18.5 12.5C18.5 9 15.5 5 15.5 5Z" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>' +
+      '</svg>';
+    }
+
+    var timersState = {};
+
+    function formatTime(sec) {
+      var s = Math.max(0, Math.ceil(sec));
+      var h = Math.floor(s / 3600);
+      var m = Math.floor((s % 3600) / 60);
+      var rem = s % 60;
+      var mm = (m < 10 ? '0' : '') + m;
+      var ss = (rem < 10 ? '0' : '') + rem;
+      if (h > 0) {
+        var hh = (h < 10 ? '0' : '') + h;
+        return hh + ':' + mm + ':' + ss;
+      }
+      return mm + ':' + ss;
+    }
+
+    function renderMetro() {
+      var container = document.getElementById('metroContainer');
+      var html = '';
+      for (var tIdx = 0; tIdx < tracksData.length; tIdx++) {
+        var track = tracksData[tIdx];
+        var tTitle = currentLang === 'vi' ? track.viTitle : track.ruTitle;
+        html += '<div class="track-block"><div class="track-title">' + tTitle + '</div>';
+        var total = track.nodes.length;
+        for (var nIdx = 0; nIdx < total; nIdx++) {
+          var node = track.nodes[nIdx];
+          var ratio = total > 1 ? (nIdx / (total - 1)) : 0;
+          var light = Math.round(92 - ratio * 36);
+          var sat = Math.round(70 + ratio * 20);
+          var bgColor = 'hsl(206, ' + sat + '%, ' + light + '%)';
+
+          var nodeClass = node.type === 'step' ? 'metro-node is-step' : 'metro-node is-circle';
+          var nodeInner = node.type === 'step' ? getHeatSvg(node.heat) : node.code;
+
+          var name = currentLang === 'vi' ? node.viName : node.ruName;
+          var desc = currentLang === 'vi' ? node.viDesc : node.ruDesc;
+          var badge = currentLang === 'vi' ? node.viBadge : node.ruBadge;
+
+          var rightHtml = '';
+          if (node.type === 'ing' && node.ingId) {
+            rightHtml = '<div class="metro-qty-pill" data-metro-ing="' + node.ingId + '">' + getAmount(node.ingId) + '</div>';
+          } else if (node.type === 'step') {
+            var stepKey = track.id + '_' + nIdx;
+            if (!timersState[stepKey]) {
+              timersState[stepKey] = {
+                totalSec: node.sec,
+                remainSec: node.sec,
+                running: false,
+                endTime: 0,
+                viName: node.viName,
+                ruName: node.ruName,
+                viDur: node.viDur,
+                ruDur: node.ruDur
+              };
+            }
+            var st = timersState[stepKey];
+            var btnText = '⏱️ ' + formatTime(st.remainSec);
+            rightHtml = '<div class="timer-controls">' +
+              '<button class="timer-btn" id="tbtn_' + stepKey + '" onclick="toggleTimer('' + stepKey + '')">' + btnText + '</button>' +
+              '<button class="reset-timer-btn" title="Reset" onclick="resetTimer('' + stepKey + '')">↻</button>' +
+            '</div>';
+          }
+
+          var barHtml = '';
+          if (node.type === 'step') {
+            var stepKeyBar = track.id + '_' + nIdx;
+            barHtml = '<div class="step-timer-bar-wrap" id="tbarwrap_' + stepKeyBar + '"><div class="step-timer-bar" id="tbar_' + stepKeyBar + '"></div></div>';
+          }
+
+          html += '<div class="metro-row">' +
+            '<div class="metro-rail-col">' +
+              '<div class="' + nodeClass + '" style="background:' + bgColor + ';">' + nodeInner + '</div>' +
+              '<div class="metro-line"></div>' +
+            '</div>' +
+            '<div class="metro-main-col">' +
+              '<div class="metro-name">' + name + '</div>' +
+              '<div class="metro-desc">' + desc + '</div>' +
+              (badge ? '<div class="metro-tags"><span class="metro-tag">' + badge + '</span></div>' : '') +
+              barHtml +
+            '</div>' +
+            '<div class="metro-right-col">' + rightHtml + '</div>' +
+          '</div>';
+        }
+        html += '</div>';
+      }
+      container.innerHTML = html;
+      syncAllTimerUIs();
+    }
+
+    function updateMetroQuantities() {
+      var pills = document.querySelectorAll('[data-metro-ing]');
+      for (var i = 0; i < pills.length; i++) {
+        var id = pills[i].getAttribute('data-metro-ing');
+        pills[i].textContent = getAmount(id);
       }
     }
-  ];
 
-  var NOTES_DATA = [
-    {
-      title: { vi: 'Tiêu chuẩn chọn thịt ba chỉ (Ngũ hoa nhục)', ru: 'Выбор идеальной свиной грудинки' },
-      body: {
-        vi: 'Bắt buộc chọn phần ba chỉ rút sườn vuông vức, dày tối thiểu 4–5 cm, có đủ 5 tầng nạc – mỡ đan xen đều đặn và lớp bì mỏng phẳng. Tránh phần ba chỉ bụng dưới vì mỡ rời rạc, khi hầm lâu dễ bị tách lớp.',
-        ru: 'Выбирайте ровный пласт грудинки толщиной 4–5 см с четким чередованием слоев мяса и сала и тонкой ровной кожей. Избегайте нижней брюшной части, так как она расслаивается при долгом томлении.'
+    function renderNotes() {
+      var list = document.getElementById('notesList');
+      var t = uiText[currentLang];
+      var html = '';
+      for (var i = 0; i < t.notes.length; i++) {
+        var n = t.notes[i];
+        html += '<div class="note-item"><div class="note-title">' + n.title + '</div><div>' + n.body + '</div></div>';
       }
-    },
-    {
-      title: { vi: 'Bí quyết khử mùi hôi bì lợn triệt để', ru: 'Секрет полного удаления запаха свиной кожи' },
-      body: {
-        vi: 'Áp mặt bì trực tiếp xuống chảo gang khô đang nóng già trong 1–2 phút cho đến khi bề mặt hơi xém vàng và bốc khói nhẹ, sau đó dùng dao cạo sạch lớp cháy sém dưới vòi nước. Bước này phá vỡ tuyến nhờn dưới da giúp món ăn thơm thanh tuyệt đối.',
-        ru: 'Прижмите кусок кожей к раскаленной сухой сковороде на 1–2 минуты до легкого подпаливания, затем тщательно поскоблите ножом под водой. Это полностью нейтрализует специфический запах кожи.'
+      list.innerHTML = html;
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('btnVi').className = lang === 'vi' ? 'lang-btn active' : 'lang-btn';
+      document.getElementById('btnRu').className = lang === 'ru' ? 'lang-btn active' : 'lang-btn';
+      var t = uiText[lang];
+      document.getElementById('appTitle').textContent = t.title;
+      document.getElementById('btnPrint').textContent = t.printBtn;
+      document.getElementById('sliderLabel').textContent = t.sliderLabel;
+      document.getElementById('btnCopy').textContent = t.copyBtn;
+      document.getElementById('tableTitle').textContent = t.tableTitle;
+      document.getElementById('colIng').textContent = t.colIng;
+      document.getElementById('colQty').textContent = t.colQty;
+      document.getElementById('colPrep').textContent = t.colPrep;
+      document.getElementById('stepsHeading').textContent = t.stepsHeading;
+      document.getElementById('metroHeading').textContent = t.metroHeading;
+      document.getElementById('notesHeading').textContent = t.notesHeading;
+      document.getElementById('alarmHeader').textContent = t.alarmHeader;
+      document.getElementById('alarmStopBtn').textContent = t.alarmStop;
+      document.getElementById('modalTitle').textContent = t.modalTitle;
+      document.getElementById('modalDesc').textContent = t.modalDesc;
+      document.getElementById('modalClose').textContent = t.modalClose;
+      document.getElementById('modalConfirm').textContent = t.modalConfirm;
+      renderIngredients();
+      renderSteps();
+      renderMetro();
+      renderNotes();
+    }
+
+    /* Tao WAV im lang 2s giu nen iOS Safari & WAV chuong Radial */
+    function buildSilentWavUrl() {
+      var sampleRate = 8000;
+      var numSamples = sampleRate * 2;
+      var buffer = new ArrayBuffer(44 + numSamples);
+      var view = new DataView(buffer);
+      function writeStr(offset, str) {
+        for (var i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
       }
-    },
-    {
-      title: { vi: 'Bảo quản & Thưởng thức chuẩn vị Hàng Châu', ru: 'Хранение и классическая подача' },
-      body: {
-        vi: 'Thịt Đông Pha bảo quản trong hộp kín ở ngăn mát tủ lạnh được 3–4 ngày (để qua đêm lớp mỡ đông lại, có thể hớt bỏ bớt váng mỡ trắng trước khi hấp nóng lại 15 phút). Ăn ngon nhất kèm cơm trắng nóng hổi, bánh bao kẹp (Mantou) và trà Ô Long nóng.',
-        ru: 'В герметичном контейнере в холодильнике хранится 3–4 дня (застывший белый жир сверху можно легко снять перед разогревом на пару в течение 15 мин). Подавать с горячим рисом, паровыми булочками мантоу и чаем улун.'
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate, true);
+      view.setUint16(32, 1, true);
+      view.setUint16(34, 8, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples, true);
+      for (var i = 0; i < numSamples; i++) view.setUint8(44 + i, 128);
+      var blob = new Blob([buffer], { type: 'audio/wav' });
+      return URL.createObjectURL(blob);
+    }
+
+    function buildRadialAlarmWavUrl() {
+      var sampleRate = 22050;
+      var durationSec = 1.4;
+      var numSamples = Math.floor(sampleRate * durationSec);
+      var buffer = new ArrayBuffer(44 + numSamples * 2);
+      var view = new DataView(buffer);
+      function writeStr(offset, str) {
+        for (var i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      }
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+
+      var notes = [
+        { start: 0.00, dur: 0.14, freq: 1760 },
+        { start: 0.18, dur: 0.14, freq: 2093 },
+        { start: 0.36, dur: 0.14, freq: 1760 },
+        { start: 0.54, dur: 0.24, freq: 2093 }
+      ];
+      for (var i = 0; i < numSamples; i++) {
+        var t = i / sampleRate;
+        var sample = 0;
+        for (var n = 0; n < notes.length; n++) {
+          var nt = notes[n];
+          if (t >= nt.start && t <= nt.start + nt.dur) {
+            var localT = t - nt.start;
+            var env = Math.sin(Math.PI * (localT / nt.dur));
+            sample += Math.sin(2 * Math.PI * nt.freq * localT) * env * 0.65;
+          }
+        }
+        var pcm = Math.max(-32767, Math.min(32767, Math.floor(sample * 32767)));
+        view.setInt16(44 + i * 2, pcm, true);
+      }
+      var blob = new Blob([buffer], { type: 'audio/wav' });
+      return URL.createObjectURL(blob);
+    }
+
+    var bgAudioEl = document.getElementById('bgSilentAudio');
+    var alarmAudioEl = document.getElementById('alarmAudio');
+    bgAudioEl.src = buildSilentWavUrl();
+    alarmAudioEl.src = buildRadialAlarmWavUrl();
+
+    var vibInterval = null;
+    var activeAlarmKey = null;
+
+    function updateBackgroundKeepAlive() {
+      var anyRunning = false;
+      for (var k in timersState) {
+        if (timersState.hasOwnProperty(k) && timersState[k].running) {
+          anyRunning = true;
+          break;
+        }
+      }
+      if (anyRunning) {
+        if (bgAudioEl.paused) {
+          bgAudioEl.play().catch(function() {});
+        }
+        if ('mediaSession' in navigator) {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: uiText[currentLang].title,
+            artist: uiText[currentLang].metroHeading
+          });
+          navigator.mediaSession.playbackState = 'playing';
+        }
+      } else {
+        if (!bgAudioEl.paused) {
+          bgAudioEl.pause();
+        }
+        if ('mediaSession' in navigator) {
+          navigator.mediaSession.playbackState = 'none';
+        }
       }
     }
-  ];
 
-  function getTxt(obj) {
-    if (!obj) return '';
-    return obj[lang] || obj.vi;
-  }
+    function toggleTimer(stepKey) {
+      var st = timersState[stepKey];
+      if (!st) return;
+      if (st.running) {
+        st.remainSec = Math.max(0, (st.endTime - Date.now()) / 1000);
+        st.running = false;
+      } else {
+        if (st.remainSec <= 0) st.remainSec = st.totalSec;
+        st.endTime = Date.now() + st.remainSec * 1000;
+        st.running = true;
+      }
+      syncAllTimerUIs();
+      updateBackgroundKeepAlive();
+    }
 
-  function fmt(val, dec) {
-    return dec > 0 ? val.toFixed(dec) : Math.round(val).toString();
-  }
+    function resetTimer(stepKey) {
+      var st = timersState[stepKey];
+      if (!st) return;
+      st.running = false;
+      st.remainSec = st.totalSec;
+      st.endTime = 0;
+      syncAllTimerUIs();
+      updateBackgroundKeepAlive();
+    }
 
-  function setLang(newLang) {
-    lang = newLang;
-    document.getElementById('btn-vi').classList.toggle('active', lang === 'vi');
-    document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
-    renderAll();
-  }
+    function triggerAlarm(stepKey) {
+      var st = timersState[stepKey];
+      activeAlarmKey = stepKey;
+      var sName = currentLang === 'vi' ? st.viName : st.ruName;
+      var sDur = currentLang === 'vi' ? st.viDur : st.ruDur;
+      document.getElementById('alarmHeader').textContent = uiText[currentLang].alarmHeader;
+      document.getElementById('alarmDetail').textContent = sName + ' - ' + sDur;
+      document.getElementById('alarmStopBtn').textContent = uiText[currentLang].alarmStop;
+      document.getElementById('alarmOverlay').className = 'alarm-overlay active';
 
-  function recalculateAll() {
-    currentItems = ITEMS_DATA.map(function(item) {
-      return {
-        group: item.group,
-        name: item.name,
-        perKg: item.perKg,
-        step: item.step,
-        dec: item.dec,
-        unit: item.unit,
-        prep: item.prep,
-        val: item.perKg * meatKg
-      };
+      alarmAudioEl.currentTime = 0;
+      alarmAudioEl.play().catch(function() {});
+      if (navigator.vibrate) {
+        navigator.vibrate([400, 200, 400]);
+        if (vibInterval) clearInterval(vibInterval);
+        vibInterval = setInterval(function() {
+          if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
+        }, 1400);
+      }
+    }
+
+    function stopAlarm() {
+      document.getElementById('alarmOverlay').className = 'alarm-overlay';
+      alarmAudioEl.pause();
+      alarmAudioEl.currentTime = 0;
+      if (vibInterval) {
+        clearInterval(vibInterval);
+        vibInterval = null;
+      }
+      if (navigator.vibrate) navigator.vibrate(0);
+      if (activeAlarmKey && timersState[activeAlarmKey]) {
+        timersState[activeAlarmKey].remainSec = timersState[activeAlarmKey].totalSec;
+        syncAllTimerUIs();
+      }
+      activeAlarmKey = null;
+    }
+
+    function syncAllTimerUIs() {
+      for (var k in timersState) {
+        if (!timersState.hasOwnProperty(k)) continue;
+        var st = timersState[k];
+        var btn = document.getElementById('tbtn_' + k);
+        var wrap = document.getElementById('tbarwrap_' + k);
+        var bar = document.getElementById('tbar_' + k);
+        if (!btn) continue;
+
+        var elapsed = st.totalSec - st.remainSec;
+        var pct = st.totalSec > 0 ? Math.min(100, Math.max(0, (elapsed / st.totalSec) * 100)) : 0;
+        btn.textContent = '⏱️ ' + formatTime(st.remainSec);
+
+        if (st.running || pct > 0) {
+          if (wrap) wrap.className = 'step-timer-bar-wrap visible';
+          if (bar) {
+            bar.style.width = pct.toFixed(1) + '%';
+            bar.style.background = pct >= 80 ? '#dc2626' : '#f97316';
+          }
+          btn.className = pct >= 80 ? 'timer-btn urgent' : 'timer-btn running';
+        } else {
+          if (wrap) wrap.className = 'step-timer-bar-wrap';
+          if (bar) bar.style.width = '0%';
+          btn.className = 'timer-btn';
+        }
+      }
+    }
+
+    setInterval(function() {
+      var changed = false;
+      for (var k in timersState) {
+        if (!timersState.hasOwnProperty(k)) continue;
+        var st = timersState[k];
+        if (st.running) {
+          var rem = (st.endTime - Date.now()) / 1000;
+          if (rem <= 0) {
+            st.remainSec = 0;
+            st.running = false;
+            changed = true;
+            updateBackgroundKeepAlive();
+            triggerAlarm(k);
+          } else {
+            st.remainSec = rem;
+            changed = true;
+          }
+        }
+      }
+      if (changed) syncAllTimerUIs();
+    }, 250);
+
+    document.getElementById('kgSlider').addEventListener('input', function(e) {
+      setMasterKg(parseFloat(e.target.value));
     });
-    renderAll();
-  }
 
-  function renderAll() {
-    document.getElementById('uiTitle').textContent = getTxt(UI.title);
-    document.getElementById('uiPrintBtn').textContent = getTxt(UI.printBtn);
-    document.getElementById('uiSliderTitle').textContent = getTxt(UI.sliderTitle);
-    document.getElementById('uiResetBtn').textContent = getTxt(UI.resetBtn);
-    document.getElementById('uiTableTitle').textContent = getTxt(UI.tableTitle);
-    document.getElementById('uiTableHint').textContent = getTxt(UI.tableHint);
-    document.getElementById('btnCopy').textContent = getTxt(UI.copyBtn);
-    document.getElementById('colIng').textContent = getTxt(UI.colIng);
-    document.getElementById('colQty').textContent = getTxt(UI.colQty);
-    document.getElementById('colPrep').textContent = getTxt(UI.colPrep);
-    document.getElementById('uiStepsTitle').textContent = getTxt(UI.stepsTitle);
-    document.getElementById('uiNotesTitle').textContent = getTxt(UI.notesTitle);
-    document.getElementById('modalTitle').textContent = getTxt(UI.modalTitle);
-    document.getElementById('modalDesc').textContent = getTxt(UI.modalDesc);
-    document.getElementById('modalCloseBtn').textContent = getTxt(UI.modalClose);
-    document.getElementById('modalPrintBtn').textContent = getTxt(UI.modalPrint);
-    document.getElementById('kgDisplay').textContent = meatKg.toFixed(1);
-
-    var presets = [0.5, 1.0, 2.0, 3.0, 5.0];
-    var presetsHtml = '';
-    for (var i = 0; i < presets.length; i++) {
-      var p = presets[i];
-      var act = Math.abs(meatKg - p) < 0.05 ? 'active' : '';
-      presetsHtml += '<button class="preset-btn ' + act + '" onclick="setKg(' + p + ')">' + p.toFixed(1) + ' kg</button>';
-    }
-    document.getElementById('presetList').innerHTML = presetsHtml;
-
-    var ingHtml = '';
-    for (var j = 0; j < currentItems.length; j++) {
-      var item = currentItems[j];
-      ingHtml += '<div class="div-grid-row">' +
-                 '<div><div class="ing-title">' + getTxt(item.name) + '</div><span class="ing-tag">' + getTxt(item.group) + '</span></div>' +
-                 '<div class="val-cell">' +
-                 '<div class="scrub-box" id="scrub-' + j + '" onmousedown="startScrub(event, ' + j + ')" ontouchstart="startScrub(event, ' + j + ')" onwheel="wheelScrub(event, ' + j + ')">' + fmt(item.val, item.dec) + '</div>' +
-                 '<span class="unit-txt">' + item.unit + '</span>' +
-                 '</div>' +
-                 '<div class="col-prep prep-txt">' + getTxt(item.prep) + '</div>' +
-                 '</div>';
-    }
-    document.getElementById('ingTableBody').innerHTML = ingHtml;
-
-    var stepsHtml = '';
-    for (var k = 0; k < STEPS_DATA.length; k++) {
-      var st = STEPS_DATA[k];
-      var badgesHtml = '';
-      for (var b = 0; b < st.badges.length; b++) {
-        badgesHtml += '<span class="tech-badge">' + getTxt(st.badges[b]) + '</span>';
+    function copyIngredients() {
+      var t = uiText[currentLang];
+      var nl = String.fromCharCode(10);
+      var text = t.title + ' (' + masterKg.toFixed(1) + ' kg)' + nl;
+      for (var i = 0; i < recipeData.length; i++) {
+        var item = recipeData[i];
+        var val = +(item.perKg * masterKg).toFixed(item.dec);
+        text += '- ' + item[currentLang].name + ': ' + val.toFixed(item.dec) + ' ' + item.unit + nl;
       }
-      stepsHtml += '<div class="step-item">' +
-                   '<h3>' + getTxt(st.title) + '</h3>' +
-                   '<div class="badge-row">' + badgesHtml + '</div>' +
-                   '<p class="step-desc">' + getTxt(st.desc) + '</p>' +
-                   '<div class="cue-line">' + getTxt(st.cue) + '</div>' +
-                   '<div class="warn-line">' + getTxt(st.warn) + '</div>' +
-                   '</div>';
-    }
-    document.getElementById('stepsGrid').innerHTML = stepsHtml;
-
-    var notesHtml = '';
-    for (var n = 0; n < NOTES_DATA.length; n++) {
-      var nt = NOTES_DATA[n];
-      notesHtml += '<div class="note-item">' +
-                   '<div class="note-title">' + getTxt(nt.title) + '</div>' +
-                   '<div>' + getTxt(nt.body) + '</div>' +
-                   '</div>';
-    }
-    document.getElementById('notesList').innerHTML = notesHtml;
-  }
-
-  function setKg(val) {
-    meatKg = val;
-    document.getElementById('masterSlider').value = val;
-    recalculateAll();
-  }
-
-  document.getElementById('masterSlider').addEventListener('input', function(e) {
-    meatKg = parseFloat(e.target.value);
-    recalculateAll();
-  });
-
-  function startScrub(e, idx) {
-    if (e.cancelable) e.preventDefault();
-    scrubIdx = idx;
-    startY = e.touches ? e.touches[0].clientY : e.clientY;
-    startVal = currentItems[idx].val;
-    document.getElementById('scrub-' + idx).classList.add('active');
-    document.body.style.cursor = 'ns-resize';
-  }
-
-  function onScrub(e) {
-    if (scrubIdx === null) return;
-    if (e.cancelable) e.preventDefault();
-    var curY = e.touches ? e.touches[0].clientY : e.clientY;
-    var item = currentItems[scrubIdx];
-    var steps = Math.round((startY - curY) / 6);
-    item.val = Math.max(0, startVal + steps * item.step);
-    document.getElementById('scrub-' + scrubIdx).textContent = fmt(item.val, item.dec);
-  }
-
-  function endScrub() {
-    if (scrubIdx === null) return;
-    var el = document.getElementById('scrub-' + scrubIdx);
-    if (el) el.classList.remove('active');
-    scrubIdx = null;
-    document.body.style.cursor = 'default';
-  }
-
-  function wheelScrub(e, idx) {
-    e.preventDefault();
-    var item = currentItems[idx];
-    item.val = Math.max(0, item.val + (e.deltaY < 0 ? item.step : -item.step));
-    document.getElementById('scrub-' + idx).textContent = fmt(item.val, item.dec);
-  }
-
-  window.addEventListener('mousemove', onScrub);
-  window.addEventListener('touchmove', onScrub, { passive: false });
-  window.addEventListener('mouseup', endScrub);
-  window.addEventListener('touchend', endScrub);
-
-  function fallbackCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.left = '-9999px';
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    try { document.execCommand('copy'); } catch (err) {}
-    document.body.removeChild(ta);
-  }
-
-  function copyList() {
-    var titleTxt = getTxt(UI.title) + ' (' + meatKg.toFixed(1) + ' kg)';
-    var mainLine = '- ' + (lang === 'ru' ? 'Свиная грудинка' : 'Thịt ba chỉ lợn') + ': ' + meatKg.toFixed(1) + ' kg';
-    var lines = currentItems.map(function(i) {
-      return '- ' + getTxt(i.name) + ': ' + fmt(i.val, i.dec) + ' ' + i.unit;
-    });
-    var fullText = titleTxt + '\n' + mainLine + '\n' + lines.join('\n');
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(fullText).catch(function() { fallbackCopy(fullText); });
-    } else {
-      fallbackCopy(fullText);
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function() {
+          showToast(t.copiedMsg);
+        }).catch(function() {
+          fallbackCopy(text);
+        });
+      } else {
+        fallbackCopy(text);
+      }
     }
 
-    var btn = document.getElementById('btnCopy');
-    btn.textContent = getTxt(UI.copiedBtn);
-    setTimeout(function() { btn.textContent = getTxt(UI.copyBtn); }, 2000);
-  }
-
-  function handlePrint() {
-    var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-    if (isMobile) {
-      document.getElementById('printModal').classList.add('open');
-    } else {
-      window.print();
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(uiText[currentLang].copiedMsg);
+      } catch (e) {}
+      document.body.removeChild(ta);
     }
-  }
 
-  function triggerSystemPrint() {
-    document.getElementById('printModal').classList.remove('open');
-    setTimeout(function() { window.print(); }, 200);
-  }
-
-  function closePrintModal(e) {
-    if (e.target.id === 'printModal') {
-      document.getElementById('printModal').classList.remove('open');
+    function showToast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast show';
+      setTimeout(function() {
+        el.className = 'toast';
+      }, 2400);
     }
-  }
 
-  recalculateAll();
-</script>
+    function handlePrint() {
+      var isMobile = /Android|iPhone|iPad|iPod|Zalo|FBAN|FBAV/i.test(navigator.userAgent);
+      if (isMobile) {
+        document.getElementById('printModal').className = 'modal-overlay open';
+      } else {
+        window.print();
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('printModal').className = 'modal-overlay';
+    }
+
+    function executePrint() {
+      closeModal();
+      setTimeout(function() {
+        window.print();
+      }, 150);
+    }
+
+    renderPresets();
+    renderIngredients();
+    renderSteps();
+    renderMetro();
+    renderNotes();
+  </script>
 </body>
 </html>
