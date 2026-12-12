@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Công thức và quy trình làm bánh Samsa ngàn lớp Uzbekistan</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 16px 12px 48px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+
+    /* Header toi gian */
+    .header {
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .controls-top {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .lang-group {
+      display: flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lang-btn.active {
+      background: #ffffff;
+      color: #2563eb;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    .btn-print {
+      border: none;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-print:hover { opacity: 0.9; }
+
+    /* Khung Thanh truot trong tam */
+    .slider-panel {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 24px;
+      border-radius: 16px;
+    }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .slider-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kg-display-wrap {
+      display: flex;
+      align-items: baseline;
+    }
+    .kg-display {
+      font-size: 40px;
+      font-weight: 900;
+      color: #fbbf24;
+      font-family: monospace;
+      line-height: 1;
+    }
+    .kg-unit {
+      font-size: 18px;
+      color: #e2e8f0;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    input[type="range"] {
+      width: 100%;
+      margin: 18px 0 12px;
+      height: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      accent-color: #f59e0b;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .preset-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .preset-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-family: monospace;
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 800;
+    }
+    .reset-link {
+      background: none;
+      border: none;
+      color: #93c5fd;
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Bang dinh luong nguyen lieu */
+    .table-head-bar {
+      padding: 16px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .table-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .table-title-main {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .table-title-hint {
+      font-size: 14px;
+      font-weight: 400;
+      font-style: italic;
+      color: #475569;
+    }
+    .btn-copy {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-copy:hover { background: #1d4ed8; }
+
+    .div-grid-header, .div-grid-row {
+      display: grid;
+      grid-template-columns: 2.2fr 1.2fr 2.4fr;
+      align-items: center;
+      padding: 12px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      gap: 10px;
+    }
+    .div-grid-header {
+      background: #f1f5f9;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #64748b;
+      letter-spacing: 0.03em;
+    }
+    .div-grid-row:last-child { border-bottom: none; }
+    .div-grid-row:hover { background: #f8fafc; }
+
+    @media (max-width: 640px) {
+      .div-grid-header, .div-grid-row {
+        grid-template-columns: 1.6fr 1.1fr;
+        padding: 12px 14px;
+      }
+      .col-prep {
+        grid-column: 1 / -1;
+        font-size: 12px;
+        color: #64748b;
+        padding-top: 2px;
+      }
+    }
+
+    .ing-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .ing-tag {
+      display: inline-block;
+      font-size: 11px;
+      background: #f1f5f9;
+      color: #64748b;
+      padding: 1px 7px;
+      border-radius: 5px;
+      margin-top: 3px;
+    }
+    .val-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .scrub-box {
+      min-width: 76px;
+      text-align: center;
+      padding: 6px 10px;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: #2563eb;
+      cursor: ns-resize;
+      user-select: none;
+      touch-action: none;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .scrub-box:hover {
+      border-color: #2563eb;
+      background: #dbeafe;
+    }
+    .scrub-box.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+      transform: scale(1.06);
+    }
+    .unit-txt {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      width: 26px;
+    }
+    .prep-txt {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    /* Quy trinh 4 giai doan */
+    .section-box { padding: 20px; }
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    .step-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .step-item h3 {
+      font-size: 12px;
+      font-weight: 800;
+      color: #2563eb;
+      text-transform: uppercase;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 8px;
+    }
+    .tech-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+    }
+    .step-desc {
+      font-size: 13px;
+      color: #334155;
+    }
+    .cue-line {
+      font-size: 12px;
+      color: #0f766e;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .warn-line {
+      font-size: 12px;
+      color: #b45309;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Khung Ghi chu & Luu y quan trong */
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .note-item {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .note-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400e;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* Hop thoai in di dong */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    }
+    .modal-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .modal-card p {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 16px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .btn-sec {
+      background: #f1f5f9;
+      color: #334155;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; }
+      .slider-panel { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- HEADER -->
+  <div class="card header">
+    <h1 id="uiTitle">Công thức và quy trình làm bánh Samsa ngàn lớp Uzbekistan</h1>
+    <div class="controls-top no-print">
+      <div class="lang-group">
+        <button class="lang-btn active" id="btn-vi" onclick="setLang('vi')">VI</button>
+        <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
+      </div>
+      <button class="btn-print" id="uiPrintBtn" onclick="handlePrint()">🖨️ In phiếu</button>
+    </div>
+  </div>
+
+  <!-- MASTER SLIDER PANEL -->
+  <div class="slider-panel">
+    <div class="slider-top">
+      <div class="slider-title" id="uiSliderTitle">Khối lượng bột mì làm vỏ (Nguyên liệu gốc)</div>
+      <div class="kg-display-wrap">
+        <span class="kg-display" id="kgDisplay">0.8</span><span class="kg-unit">kg</span>
+      </div>
+    </div>
+    <input type="range" id="masterSlider" min="0.5" max="15.0" step="0.1" value="0.8">
+    <div class="presets no-print">
+      <div class="preset-list" id="presetList"></div>
+      <button class="reset-link" id="uiResetBtn" onclick="recalculateAll()">Đặt lại tỷ lệ gốc</button>
+    </div>
+  </div>
+
+  <!-- INGREDIENTS TABLE -->
+  <div class="card">
+    <div class="table-head-bar">
+      <div class="table-title-wrap">
+        <span class="table-title-main" id="uiTableTitle">Bảng định lượng nguyên liệu</span>
+        <span class="table-title-hint" id="uiTableHint">(Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)</span>
+      </div>
+      <button class="btn-copy no-print" id="btnCopy" onclick="copyList()">📋 Danh sách nguyên liệu</button>
+    </div>
+    <div class="div-grid-header">
+      <div id="colIng">Nguyên liệu</div>
+      <div style="text-align:center;" id="colQty">Định lượng (Kéo ↕)</div>
+      <div class="col-prep" id="colPrep">Quy cách sơ chế</div>
+    </div>
+    <div id="ingTableBody"></div>
+  </div>
+
+  <!-- 4 STAGES -->
+  <div class="card section-box">
+    <h2 class="section-title" id="uiStepsTitle">Quy trình thực hiện (4 giai đoạn)</h2>
+    <div class="steps-grid" id="stepsGrid"></div>
+  </div>
+
+  <!-- NOTES SECTION -->
+  <div class="card section-box">
+    <h2 class="section-title" id="uiNotesTitle">Ghi chú & Lưu ý quan trọng</h2>
+    <div class="notes-list" id="notesList"></div>
+  </div>
+</div>
+
+<!-- MOBILE PRINT MODAL -->
+<div class="modal-backdrop no-print" id="printModal" onclick="closePrintModal(event)">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <h3 id="modalTitle">In hoặc Lưu PDF phiếu công thức</h3>
+    <p id="modalDesc">Nhấn nút bên dưới để mở trình in của thiết bị hoặc dùng tính năng Chia sẻ để lưu PDF.</p>
+    <div class="modal-actions">
+      <button class="btn-sec" id="modalCloseBtn" onclick="document.getElementById('printModal').classList.remove('open')">Đóng</button>
+      <button class="btn-copy" id="modalPrintBtn" onclick="triggerSystemPrint()">🖨️ Mở hộp thoại In</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var lang = 'vi';
+  var flourKg = 0.8;
+  var currentItems = [];
+  var scrubIdx = null;
+  var startY = 0;
+  var startVal = 0;
+
+  var UI = {
+    title: { vi: 'Công thức và quy trình làm bánh Samsa ngàn lớp Uzbekistan', ru: 'Рецепт и технология приготовления настоящей слоеной узбекской самсы' },
+    printBtn: { vi: '🖨️ In phiếu', ru: '🖨️ Печать' },
+    sliderTitle: { vi: 'Khối lượng bột mì làm vỏ (Nguyên liệu gốc)', ru: 'Вес пшеничной муки для теста (База)' },
+    resetBtn: { vi: 'Đặt lại tỷ lệ gốc', ru: 'Сбросить ручные правки' },
+    tableTitle: { vi: 'Bảng định lượng nguyên liệu', ru: 'Таблица ингредиентов' },
+    tableHint: { vi: '(Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)', ru: '(Тяните числа вверх/вниз для настройки по вкусу)' },
+    copyBtn: { vi: '📋 Danh sách nguyên liệu', ru: '📋 Список ингредиентов' },
+    copiedBtn: { vi: '✅ Đã chép danh sách', ru: '✅ Скопировано' },
+    colIng: { vi: 'Nguyên liệu', ru: 'Ингредиент' },
+    colQty: { vi: 'Định lượng (Kéo ↕)', ru: 'Количество (↕)' },
+    colPrep: { vi: 'Quy cách sơ chế', ru: 'Способ подготовки' },
+    stepsTitle: { vi: 'Quy trình thực hiện (4 giai đoạn)', ru: 'Пошаговая технология (4 этапа)' },
+    notesTitle: { vi: 'Ghi chú & Lưu ý quan trọng', ru: 'Важные примечания и советы шефа' },
+    modalTitle: { vi: 'In hoặc Lưu PDF phiếu công thức', ru: 'Печать или сохранение в PDF' },
+    modalDesc: { vi: 'Nhấn nút bên dưới để mở trình in của thiết bị hoặc dùng tính năng Chia sẻ để lưu PDF.', ru: 'Нажмите кнопку ниже для печати или сохранения документа в PDF.' },
+    modalClose: { vi: 'Đóng', ru: 'Закрыть' },
+    modalPrint: { vi: '🖨️ Mở hộp thoại In', ru: '🖨️ Печать' }
+  };
+
+  var ITEMS_DATA = [
+    {
+      group: { vi: 'Vỏ bánh ngàn lớp', ru: 'Слоеное тесто' },
+      name: { vi: 'Nước lọc nhiệt độ phòng', ru: 'Вода комнатной температуры' },
+      perKg: 500.0, step: 10, dec: 0, unit: 'ml',
+      prep: { vi: 'Hòa tan cùng trứng, muối và giấm trước khi đổ vào bột mì đã rây mịn', ru: 'Смешать с яйцом, солью и уксусом перед вливанием в просеянную муку' }
+    },
+    {
+      group: { vi: 'Vỏ bánh ngàn lớp', ru: 'Слоеное тесто' },
+      name: { vi: 'Trứng gà nguyên quả (trộn bột)', ru: 'Яйцо куриное (в тесто)' },
+      perKg: 68.8, step: 5, dec: 0, unit: 'g',
+      prep: { vi: 'Tương đương 1 quả cỡ vừa cho 800g bột, đánh tan đều cả lòng trắng và đỏ', ru: 'Около 1 среднего яйца на 800 г муки, взбить белок и желток вместе' }
+    },
+    {
+      group: { vi: 'Vỏ bánh ngàn lớp', ru: 'Слоеное тесто' },
+      name: { vi: 'Giấm ăn 9%', ru: 'Уксус столовый 9%' },
+      perKg: 6.3, step: 1, dec: 1, unit: 'ml',
+      prep: { vi: 'Tương đương 1 thìa cà phê cho 800g bột, giúp tăng độ giòn xốp cho vỏ bánh', ru: 'Около 1 ч. л. на 800 г муки, придает тесту особую хрустящую слоистость' }
+    },
+    {
+      group: { vi: 'Vỏ bánh ngàn lớp', ru: 'Слоеное тесто' },
+      name: { vi: 'Muối biển (nhào bột)', ru: 'Соль морская (в тесто)' },
+      perKg: 10.0, step: 1, dec: 0, unit: 'g',
+      prep: { vi: 'Tương đương 1 thìa cà phê có ngọn cho 800g bột, khuấy tan hoàn toàn trong nước', ru: 'Около 1 ч. л. с горкой на 800 г муки, полностью растворить в воде' }
+    },
+    {
+      group: { vi: 'Vỏ bánh ngàn lớp', ru: 'Слоеное тесто' },
+      name: { vi: 'Dầu thực vật (nhào & chống dính)', ru: 'Растительное масло (для замеса)' },
+      perKg: 18.8, step: 2, dec: 0, unit: 'ml',
+      prep: { vi: 'Thoa ra mặt bàn khi nhồi mịn khối bột và quét lớp mỏng lên thớt cán lớp', ru: 'Смазать рабочую поверхность при вымешивании и доску перед раскаткой слоев' }
+    },
+    {
+      group: { vi: 'Cán lớp bơ', ru: 'Смазка слоев' },
+      name: { vi: 'Bơ lạt đun chảy', ru: 'Сливочное масло растопленное' },
+      perKg: 262.5, step: 10, dec: 0, unit: 'g',
+      prep: { vi: 'Đun chảy lỏng hoàn toàn, để nguội ấm rồi quét lớp mỏng đều giữa 6 lớp bột cán', ru: 'Полностью растопить, слегка остудить и тонко промазать все 6 раскатанных пластов' }
+    },
+    {
+      group: { vi: 'Nhân thịt khoai', ru: 'Начинка' },
+      name: { vi: 'Thịt bò thăn hoặc bắp mềm', ru: 'Говядина мякоть' },
+      perKg: 375.0, step: 15, dec: 0, unit: 'g',
+      prep: { vi: 'Lọc bỏ gân xơ, thái hạt lựu nhỏ kích thước đồng đều 5-7 mm', ru: 'Зачистить от пленок, нарезать мелкими ровными кубиками 5-7 мм' }
+    },
+    {
+      group: { vi: 'Nhân thịt khoai', ru: 'Начинка' },
+      name: { vi: 'Mỡ bò hoặc mỡ đuôi cừu', ru: 'Жир говяжий или курдючный' },
+      perKg: 125.0, step: 10, dec: 0, unit: 'g',
+      prep: { vi: 'Thái hạt lựu nhỏ 5 mm giúp nhân bánh mọng nước, béo ngậy không bị khô', ru: 'Нарезать мелкими кубиками 5 мм для сочности и нежности начинки' }
+    },
+    {
+      group: { vi: 'Nhân thịt khoai', ru: 'Начинка' },
+      name: { vi: 'Khoai tây tươi', ru: 'Картофель свежий' },
+      perKg: 625.0, step: 20, dec: 0, unit: 'g',
+      prep: { vi: 'Gọt vỏ, rửa sạch, thái hạt lựu nhỏ bằng cỡ thịt bò (có thể thay bằng bí đỏ)', ru: 'Очистить, промыть, нарезать мелкими кубиками размером с мясо (можно заменить тыквой)' }
+    },
+    {
+      group: { vi: 'Nhân thịt khoai', ru: 'Начинка' },
+      name: { vi: 'Hành tây trắng hoặc vàng', ru: 'Лук репчатый' },
+      perKg: 625.0, step: 20, dec: 0, unit: 'g',
+      prep: { vi: 'Thái hạt lựu nhỏ, bóp nhẹ cho tiết nước ngọt tự nhiên trước khi trộn nhân', ru: 'Нарезать мелким кубиком, слегка помять руками для выделения сладкого сока' }
+    },
+    {
+      group: { vi: 'Gia vị nhân bánh', ru: 'Специи для начинки' },
+      name: { vi: 'Muối tinh (trộn nhân)', ru: 'Соль (в начинку)' },
+      perKg: 18.8, step: 1, dec: 0, unit: 'g',
+      prep: { vi: 'Tương đương 1 thìa canh gạt ngang cho 800g bột, nêm sau cùng để tránh chảy nước sớm', ru: 'Около 1 ст. л. без верха на 800 г муки, добавлять в конце перед лепкой' }
+    },
+    {
+      group: { vi: 'Gia vị nhân bánh', ru: 'Специи для начинки' },
+      name: { vi: 'Tiêu đen xay mịn', ru: 'Перец черный молотый' },
+      perKg: 10.0, step: 1, dec: 0, unit: 'g',
+      prep: { vi: 'Tương đương 1 thìa canh gạt ngang cho 800g bột, tạo độ cay ấm đặc trưng', ru: 'Около 1 ст. л. без верха на 800 г муки для яркого пряного вкуса' }
+    },
+    {
+      group: { vi: 'Gia vị nhân bánh', ru: 'Специи для начинки' },
+      name: { vi: 'Ớt bột đỏ', ru: 'Перец красный молотый' },
+      perKg: 3.8, step: 0.5, dec: 1, unit: 'g',
+      prep: { vi: 'Tương đương 1 thìa cà phê cho 800g bột, trộn đều cùng thịt và hành', ru: 'Около 1 ч. л. на 800 г муки, равномерно вмешать в фарш' }
+    },
+    {
+      group: { vi: 'Gia vị nhân bánh', ru: 'Специи для начинки' },
+      name: { vi: 'Hạt mùi xay (Coriander)', ru: 'Кориандр молотый' },
+      perKg: 3.8, step: 0.5, dec: 1, unit: 'g',
+      prep: { vi: 'Tương đương 1 thìa cà phê cho 800g bột, tạo mùi thơm thảo mộc nền', ru: 'Около 1 ч. л. на 800 г муки для классического пряного аромата' }
+    },
+    {
+      group: { vi: 'Gia vị nhân bánh', ru: 'Специи для начинки' },
+      name: { vi: 'Thì là Ai Cập nguyên hạt (Zira)', ru: 'Зира цельная (Кумин)' },
+      perKg: 3.8, step: 0.5, dec: 1, unit: 'g',
+      prep: { vi: 'Tương đương 1 thìa cà phê cho 800g bột, xát mạnh giữa hai lòng bàn tay cho dậy tinh dầu', ru: 'Около 1 ч. л. на 800 г муки, растереть ладонями для раскрытия эфирных масел' }
+    },
+    {
+      group: { vi: 'Gia vị nhân bánh', ru: 'Специи для начинки' },
+      name: { vi: 'Dầu thực vật (trộn nhân)', ru: 'Растительное масло (в начинку)' },
+      perKg: 37.5, step: 5, dec: 0, unit: 'ml',
+      prep: { vi: 'Tương đương 30 ml cho 800g bột, giúp khóa ẩm và kết dính gia vị quanh hạt nhân', ru: 'Около 30 мл на 800 г муки, обволакивает начинку и удерживает сок внутри' }
+    },
+    {
+      group: { vi: 'Hoàn thiện mặt bánh', ru: 'Отделка перед выпечкой' },
+      name: { vi: 'Lòng đỏ trứng gà (phết mặt)', ru: 'Яичный желток (для смазки)' },
+      perKg: 25.0, step: 5, dec: 0, unit: 'g',
+      prep: { vi: 'Tương đương 1 thìa canh lòng đỏ đánh tan cùng dầu ăn để tạo lớp vỏ vàng bóng', ru: 'Около 1 ст. л. желтка, взбить с маслом для глянцевой золотистой корочки' }
+    },
+    {
+      group: { vi: 'Hoàn thiện mặt bánh', ru: 'Отделка перед выпечкой' },
+      name: { vi: 'Dầu thực vật (pha hỗn hợp phết)', ru: 'Растительное масло (в смазку)' },
+      perKg: 25.0, step: 5, dec: 0, unit: 'ml',
+      prep: { vi: 'Tương đương 2 thìa canh cho 800g bột, khuấy hòa quyện cùng lòng đỏ trứng', ru: 'Около 2 ст. л. на 800 г муки, тщательно смешать с яичным желтком' }
+    },
+    {
+      group: { vi: 'Hoàn thiện mặt bánh', ru: 'Отделка перед выпечкой' },
+      name: { vi: 'Hạt vừng rang nhẹ (Mè)', ru: 'Кунжут (по желанию)' },
+      perKg: 18.8, step: 2, dec: 0, unit: 'g',
+      prep: { vi: 'Chấm nhẹ đầu ngón tay ướt vào hạt vừng rồi ấn trang trí lên đỉnh từng chiếc bánh', ru: 'Смачивать палец в воде, набирать кунжут и отпечатывать узор на центре самсы' }
+    }
+  ];
+
+  var STEPS_DATA = [
+    {
+      title: { vi: 'Giai đoạn 1: Nhào bột & Ủ nghỉ', ru: 'Этап 1: Замес теста и отлежка' },
+      badges: [
+        { vi: '❄️ Không nhiệt', ru: '❄️ Без нагрева' },
+        { vi: '⏱️ 30 phút', ru: '⏱️ 30 мин' }
+      ],
+      desc: {
+        vi: 'Khuấy tan trứng, giấm 9% và muối trong nước lọc, rây bột mì vào âu rồi đổ hỗn hợp lỏng vào nhào 3-4 phút. Đưa khối bột ra mặt bàn thoa dầu ăn nhồi thêm 3-4 phút đến khi dẻo mịn, bọc kín cho bột nghỉ 20-30 phút.',
+        ru: 'Смешать воду, яйцо, уксус 9% и соль. Просеять муку, влить жидкость и замесить тесто 3-4 минуты. Выложить на смазанный маслом стол и вымешивать еще 3-4 минуты до гладкости, оставить отдыхать на 20-30 минут.'
+      },
+      cue: {
+        vi: '👁️ Dấu hiệu: Khối bột đàn hồi vừa phải, bề mặt láng mịn, không quá cứng cũng không dính tay.',
+        ru: '👁️ Признак: Тесто эластичное и гладкое, не слишком тугое и не липнущее к рукам.'
+      },
+      warn: {
+        vi: '⚠️ Lưu ý: Bắt buộc rây bột để bột tơi thoáng khí, bọc kín khối bột trong lúc nghỉ để tránh khô mặt.',
+        ru: '⚠️ Внимание: Обязательно просейте муку для насыщения кислородом и накройте тесто при отлежке от заветривания.'
+      }
+    },
+    {
+      title: { vi: 'Giai đoạn 2: Cán lớp bơ & Cấp lạnh', ru: 'Этап 2: Раскатка слоев и охлаждение' },
+      badges: [
+        { vi: '❄️ Ngăn mát tủ lạnh', ru: '❄️ Холодильник' },
+        { vi: '⏱️ 2 giờ', ru: '⏱️ 2 часа' }
+      ],
+      desc: {
+        vi: 'Chia bột thành 6 phần đều nhau (mỗi viên khoảng 210g với 800g bột), vo tròn. Cán từng viên thật mỏng, xếp chồng 6 lớp lên nhau và phết một lớp bơ đun chảy mỏng giữa mỗi tầng. Cuộn tròn chặt tay thành thanh dài, vặn xoắn nhẹ, khoanh ốc đặt lên đĩa và ủ ngăn mát tủ lạnh 2 giờ.',
+        ru: 'Разделить тесто на 6 равных частей (около 210 г при 800 г муки), скатать в шары. Раскатать каждый пласт максимально тонко, уложить друг на друга, тонко промазывая растопленным маслом. Свернуть в плотный рулет, слегка перекрутить, уложить улиткой и убрать в холодильник на 2 часа.'
+      },
+      cue: {
+        vi: '👁️ Dấu hiệu: Lá bột cán mỏng nhìn xuyên thấu nhẹ, lớp bơ phủ đều không đọng vũng, cuộn bột chắc tay.',
+        ru: '👁️ Признак: Раскатанные пласты полупрозрачные, масло распределено тонко без луж, рулет плотный.'
+      },
+      warn: {
+        vi: '⚠️ Lưu ý: Không quét quá nhiều bơ khiến các lớp trượt dính vào nhau, cũng không quét quá ít làm vỏ bánh bị khô.',
+        ru: '⚠️ Внимание: Избыток масла склеит слои при выпечке, а недостаток сделает готовую самсу суховатой.'
+      }
+    },
+    {
+      title: { vi: 'Giai đoạn 3: Thái nhân & Tạo hình tam giác', ru: 'Этап 3: Нарезка начинки и лепка' },
+      badges: [
+        { vi: '❄️ Không nhiệt', ru: '❄️ Без нагрева' },
+        { vi: '⏱️ 25 phút', ru: '⏱️ 25 мин' }
+      ],
+      desc: {
+        vi: 'Thái hạt lựu nhỏ thịt bò, mỡ, khoai tây và hành tây. Bóp nhẹ hành tây cho tiết nước ngọt, trộn đều cùng dầu ăn, tiêu đen, ớt bột, hạt mùi, zira xát tay và muối. Lấy cuộn bột lạnh ra cắt khoanh tròn, cán dẹt giữ tâm vân xoáy ở giữa, xúc 1 thìa canh đầy nhân và gấp mép tạo hình tam giác kín khít.',
+        ru: 'Нарезать мелкими кубиками говядину, жир, картофель и лук. Слегка помять лук, смешать с маслом, специями, растертой зирой и солью. Охлажденный рулет нарезать на шайбы, раскатать, сохраняя спираль в центре, выложить 1 ст. л. начинки и плотно защипнуть треугольником.'
+      },
+      cue: {
+        vi: '👁️ Dấu hiệu: Mặt cắt khoanh bột hiện rõ nhiều vòng xoắn lớp sắc nét, mép bánh ép chặt không hở nước nhân.',
+        ru: '👁️ Признак: На срезе рулета видны четкие тонкие слои, швы герметично запечатаны.'
+      },
+      warn: {
+        vi: '⚠️ Lưu ý: Không xoắn viền thừng quá dày ở mép gấp vì sẽ làm phần đáy bánh bị cứng và mất độ xốp ngàn lớp.',
+        ru: '⚠️ Внимание: Не закручивайте толстую косичку на швах, иначе край получится грубым и плотным.'
+      }
+    },
+    {
+      title: { vi: 'Giai đoạn 4: Phết trứng & Nướng giòn', ru: 'Этап 4: Смазка и выпечка в духовке' },
+      badges: [
+        { vi: '🔥🔥🔥 Lửa lớn 200°C', ru: '🔥🔥🔥 Жар 200°C' },
+        { vi: '⏱️ 35-40 phút', ru: '⏱️ 35-40 мин' },
+        { vi: '🥘 Lò kín 2 lửa', ru: '🥘 Верх-низ' }
+      ],
+      desc: {
+        vi: 'Xếp bánh úp phần mép gấp xuống khay nướng (9 chiếc mỗi khay để thoáng nhiệt). Đánh tan lòng đỏ trứng với dầu ăn phết đều mặt bánh, chấm vừng trang trí lên đỉnh. Nướng ở 200°C chế độ lửa trên dưới trong 35-40 phút đến khi vỏ bánh phồng tách lớp vàng ruộm.',
+        ru: 'Выложить самсу швом вниз на противень (по 9 штук на расстоянии друг от друга). Смазать смесью желтка и масла, украсить кунжутом. Выпекать в разогретой до 200°C духовке в режиме верх-низ 35-40 минут до румяной хрустящей корочки.'
+      },
+      cue: {
+        vi: '👁️ Dấu hiệu: Vỏ bánh nở phồng rõ từng tầng lá giòn rụm, bề mặt vàng nâu bóng đẹp, nhân bên trong sôi sục mọng nước.',
+        ru: '👁️ Признак: Тесто раскрылось хрустящими слоями, корочка глянцевая золотисто-румяная, внутри много сока.'
+      },
+      warn: {
+        vi: '⚠️ Lưu ý: Bắt buộc làm nóng lò đạt đủ 200°C trước khi đưa khay bánh vào để bơ kích nở tách lớp tức thì.',
+        ru: '⚠️ Внимание: Духовка должна быть заранее хорошо разогрета до 200°C для мгновенного расслоения теста.'
+      }
+    }
+  ];
+
+  var NOTES_DATA = [
+    {
+      title: { vi: 'Bí quyết cân bằng lượng bơ phết lớp', ru: 'Баланс масла при промазывании слоев' },
+      body: {
+        vi: 'Dùng khoảng 200-220g bơ đun chảy cho 800g bột mì là tỷ lệ vàng. Nếu quét quá dày bơ, các lớp bột sẽ trượt dính bết vào nhau khi nướng, ngược lại nếu quét quá ít vỏ bánh sẽ khô cứng.',
+        ru: 'Использование 200-220 г растопленного масла на 800 г муки является золотым стандартом. Избыток масла склеит слои при выпечке, а недостаток сделает самсу сухой.'
+      }
+    },
+    {
+      title: { vi: 'Mẹo trữ đông phôi bánh dùng dần cả tháng', ru: 'Заготовка и заморозка впрок' },
+      body: {
+        vi: 'Khoanh bột sau khi cắt có thể bọc kín túi thực phẩm bảo quản ngăn đá tới 1 tháng. Khi có khách chỉ cần lấy ra rã đông tự nhiên khoảng 2 giờ là cán tạo hình và nướng nóng giòn như mới.',
+        ru: 'Нарезанные заготовки теста можно хранить в морозильной камере в пакете до 1 месяца. Перед приходом гостей достаточно разморозить их за 2 часа, слепить и испечь свежую самсу.'
+      }
+    },
+    {
+      title: { vi: 'Định mức thành phẩm & Thay thế nhân', ru: 'Выход готового изделия и вариации начинки' },
+      body: {
+        vi: 'Với 800g bột mì thu được khoảng 25 chiếc bánh Samsa cỡ lớn đẫy nhân. Phần khoai tây trong nhân có thể thay thế hoàn toàn bằng bí đỏ thái hạt lựu để tạo vị ngọt thanh kiểu truyền thống.',
+        ru: 'Из 800 г муки получается около 25 крупных сочных штук самсы. Картофель в начинке можно полностью заменить нарезанной кубиками тыквой для сладковатого традиционного вкуса.'
+      }
+    }
+  ];
+
+  function getTxt(obj) {
+    if (!obj) return '';
+    return obj[lang] || obj.vi;
+  }
+
+  function fmt(val, dec) {
+    return dec > 0 ? val.toFixed(dec) : Math.round(val).toString();
+  }
+
+  function setLang(newLang) {
+    lang = newLang;
+    document.getElementById('btn-vi').classList.toggle('active', lang === 'vi');
+    document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+    renderAll();
+  }
+
+  function recalculateAll() {
+    currentItems = ITEMS_DATA.map(function(item) {
+      return {
+        group: item.group,
+        name: item.name,
+        perKg: item.perKg,
+        step: item.step,
+        dec: item.dec,
+        unit: item.unit,
+        prep: item.prep,
+        val: item.perKg * flourKg
+      };
+    });
+    renderAll();
+  }
+
+  function renderAll() {
+    document.getElementById('uiTitle').textContent = getTxt(UI.title);
+    document.getElementById('uiPrintBtn').textContent = getTxt(UI.printBtn);
+    document.getElementById('uiSliderTitle').textContent = getTxt(UI.sliderTitle);
+    document.getElementById('uiResetBtn').textContent = getTxt(UI.resetBtn);
+    document.getElementById('uiTableTitle').textContent = getTxt(UI.tableTitle);
+    document.getElementById('uiTableHint').textContent = getTxt(UI.tableHint);
+    document.getElementById('btnCopy').textContent = getTxt(UI.copyBtn);
+    document.getElementById('colIng').textContent = getTxt(UI.colIng);
+    document.getElementById('colQty').textContent = getTxt(UI.colQty);
+    document.getElementById('colPrep').textContent = getTxt(UI.colPrep);
+    document.getElementById('uiStepsTitle').textContent = getTxt(UI.stepsTitle);
+    document.getElementById('uiNotesTitle').textContent = getTxt(UI.notesTitle);
+    document.getElementById('modalTitle').textContent = getTxt(UI.modalTitle);
+    document.getElementById('modalDesc').textContent = getTxt(UI.modalDesc);
+    document.getElementById('modalCloseBtn').textContent = getTxt(UI.modalClose);
+    document.getElementById('modalPrintBtn').textContent = getTxt(UI.modalPrint);
+    document.getElementById('kgDisplay').textContent = flourKg.toFixed(1);
+
+    var presets = [0.5, 0.8, 1.5, 3.0, 5.0];
+    var presetsHtml = '';
+    for (var i = 0; i < presets.length; i++) {
+      var p = presets[i];
+      var act = Math.abs(flourKg - p) < 0.05 ? 'active' : '';
+      presetsHtml += '<button class="preset-btn ' + act + '" data-kg="' + p + '" onclick="setKg(parseFloat(this.getAttribute(&quot;data-kg&quot;)))">' + p.toFixed(1) + ' kg</button>';
+    }
+    document.getElementById('presetList').innerHTML = presetsHtml;
+
+    var ingHtml = '';
+    for (var j = 0; j < currentItems.length; j++) {
+      var item = currentItems[j];
+      ingHtml += '<div class="div-grid-row">' +
+                 '<div><div class="ing-title">' + getTxt(item.name) + '</div><span class="ing-tag">' + getTxt(item.group) + '</span></div>' +
+                 '<div class="val-cell">' +
+                 '<div class="scrub-box" id="scrub-' + j + '" data-idx="' + j + '" onmousedown="startScrub(event, parseInt(this.getAttribute(&quot;data-idx&quot;), 10))" ontouchstart="startScrub(event, parseInt(this.getAttribute(&quot;data-idx&quot;), 10))" onwheel="wheelScrub(event, parseInt(this.getAttribute(&quot;data-idx&quot;), 10))">' + fmt(item.val, item.dec) + '</div>' +
+                 '<span class="unit-txt">' + item.unit + '</span>' +
+                 '</div>' +
+                 '<div class="col-prep prep-txt">' + getTxt(item.prep) + '</div>' +
+                 '</div>';
+    }
+    document.getElementById('ingTableBody').innerHTML = ingHtml;
+
+    var stepsHtml = '';
+    for (var k = 0; k < STEPS_DATA.length; k++) {
+      var st = STEPS_DATA[k];
+      var badgesHtml = '';
+      for (var b = 0; b < st.badges.length; b++) {
+        badgesHtml += '<span class="tech-badge">' + getTxt(st.badges[b]) + '</span>';
+      }
+      stepsHtml += '<div class="step-item">' +
+                   '<h3>' + getTxt(st.title) + '</h3>' +
+                   '<div class="badge-row">' + badgesHtml + '</div>' +
+                   '<p class="step-desc">' + getTxt(st.desc) + '</p>' +
+                   '<div class="cue-line">' + getTxt(st.cue) + '</div>' +
+                   '<div class="warn-line">' + getTxt(st.warn) + '</div>' +
+                   '</div>';
+    }
+    document.getElementById('stepsGrid').innerHTML = stepsHtml;
+
+    var notesHtml = '';
+    for (var n = 0; n < NOTES_DATA.length; n++) {
+      var nt = NOTES_DATA[n];
+      notesHtml += '<div class="note-item">' +
+                   '<div class="note-title">' + getTxt(nt.title) + '</div>' +
+                   '<div>' + getTxt(nt.body) + '</div>' +
+                   '</div>';
+    }
+    document.getElementById('notesList').innerHTML = notesHtml;
+  }
+
+  function setKg(val) {
+    flourKg = val;
+    document.getElementById('masterSlider').value = val;
+    recalculateAll();
+  }
+
+  document.getElementById('masterSlider').addEventListener('input', function(e) {
+    flourKg = parseFloat(e.target.value);
+    recalculateAll();
+  });
+
+  function startScrub(e, idx) {
+    if (e.cancelable) e.preventDefault();
+    scrubIdx = idx;
+    startY = e.touches ? e.touches[0].clientY : e.clientY;
+    startVal = currentItems[idx].val;
+    document.getElementById('scrub-' + idx).classList.add('active');
+    document.body.style.cursor = 'ns-resize';
+  }
+
+  function onScrub(e) {
+    if (scrubIdx === null) return;
+    if (e.cancelable) e.preventDefault();
+    var curY = e.touches ? e.touches[0].clientY : e.clientY;
+    var item = currentItems[scrubIdx];
+    var steps = Math.round((startY - curY) / 6);
+    item.val = Math.max(0, startVal + steps * item.step);
+    document.getElementById('scrub-' + scrubIdx).textContent = fmt(item.val, item.dec);
+  }
+
+  function endScrub() {
+    if (scrubIdx === null) return;
+    var el = document.getElementById('scrub-' + scrubIdx);
+    if (el) el.classList.remove('active');
+    scrubIdx = null;
+    document.body.style.cursor = 'default';
+  }
+
+  function wheelScrub(e, idx) {
+    e.preventDefault();
+    var item = currentItems[idx];
+    item.val = Math.max(0, item.val + (e.deltaY < 0 ? item.step : -item.step));
+    document.getElementById('scrub-' + idx).textContent = fmt(item.val, item.dec);
+  }
+
+  window.addEventListener('mousemove', onScrub);
+  window.addEventListener('touchmove', onScrub, { passive: false });
+  window.addEventListener('mouseup', endScrub);
+  window.addEventListener('touchend', endScrub);
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand('copy'); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+
+  function copyList() {
+    var nl = String.fromCharCode(10);
+    var titleTxt = getTxt(UI.title) + ' (' + flourKg.toFixed(1) + ' kg)';
+    var flourLine = '- ' + (lang === 'ru' ? 'Мука пшеничная высшего сорта' : 'Bột mì đa dụng làm vỏ') + ': ' + flourKg.toFixed(1) + ' kg';
+    var lines = [];
+    for (var i = 0; i < currentItems.length; i++) {
+      var item = currentItems[i];
+      lines.push('- ' + getTxt(item.name) + ': ' + fmt(item.val, item.dec) + ' ' + item.unit);
+    }
+    var fullText = titleTxt + nl + flourLine + nl + lines.join(nl);
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(fullText).catch(function() { fallbackCopy(fullText); });
+    } else {
+      fallbackCopy(fullText);
+    }
+
+    var btn = document.getElementById('btnCopy');
+    btn.textContent = getTxt(UI.copiedBtn);
+    setTimeout(function() { btn.textContent = getTxt(UI.copyBtn); }, 2000);
+  }
+
+  function handlePrint() {
+    var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    if (isMobile) {
+      document.getElementById('printModal').classList.add('open');
+    } else {
+      window.print();
+    }
+  }
+
+  function triggerSystemPrint() {
+    document.getElementById('printModal').classList.remove('open');
+    setTimeout(function() { window.print(); }, 200);
+  }
+
+  function closePrintModal(e) {
+    if (e.target.id === 'printModal') {
+      document.getElementById('printModal').classList.remove('open');
+    }
+  }
+
+  recalculateAll();
+</script>
+</body>
+</html>
