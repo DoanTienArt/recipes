@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muối Salo Ukraina - 3 Công Thức (Chuẩn V6.5)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      line-height: 1.5;
+      padding: 16px 12px 48px;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+    .header {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-group {
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      display: flex;
+      gap: 4px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lang-btn.active {
+      background: #fff;
+      color: #2563eb;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    .print-btn {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #1e293b; }
+
+    /* Excel Sheets Tabs */
+    .sheet-panel-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .sheet-tabs-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 4px;
+    }
+    .sheet-tab {
+      background: #e2e8f0;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sheet-tab:hover {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .sheet-tab.active {
+      background: #0f172a;
+      color: #fbbf24;
+      border-color: #0f172a;
+    }
+    .slider-panel {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 24px;
+      border-radius: 0 16px 16px 16px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+    }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .slider-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .kg-display {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .kg-num {
+      font-size: 40px;
+      font-weight: 900;
+      color: #fbbf24;
+      font-family: monospace;
+      line-height: 1;
+    }
+    .kg-unit {
+      font-size: 18px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 10px;
+      accent-color: #f59e0b;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+    .presets-bar {
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .presets-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .preset-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .preset-btn.active {
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 800;
+    }
+    .reset-btn {
+      background: none;
+      border: none;
+      color: #93c5fd;
+      text-decoration: underline;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .table-header {
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .table-title-wrap {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .table-hint {
+      font-size: 14px;
+      font-weight: 400;
+      font-style: italic;
+      color: #475569;
+    }
+    .copy-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #1d4ed8; }
+    .grid-head {
+      display: grid;
+      grid-template-columns: 2.2fr 1.2fr 2.4fr;
+      padding: 10px 20px;
+      background: #f1f5f9;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .grid-row {
+      display: grid;
+      grid-template-columns: 2.2fr 1.2fr 2.4fr;
+      padding: 12px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      align-items: center;
+      gap: 10px;
+    }
+    .grid-row:last-child { border-bottom: none; }
+    .ing-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .ing-group {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 11px;
+      background: #f1f5f9;
+      color: #64748b;
+      border-radius: 5px;
+      padding: 1px 7px;
+      font-weight: 600;
+    }
+    .qty-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .scrub-box {
+      min-width: 76px;
+      text-align: center;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 8px;
+      color: #2563eb;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: monospace;
+      padding: 5px 8px;
+      cursor: ns-resize;
+      user-select: none;
+      touch-action: none;
+      transition: transform 0.1s, background 0.1s, color 0.1s;
+    }
+    .scrub-box.active {
+      background: #2563eb;
+      color: #fff;
+      transform: scale(1.06);
+    }
+    .qty-unit {
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      font-family: monospace;
+    }
+    .prep-cell {
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .section-card { padding: 20px; }
+    .section-heading {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .step-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .step-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #2563eb;
+      text-transform: uppercase;
+    }
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 8px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+    }
+    .step-desc {
+      font-size: 13.5px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+    .step-cue {
+      font-size: 12px;
+      color: #0f766e;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .step-warn {
+      font-size: 12px;
+      color: #b45309;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .note-item {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .note-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400e;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.25s;
+      z-index: 1000;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+    .modal-box h3 { font-size: 16px; margin-bottom: 8px; color: #0f172a; }
+    .modal-box p { font-size: 13px; color: #475569; margin-bottom: 16px; }
+    .modal-btns { display: flex; gap: 8px; justify-content: center; }
+    .modal-btns button {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+
+    @media (max-width: 720px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-head { display: none; }
+      .grid-row {
+        grid-template-columns: 1.6fr 1.1fr;
+        padding: 12px 16px;
+      }
+      .prep-cell {
+        grid-column: 1 / -1;
+        font-size: 12px;
+        color: #64748b;
+        border-top: 1px dashed #e2e8f0;
+        padding-top: 6px;
+      }
+      .sheet-tab {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slider-panel input[type="range"], .presets-bar, .copy-btn, .print-btn, .lang-group, .table-hint, .modal-overlay, .sheet-tabs-wrap { display: none !important; }
+      .slider-panel { background: #fff !important; color: #000 !important; border: 1px solid #000; padding: 12px; border-radius: 12px; }
+      .kg-num, .slider-title, .kg-unit { color: #000 !important; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card header">
+      <h1 id="appTitle">Muối Salo Ukraina</h1>
+      <div class="header-actions">
+        <div class="lang-group">
+          <button class="lang-btn active" id="btnVi" onclick="setLang('vi')">VI</button>
+          <button class="lang-btn" id="btnRu" onclick="setLang('ru')">RU</button>
+        </div>
+        <button class="print-btn" onclick="handlePrint()" id="btnPrint">🖨️ In phiếu</button>
+      </div>
+    </div>
+
+    <div class="sheet-panel-group">
+      <div class="sheet-tabs-wrap" id="sheetTabs"></div>
+      <div class="slider-panel">
+        <div class="slider-top">
+          <div class="slider-title" id="sliderLabel">KHỐI LƯỢNG NGUYÊN LIỆU CHÍNH</div>
+          <div class="kg-display">
+            <span class="kg-num" id="kgDisplay">1.0</span>
+            <span class="kg-unit">kg</span>
+          </div>
+        </div>
+        <input type="range" id="kgSlider" min="0.5" max="5.0" step="0.1" value="1.0">
+        <div class="presets-bar">
+          <div class="presets-btns" id="presetsContainer"></div>
+          <button class="reset-btn" id="btnReset" onclick="resetRecipe()">Đặt lại tỷ lệ gốc</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-header">
+        <div class="table-title-wrap">
+          <span id="tableTitle">Bảng định lượng nguyên liệu</span>
+          <span class="table-hint" id="tableHint">(Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)</span>
+        </div>
+        <button class="copy-btn" id="btnCopy" onclick="copyIngredients()">📋 Danh sách nguyên liệu</button>
+      </div>
+      <div class="grid-head">
+        <div id="colIng">Nguyên liệu</div>
+        <div id="colQty">Định lượng</div>
+        <div id="colPrep">Quy cách sơ chế &amp; Kỹ thuật</div>
+      </div>
+      <div id="ingredientsBody"></div>
+    </div>
+
+    <div class="card section-card">
+      <div class="section-heading" id="stepsHeading">Quy trình chế biến chuẩn hóa 4 giai đoạn</div>
+      <div class="steps-grid" id="stepsGrid"></div>
+    </div>
+
+    <div class="card section-card">
+      <div class="section-heading" id="notesHeading">Ghi chú kỹ thuật &amp; Lưu ý quan trọng</div>
+      <div class="notes-list" id="notesList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-overlay" id="printModal">
+    <div class="modal-box">
+      <h3 id="modalTitle">In phiếu hoặc Lưu PDF</h3>
+      <p id="modalDesc">Nếu trình duyệt trong ứng dụng chặn lệnh in, hãy mở bằng Safari hoặc Chrome, hoặc nhấn In ngay.</p>
+      <div class="modal-btns">
+        <button class="btn-secondary" onclick="closeModal()" id="modalClose">Đóng</button>
+        <button class="btn-primary" onclick="executePrint()" id="modalConfirm">In ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var nl = String.fromCharCode(10);
+    var currentLang = 'vi';
+    var currentSheetIdx = 0;
+    var masterKg = 1.0;
+    var presetValues = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0];
+
+    var RECIPES = [
+      {
+        id: 'dry',
+        tabVi: '1. Muối khô (Rút ẩm 2 lần)',
+        tabRu: '1. Сухой посол',
+        masterLabelVi: 'KHỐI LƯỢNG MỠ HEO TƯƠI (CÔNG THỨC 1)',
+        masterLabelRu: 'ВЕС СВЕЖЕГО САЛА (РЕЦЕПТ 1)',
+        ingredients: [
+          {
+            id: 'lard', isMaster: true, perKg: 1.0, unit: 'kg', step: 0.1, dec: 1,
+            vi: { name: 'Mỡ heo tươi', group: 'Nguyên liệu chính', prep: 'Chọn mỡ nhà nuôi, có thể có chút nạc, lột bỏ phần da sau khi rút muối' },
+            ru: { name: 'Сало свежее', group: 'Основной ингредиент', prep: 'Домашнее сало, кожицу срезать после просолки перед специями' }
+          },
+          {
+            id: 'salt_dry', perKg: 1000, unit: 'g', step: 50, dec: 0,
+            vi: { name: 'Muối đá hạt thô', group: 'Muối rút ẩm', prep: 'Chia 2 đợt (mỗi đợt 500 g), rải lớp đệm đáy hộp và phủ kín mặt trên, bỏ muối ướt sau đợt 1' },
+            ru: { name: 'Соль каменная крупная', group: 'Соль для сушки', prep: 'Разделить на 2 этапа по 500 г, влажную соль после первого этапа выбросить' }
+          },
+          {
+            id: 'garlic_dry', perKg: 45, unit: 'g', step: 5, dec: 0,
+            vi: { name: 'Tỏi khô', group: 'Gia vị chung', prep: 'Khoảng 1 củ lớn, ép nhuyễn chia đều xát cả 3 phần mỡ' },
+            ru: { name: 'Чеснок', group: 'Общие специи', prep: 'Около 1 крупной головки, пропустить через пресс и распределить на 3 куска' }
+          },
+          {
+            id: 'paprika', perKg: 15, unit: 'g', step: 1, dec: 0,
+            vi: { name: 'Bột ớt ngọt Paprika', group: 'Kiểu 1 (Ớt Paprika)', prep: 'Pha thêm 15-20 ml nước lọc thành dạng sệt phết mặt ngoài, sau đó lăn lớp khô' },
+            ru: { name: 'Паприка молотая', group: 'Вариант 1 (Паприка)', prep: 'Развести с 15-20 мл воды до кашицы, обмазать и сверху обсыпать сухим слоем' }
+          },
+          {
+            id: 'chili_dry', perKg: 3, unit: 'g', step: 1, dec: 0,
+            vi: { name: 'Bột ớt cay Chili', group: 'Kiểu 1 (Ớt cay)', prep: 'Trộn chung với paprika tùy độ cay, nên đeo găng tay khi xát' },
+            ru: { name: 'Перец чили молотый', group: 'Вариант 1 (Острый)', prep: 'Смешать с паприкой по вкусу, лучше работать в перчатках' }
+          },
+          {
+            id: 'black_pepper_dry', perKg: 10, unit: 'g', step: 1, dec: 0,
+            vi: { name: 'Tiêu đen xay', group: 'Kiểu 2 (Tiêu đen)', prep: 'Xát đều lên miếng mỡ đã quết tỏi' },
+            ru: { name: 'Перец черный молотый', group: 'Вариант 2 (Черный перец)', prep: 'Равномерно обсыпать кусок сала после чеснока' }
+          },
+          {
+            id: 'allspice_dry', perKg: 8, unit: 'g', step: 1, dec: 0,
+            vi: { name: 'Tiêu thơm xay', group: 'Kiểu 3 (Tiêu thơm)', prep: 'Khoảng 15 hạt nghiền nhỏ, trộn cùng chút tiêu đen và lá nguyệt quế nghiền' },
+            ru: { name: 'Перец душистый молотый', group: 'Вариант 3 (Душистый)', prep: 'Около 15 горошин измельчить, смешать с черным перцем и лавром' }
+          },
+          {
+            id: 'bay_dry', perKg: 2, unit: 'g', step: 1, dec: 0,
+            vi: { name: 'Lá nguyệt quế', group: 'Kiểu 3 (Thảo mộc)', prep: 'Khoảng 2 lá, bóp vụn rắc cùng tiêu thơm lên mặt mỡ' },
+            ru: { name: 'Лавровый лист', group: 'Вариант 3 (Травы)', prep: 'Около 2 листов, раскрошить вместе с душистым перцем' }
+          }
+        ],
+        stepsVi: [
+          {
+            title: 'Giai đoạn 1: Rút ẩm đợt 1',
+            badges: ['Không nhiệt', '2-3 ngày'],
+            desc: 'Phủ lớp muối nền dày dưới đáy hộp, đặt mỡ vào và đổ ngập muối trên mặt, đậy kín để hút nước và máu thừa.',
+            cue: 'Muối chuyển sang ẩm ướt rõ rệt sau 2-3 ngày.',
+            warn: 'Chưa thêm tỏi và tiêu ở bước này để tránh thịt bị dai.'
+          },
+          {
+            title: 'Giai đoạn 2: Thay muối rút ẩm đợt 2',
+            badges: ['Không nhiệt', '2-3 ngày'],
+            desc: 'Gạt bỏ toàn bộ lớp muối đã ướt, thay lớp muối khô mới phủ kín mặt mỡ để rút kiệt ẩm thừa.',
+            cue: 'Lớp muối đợt 2 ít ướt hơn, miếng mỡ săn mịn.',
+            warn: 'Dùng muối đá hạt thô thay vì muối tinh i-ốt.'
+          },
+          {
+            title: 'Giai đoạn 3: Lột da & Phết gia vị',
+            badges: ['Không nhiệt', '15 phút'],
+            desc: 'Gạt sạch muối, cắt bỏ da heo, chia 3 miếng. Xát tỏi ép đều rồi lần lượt phủ hỗn hợp Paprika-Chili sệt, tiêu đen, và tiêu thơm-nguyệt quế.',
+            cue: 'Gia vị bám kín và đều các mặt miếng mỡ.',
+            warn: 'Nên đeo găng tay khi xát ớt cay Chili.'
+          },
+          {
+            title: 'Giai đoạn 4: Ủ lạnh hoàn thiện',
+            badges: ['Không nhiệt', '2-3 ngày'],
+            desc: 'Bọc kín từng miếng bằng giấy hoặc màng bọc, cất ngăn mát tủ lạnh để gia vị thấm sâu trước khi thái lát thưởng thức.',
+            cue: 'Miếng mỡ mềm như bơ khi cắt lát.',
+            warn: 'Bọc kỹ để không lẫn mùi giữa 3 vị gia vị.'
+          }
+        ],
+        stepsRu: [
+          {
+            title: 'Этап 1: Первая сушка солью',
+            badges: ['Без нагрева', '2-3 дня'],
+            desc: 'Сделайте подушку из соли на дне емкости, выложите сало и полностью засыпьте солью сверху, закройте крышкой.',
+            cue: 'Соль заметно увлажнилась, вытянув лишнюю влагу и кровь.',
+            warn: 'Не добавляйте специи на этом этапе, чтобы сало не стало резиновым.'
+          },
+          {
+            title: 'Этап 2: Повторная сушка солью',
+            badges: ['Без нагрева', '2-3 дня'],
+            desc: 'Уберите старую влажную соль, полностью засыпьте сало свежей сухой солью еще на 2-3 дня.',
+            cue: 'Вторая партия соли почти сухая, сало плотное и нежное.',
+            warn: 'Используйте крупную каменную соль.'
+          },
+          {
+            title: 'Этап 3: Снятие кожицы и специи',
+            badges: ['Без нагрева', '15 мин'],
+            desc: 'Очистите от соли, срежьте кожицу и разделите сало на 3 куска. Натрите чесноком, затем обваляйте в паприке с чили, черном перце и душистом перце с лавром.',
+            cue: 'Специи покрывают каждый кусок ровным плотным слоем.',
+            warn: 'Используйте перчатки при работе с перцем чили.'
+          },
+          {
+            title: 'Этап 4: Выдержка в холодильнике',
+            badges: ['Без нагрева', '2-3 дня'],
+            desc: 'Заверните каждый кусок отдельно и уберите в холодильник на 2-3 дня до готовности.',
+            cue: 'Сало мягкое как масло при нарезке.',
+            warn: 'Упакуйте куски раздельно, чтобы не смешивались ароматы.'
+          }
+        ],
+        notesVi: [
+          { title: 'Nguyên lý rút ẩm 2 lần', body: 'Không ướp gia vị từ đầu mà dùng muối khô rút nước qua 2 chu kỳ giúp phần mỡ mềm như bơ, không bị dai như cao su.' }
+        ],
+        notesRu: [
+          { title: 'Принцип двойной сушки', body: 'Двойная просолка без специй удаляет лишнюю влагу, благодаря чему сало становится мягким как масло.' }
+        ]
+      },
+      {
+        id: 'brine',
+        tabVi: '2. Ngâm nước muối',
+        tabRu: '2. В рассоле',
+        masterLabelVi: 'KHỐI LƯỢNG MỠ HEO / BA CHỈ (CÔNG THỨC 2)',
+        masterLabelRu: 'ВЕС САЛА / ГРУДИНКИ (РЕЦЕПТ 2)',
+        ingredients: [
+          {
+            id: 'lard_b', isMaster: true, perKg: 1.0, unit: 'kg', step: 0.1, dec: 1,
+            vi: { name: 'Mỡ heo / ba chỉ', group: 'Nguyên liệu chính', prep: 'Cạo sạch da, rửa sạch, thấm khô giấy bếp, cắt miếng vừa hũ' },
+            ru: { name: 'Сало / грудинка', group: 'Основной ингредиент', prep: 'Почистить, помыть, обсушить бумажным полотенцем, нарезать кусками' }
+          },
+          {
+            id: 'water_b', perKg: 1000, unit: 'ml', step: 100, dec: 0,
+            vi: { name: 'Nước lọc ấm', group: 'Nước muối', prep: 'Đủ ngập toàn bộ miếng thịt khi xếp trong hũ hoặc nồi' },
+            ru: { name: 'Вода питьевая теплая', group: 'Рассол', prep: 'Должна полностью покрывать куски сала в емкости' }
+          },
+          {
+            id: 'salt_b', perKg: 120, unit: 'g', step: 10, dec: 0,
+            vi: { name: 'Muối hạt', group: 'Nước muối', prep: 'Khoảng 4 muỗng canh đầy, khuấy tan hoàn toàn, thử trứng gà sống nổi là đạt' },
+            ru: { name: 'Соль крупная', group: 'Рассол', prep: 'Около 4 ст. л. с горкой, сырое яйцо должно всплывать' }
+          },
+          {
+            id: 'bay_b', perKg: 3, unit: 'g', step: 1, dec: 0,
+            vi: { name: 'Lá nguyệt quế', group: 'Gia vị nấu nước', prep: 'Khoảng 3-4 lá, đun sôi cùng nước muối rồi vớt ra xếp xen kẽ với thịt' },
+            ru: { name: 'Лавровый лист', group: 'Специи в рассол', prep: 'Около 3-4 листов, прокипятить и переложить между кусками' }
+          },
+          {
+            id: 'bp_b', perKg: 5, unit: 'g', step: 1, dec: 0,
+            vi: { name: 'Tiêu đen nguyên hạt', group: 'Gia vị nấu nước', prep: 'Cho vào nồi nước muối khi bắt đầu sôi' },
+            ru: { name: 'Перец черный горошком', group: 'Специи в рассол', prep: 'Добавить в рассол при закипании' }
+          },
+          {
+            id: 'ap_b', perKg: 4, unit: 'g', step: 1, dec: 0,
+            vi: { name: 'Tiêu thơm nguyên hạt', group: 'Gia vị nấu nước', prep: 'Cho vào đun cùng tiêu đen và nguyệt quế trong 3-4 phút' },
+            ru: { name: 'Перец душистый горошком', group: 'Специи в рассол', prep: 'Проварить вместе с черным перцем и лавром 3-4 мин' }
+          },
+          {
+            id: 'garlic_b', perKg: 40, unit: 'g', step: 5, dec: 0,
+            vi: { name: 'Tỏi khô bóc vỏ', group: 'Hương tươi', prep: 'Khoảng 8-10 tép, thái lát dày xếp xen kẽ dưới đáy, giữa và trên mặt thịt' },
+            ru: { name: 'Чеснок очищенный', group: 'Ароматика', prep: 'Около 8-10 зубчиков, нарезать крупно и распределить слоями' }
+          }
+        ],
+        stepsVi: [
+          {
+            title: 'Giai đoạn 1: Nấu nước muối',
+            badges: ['Lửa lớn -> vừa', '10 phút', 'Mở vung'],
+            desc: 'Cạo rửa thịt, thấm khô, cắt khúc. Hòa tan 120 g muối vào 1 lít nước ấm, đun sôi, thả lá nguyệt quế, tiêu đen, tiêu thơm vào đun sôi nhẹ 3-4 phút.',
+            cue: 'Nước muối trong, thả trứng gà sống vào thấy nổi.',
+            warn: 'Phải dùng muối hạt không chứa i-ốt.'
+          },
+          {
+            title: 'Giai đoạn 2: Hạ nhiệt hoàn toàn',
+            badges: ['Không nhiệt', '30 phút'],
+            desc: 'Tắt bếp, ngâm nồi vào thau nước lạnh cho nước muối nguội hẳn về nhiệt độ phòng.',
+            cue: 'Nước muối nguội hoàn toàn khi chạm tay.',
+            warn: 'Không đổ nước muối còn nóng vào thịt trong công thức ngâm nguội.'
+          },
+          {
+            title: 'Giai đoạn 3: Xếp hũ & Nén nước muối',
+            badges: ['Nhiệt độ phòng', '2-3 ngày'],
+            desc: 'Xếp xen kẽ tỏi lát lớn, miếng thịt và lá nguyệt quế vào nồi, đổ nước muối nguội ngập mặt, đậy đĩa và đặt vật nặng nén chặt.',
+            cue: 'Thịt ngập hoàn toàn trong nước muối, không nổi lên mặt.',
+            warn: 'Dùng đĩa sạch và vật nặng vừa phải để giữ thịt dưới mặt nước.'
+          },
+          {
+            title: 'Giai đoạn 4: Ủ lạnh & Bảo quản',
+            badges: ['Tủ lạnh', '2-3 ngày'],
+            desc: 'Chuyển cả nồi vào ngăn mát tủ lạnh thêm 2-3 ngày. Sau đó vớt ra thấm khô giấy bếp, gói kín cất ngăn đá ăn dần.',
+            cue: 'Thịt thấm đều hương tỏi và nguyệt quế, độ mặn dịu.',
+            warn: 'Thấm thật khô bằng giấy bếp trước khi cấp đông.'
+          }
+        ],
+        stepsRu: [
+          {
+            title: 'Этап 1: Варка рассола',
+            badges: ['Сильный -> средний', '10 мин', 'Без крышки'],
+            desc: 'Растворите соль в теплой воде, доведите до кипения, добавьте лавровый лист, черный и душистый перец, прокипятите 3-4 минуты.',
+            cue: 'Сырое яйцо, опущенное в воду, всплывает.',
+            warn: 'Используйте только крупную нейодированную соль.'
+          },
+          {
+            title: 'Этап 2: Охлаждение рассола',
+            badges: ['Без нагрева', '30 мин'],
+            desc: 'Снимите с огня и полностью остудите рассол (можно поставить кастрюлю в холодную воду).',
+            cue: 'Рассол полностью холодный.',
+            warn: 'Не заливайте сало горячим рассолом.'
+          },
+          {
+            title: 'Этап 3: Закладка под гнет',
+            badges: ['Комнатная темп.', '2-3 дня'],
+            desc: 'Выложите сало слоями с крупно нарезанным чесноком и лавровым листом, залейте остывшим рассолом, накройте тарелкой и поставьте гнет.',
+            cue: 'Сало полностью покрыто рассолом.',
+            warn: 'Следите, чтобы куски не всплывали.'
+          },
+          {
+            title: 'Этап 4: Выдержка в холоде',
+            badges: ['Холодильник', '2-3 дня'],
+            desc: 'Уберите емкость в холодильник еще на 2-3 дня. Затем достаньте, обсушите бумажным полотенцем и храните в морозилке.',
+            cue: 'Нежное ароматное сало готово к нарезке.',
+            warn: 'Тщательно обсушите перед заморозкой.'
+          }
+        ],
+        notesVi: [
+          { title: 'Kiểm tra độ mặn bằng trứng gà', body: 'Thả một quả trứng gà sống đã rửa sạch vào nước muối đã khuấy tan. Nếu trứng nổi lên mặt nước nghĩa là nồng độ muối đạt chuẩn.' }
+        ],
+        notesRu: [
+          { title: 'Проверка концентрации соли', body: 'Если сырое яйцо всплывает в рассоле, количество соли подобрано идеально.' }
+        ]
+      },
+      {
+        id: 'boiled',
+        tabVi: '3. Luộc nước muối',
+        tabRu: '3. Вареное сало',
+        masterLabelVi: 'KHỐI LƯỢNG THỊT BA CHỈ (CÔNG THỨC 3)',
+        masterLabelRu: 'ВЕС СВИНОЙ ГРУДИНКИ (РЕЦЕПТ 3)',
+        ingredients: [
+          {
+            id: 'pork_v', isMaster: true, perKg: 1.0, unit: 'kg', step: 0.1, dec: 1,
+            vi: { name: 'Thịt ba chỉ heo', group: 'Nguyên liệu chính', prep: 'Rửa sạch, để nguyên tảng vừa nồi luộc' },
+            ru: { name: 'Свиная грудинка', group: 'Основной ингредиент', prep: 'Промыть, оставить целым куском по размеру кастрюли' }
+          },
+          {
+            id: 'water_v', perKg: 1000, unit: 'ml', step: 100, dec: 0,
+            vi: { name: 'Nước lọc', group: 'Nước luộc', prep: 'Luôn đảm bảo nước ngập kín mặt thịt, nếu tăng thịt cần tăng nước tương ứng' },
+            ru: { name: 'Вода питьевая', group: 'Бульон для варки', prep: 'Вода должна полностью покрывать мясо, при увеличении мяса добавить воду' }
+          },
+          {
+            id: 'salt_v', perKg: 45, unit: 'g', step: 5, dec: 0,
+            vi: { name: 'Muối ăn', group: 'Nước luộc', prep: 'Khoảng 1.5 muỗng canh đầy cho 1 lít nước, tự nhân lại theo lượng nước thực tế' },
+            ru: { name: 'Соль', group: 'Бульон для варки', prep: 'Около 1.5 ст. л. с горкой на 1 л воды, пересчитать по фактическому объему воды' }
+          },
+          {
+            id: 'bp_whole_v', perKg: 3, unit: 'g', step: 1, dec: 0,
+            vi: { name: 'Tiêu đen nguyên hạt', group: 'Gia vị nước luộc', prep: 'Vài hạt thả vào nồi nước muối khi bắt đầu sôi' },
+            ru: { name: 'Перец черный горошком', group: 'Специи в рассол', prep: 'Несколько горошин добавить в кипящий рассол' }
+          },
+          {
+            id: 'ap_whole_v', perKg: 3, unit: 'g', step: 1, dec: 0,
+            vi: { name: 'Tiêu thơm nguyên hạt', group: 'Gia vị nước luộc', prep: 'Thả cùng tiêu đen và lá nguyệt quế' },
+            ru: { name: 'Перец душистый горошком', group: 'Специи в рассол', prep: 'Добавить вместе с черным перцем и лавровым листом' }
+          },
+          {
+            id: 'bay_v', perKg: 2, unit: 'g', step: 1, dec: 0,
+            vi: { name: 'Lá nguyệt quế', group: 'Gia vị nước luộc', prep: 'Khoảng 2 lá, tạo hương thơm dịu khử mùi thịt khi luộc' },
+            ru: { name: 'Лавровый лист', group: 'Специи в рассол', prep: 'Около 2 листов для мягкого аромата при варке' }
+          },
+          {
+            id: 'bp_ground_v', perKg: 6, unit: 'g', step: 1, dec: 0,
+            vi: { name: 'Tiêu đen xay', group: 'Hỗn hợp xát sau luộc', prep: 'Trộn chung với ớt cay và tỏi ép, gia giảm theo khẩu vị' },
+            ru: { name: 'Перец черный молотый', group: 'Смесь для натирки', prep: 'Смешать с острым перцем и чесноком, регулировать по вкусу' }
+          },
+          {
+            id: 'chili_v', perKg: 5, unit: 'g', step: 1, dec: 0,
+            vi: { name: 'Ớt đỏ bột cay', group: 'Hỗn hợp xát sau luộc', prep: 'Tăng giảm tùy mức độ ăn cay' },
+            ru: { name: 'Перец красный острый молотый', group: 'Смесь для натирки', prep: 'Количество регулировать по желаемой остроте' }
+          },
+          {
+            id: 'garlic_v', perKg: 35, unit: 'g', step: 5, dec: 0,
+            vi: { name: 'Tỏi khô', group: 'Hỗn hợp xát sau luộc', prep: 'Khoảng 7-8 tép, ép nhuyễn bằng dụng cụ ép tỏi' },
+            ru: { name: 'Чеснок', group: 'Смесь для натирки', prep: 'Около 7-8 зубчиков, пропустить через пресс' }
+          }
+        ],
+        stepsVi: [
+          {
+            title: 'Giai đoạn 1: Đun sôi nước muối',
+            badges: ['Lửa lớn', '10 phút', 'Đậy kín vung'],
+            desc: 'Đổ nước ngập kín mặt thịt, thêm muối theo tỷ lệ 45 g mỗi lít nước, cho tiêu đen hạt, tiêu thơm và lá nguyệt quế vào đun sôi bùng.',
+            cue: 'Nước sôi bùng, muối tan hoàn toàn, dậy mùi tiêu và lá nguyệt quế.',
+            warn: 'Khi tăng khối lượng thịt cần tăng nước đủ ngập và nhân lại lượng muối.'
+          },
+          {
+            title: 'Giai đoạn 2: Luộc chín mềm thịt',
+            badges: ['Lửa nhỏ', '45 phút', 'Đậy hé vung'],
+            desc: 'Thả thịt ba chỉ vào khi nước đang sôi, chờ sôi lại rồi hạ lửa nhỏ luộc 45 phút.',
+            cue: 'Xâm mũi dao vào phần thịt nạc kiểm tra không còn dịch hồng chảy ra.',
+            warn: 'Không luộc lửa lớn làm nát phần mỡ và đục nước.'
+          },
+          {
+            title: 'Giai đoạn 3: Hạ nhiệt hoàn toàn',
+            badges: ['Không nhiệt', '30-45 phút'],
+            desc: 'Vớt thịt ra đĩa để nguội hoàn toàn bề mặt lẫn lõi thịt trước khi tẩm gia vị.',
+            cue: 'Miếng thịt nguội mát, bề mặt se ráo.',
+            warn: 'Không xát tỏi khi thịt còn nóng để tránh ám mùi hăng.'
+          },
+          {
+            title: 'Giai đoạn 4: Xát gia vị & Ủ lạnh',
+            badges: ['Không nhiệt', 'Tối thiểu 24 giờ'],
+            desc: 'Trộn tiêu đen xay, ớt đỏ bột cay và tỏi ép, xát thật kỹ lên từng mặt thịt. Bọc kín bằng giấy bạc và cất ngăn mát tủ lạnh ít nhất 1 ngày.',
+            cue: 'Lớp gia vị bám đều mặt thịt, thịt săn lại dễ thái lát mỏng.',
+            warn: 'Nên bọc kín giấy bạc để hạn chế mùi tỏi lan trong tủ lạnh.'
+          }
+        ],
+        stepsRu: [
+          {
+            title: 'Этап 1: Кипячение рассола',
+            badges: ['Сильный огонь', '10 мин', 'Под крышкой'],
+            desc: 'Налейте воду с запасом, чтобы полностью покрыть мясо. Добавьте соль из расчета 45 г на 1 л воды, перец горошком, душистый перец и лавровый лист, доведите до кипения.',
+            cue: 'Вода активно кипит, соль растворилась, появился аромат специй.',
+            warn: 'При большем количестве воды пересчитайте соль пропорционально объему.'
+          },
+          {
+            title: 'Этап 2: Варка грудинки',
+            badges: ['Малый огонь', '45 мин', 'Приоткрытая крышка'],
+            desc: 'Опустите грудинку в кипящий рассол, после повторного закипания варите на малом огне 45 минут.',
+            cue: 'При проколе ножом в мясной части нет сукровицы.',
+            warn: 'Не допускайте бурного кипения на сильном огне.'
+          },
+          {
+            title: 'Этап 3: Полное остывание',
+            badges: ['Без нагрева', '30-45 мин'],
+            desc: 'Достаньте мясо из рассола и дайте ему полностью остыть перед натиркой.',
+            cue: 'Кусок полностью остыл, поверхность подсохла.',
+            warn: 'Не натирайте чесноком горячее мясо.'
+          },
+          {
+            title: 'Этап 4: Натирка и выдержка',
+            badges: ['Без нагрева', 'Минимум 24 часа'],
+            desc: 'Смешайте молотый черный перец, красный острый перец и чеснок через пресс. Хорошо натрите каждый кусок, заверните в фольгу и уберите в холодильник минимум на сутки.',
+            cue: 'Специи равномерно покрывают мясо, оно уплотнилось для тонкой нарезки.',
+            warn: 'Плотно заворачивайте в фольгу для защиты холодильника от запаха чеснока.'
+          }
+        ],
+        notesVi: [
+          { title: 'Tỷ lệ nước và muối', body: 'Tỷ lệ gốc là 45 g muối cho mỗi lít nước. Nếu dùng nồi lớn cần đổ nhiều nước hơn để ngập thịt, cần tính lại tổng muối theo số lít nước thực tế.' }
+        ],
+        notesRu: [
+          { title: 'Пропорция воды и соли', body: 'Базовая норма составляет 45 г соли на 1 литр воды. Главное, чтобы вода полностью покрывала сало при варке.' }
+        ]
+      }
+    ];
+
+    var amountsBySheet = [{}, {}, {}];
+    function initSheetAmounts(idx) {
+      var list = RECIPES[idx].ingredients;
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i];
+        amountsBySheet[idx][item.id] = +(item.perKg * masterKg).toFixed(item.dec);
+      }
+    }
+    function initAllAmounts() {
+      for (var s = 0; s < RECIPES.length; s++) {
+        initSheetAmounts(s);
+      }
+    }
+    initAllAmounts();
+
+    var uiText = {
+      vi: {
+        title: 'Muối Salo Ukraina',
+        printBtn: '🖨️ In phiếu',
+        resetBtn: 'Đặt lại tỷ lệ gốc',
+        tableTitle: 'Bảng định lượng nguyên liệu',
+        tableHint: '(Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)',
+        copyBtn: '📋 Danh sách nguyên liệu',
+        colIng: 'Nguyên liệu',
+        colQty: 'Định lượng',
+        colPrep: 'Quy cách sơ chế & Kỹ thuật',
+        stepsHeading: 'Quy trình chế biến chuẩn hóa 4 giai đoạn',
+        notesHeading: 'Ghi chú kỹ thuật & Lưu ý quan trọng',
+        copiedMsg: 'Đã sao chép danh sách nguyên liệu.',
+        modalTitle: 'In phiếu hoặc Lưu PDF',
+        modalDesc: 'Nếu trình duyệt trong ứng dụng chặn lệnh in, hãy mở bằng Safari hoặc Chrome, hoặc nhấn In ngay.',
+        modalClose: 'Đóng',
+        modalConfirm: 'In ngay'
+      },
+      ru: {
+        title: 'Сало по-украински',
+        printBtn: '🖨️ Печать',
+        resetBtn: 'Сбросить пропорции',
+        tableTitle: 'Таблица ингредиентов',
+        tableHint: '(Потяните любое число вверх или вниз для корректировки)',
+        copyBtn: '📋 Список продуктов',
+        colIng: 'Ингредиент',
+        colQty: 'Количество',
+        colPrep: 'Подготовка и техника',
+        stepsHeading: 'Технология приготовления (4 этапа)',
+        notesHeading: 'Технические примечания',
+        copiedMsg: 'Список ингредиентов скопирован.',
+        modalTitle: 'Печать или сохранение в PDF',
+        modalDesc: 'Если встроенный браузер блокирует печать, откройте страницу в Safari или Chrome, либо нажмите Печать.',
+        modalClose: 'Закрыть',
+        modalConfirm: 'Печатать'
+      }
+    };
+
+    function renderTabs() {
+      var wrap = document.getElementById('sheetTabs');
+      var html = '';
+      for (var i = 0; i < RECIPES.length; i++) {
+        var r = RECIPES[i];
+        var label = currentLang === 'vi' ? r.tabVi : r.tabRu;
+        var cls = i === currentSheetIdx ? 'sheet-tab active' : 'sheet-tab';
+        html += '<button class="' + cls + '" data-idx="' + i + '" onclick="switchSheet(parseInt(this.getAttribute(&quot;data-idx&quot;), 10))">' + label + '</button>';
+      }
+      wrap.innerHTML = html;
+    }
+
+    function switchSheet(idx) {
+      currentSheetIdx = idx;
+      var r = RECIPES[idx];
+      document.getElementById('sliderLabel').textContent = currentLang === 'vi' ? r.masterLabelVi : r.masterLabelRu;
+      renderTabs();
+      renderIngredients();
+      renderSteps();
+      renderNotes();
+    }
+
+    function renderPresets() {
+      var container = document.getElementById('presetsContainer');
+      var html = '';
+      for (var i = 0; i < presetValues.length; i++) {
+        var val = presetValues[i];
+        var cls = Math.abs(masterKg - val) < 0.01 ? 'preset-btn active' : 'preset-btn';
+        html += '<button class="' + cls + '" data-val="' + val + '" onclick="setMasterKg(parseFloat(this.getAttribute(&quot;data-val&quot;)))">' + val.toFixed(1) + ' kg</button>';
+      }
+      container.innerHTML = html;
+    }
+
+    function setMasterKg(val) {
+      masterKg = Math.max(0.5, Math.min(5.0, +val.toFixed(1)));
+      document.getElementById('kgSlider').value = masterKg;
+      document.getElementById('kgDisplay').textContent = masterKg.toFixed(1);
+      initAllAmounts();
+      renderPresets();
+      renderIngredients();
+    }
+
+    function resetRecipe() {
+      setMasterKg(1.0);
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('btnVi').classList.toggle('active', lang === 'vi');
+      document.getElementById('btnRu').classList.toggle('active', lang === 'ru');
+      var t = uiText[lang];
+      var r = RECIPES[currentSheetIdx];
+      document.getElementById('appTitle').textContent = t.title;
+      document.getElementById('btnPrint').textContent = t.printBtn;
+      document.getElementById('sliderLabel').textContent = lang === 'vi' ? r.masterLabelVi : r.masterLabelRu;
+      document.getElementById('btnReset').textContent = t.resetBtn;
+      document.getElementById('tableTitle').textContent = t.tableTitle;
+      document.getElementById('tableHint').textContent = t.tableHint;
+      document.getElementById('btnCopy').textContent = t.copyBtn;
+      document.getElementById('colIng').textContent = t.colIng;
+      document.getElementById('colQty').textContent = t.colQty;
+      document.getElementById('colPrep').textContent = t.colPrep;
+      document.getElementById('stepsHeading').textContent = t.stepsHeading;
+      document.getElementById('notesHeading').textContent = t.notesHeading;
+      document.getElementById('modalTitle').textContent = t.modalTitle;
+      document.getElementById('modalDesc').textContent = t.modalDesc;
+      document.getElementById('modalClose').textContent = t.modalClose;
+      document.getElementById('modalConfirm').textContent = t.modalConfirm;
+      renderTabs();
+      renderIngredients();
+      renderSteps();
+      renderNotes();
+    }
+
+    function renderIngredients() {
+      var body = document.getElementById('ingredientsBody');
+      var list = RECIPES[currentSheetIdx].ingredients;
+      var amt = amountsBySheet[currentSheetIdx];
+      var html = '';
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i];
+        var info = item[currentLang];
+        var val = amt[item.id];
+        html += '<div class="grid-row">';
+        html += '<div><div class="ing-name">' + info.name + '</div><span class="ing-group">' + info.group + '</span></div>';
+        html += '<div class="qty-cell"><div class="scrub-box" data-id="' + item.id + '">' + val.toFixed(item.dec) + '</div><span class="qty-unit">' + item.unit + '</span></div>';
+        html += '<div class="prep-cell">' + info.prep + '</div>';
+        html += '</div>';
+      }
+      body.innerHTML = html;
+      attachScrubEvents();
+    }
+
+    function renderSteps() {
+      var grid = document.getElementById('stepsGrid');
+      var r = RECIPES[currentSheetIdx];
+      var steps = currentLang === 'vi' ? r.stepsVi : r.stepsRu;
+      var cueLabel = currentLang === 'vi' ? 'Dấu hiệu: ' : 'Признак: ';
+      var warnLabel = currentLang === 'vi' ? 'Lưu ý: ' : 'Важно: ';
+      var html = '';
+      for (var i = 0; i < steps.length; i++) {
+        var s = steps[i];
+        var badgesHtml = '';
+        for (var j = 0; j < s.badges.length; j++) {
+          badgesHtml += '<span class="badge">' + s.badges[j] + '</span>';
+        }
+        html += '<div class="step-item">';
+        html += '<div class="step-title">' + s.title + '</div>';
+        html += '<div class="badges-row">' + badgesHtml + '</div>';
+        html += '<div class="step-desc">' + s.desc + '</div>';
+        html += '<div class="step-cue">' + cueLabel + s.cue + '</div>';
+        html += '<div class="step-warn">' + warnLabel + s.warn + '</div>';
+        html += '</div>';
+      }
+      grid.innerHTML = html;
+    }
+
+    function renderNotes() {
+      var list = document.getElementById('notesList');
+      var r = RECIPES[currentSheetIdx];
+      var notes = currentLang === 'vi' ? r.notesVi : r.notesRu;
+      var html = '';
+      for (var i = 0; i < notes.length; i++) {
+        var n = notes[i];
+        html += '<div class="note-item"><div class="note-title">' + n.title + '</div><div>' + n.body + '</div></div>';
+      }
+      list.innerHTML = html;
+    }
+
+    function attachScrubEvents() {
+      var boxes = document.querySelectorAll('.scrub-box');
+      var list = RECIPES[currentSheetIdx].ingredients;
+      var amt = amountsBySheet[currentSheetIdx];
+      for (var i = 0; i < boxes.length; i++) {
+        (function(box) {
+          var startY = 0;
+          var startVal = 0;
+          var id = box.getAttribute('data-id');
+          var item = null;
+          for (var k = 0; k < list.length; k++) {
+            if (list[k].id === id) { item = list[k]; break; }
+          }
+          var onStart = function(clientY) {
+            startY = clientY;
+            startVal = amt[id];
+            box.classList.add('active');
+          };
+          var onMove = function(clientY) {
+            var deltaY = startY - clientY;
+            var stepsMoved = Math.round(deltaY / 6);
+            var nextVal = +(startVal + stepsMoved * item.step).toFixed(item.dec);
+            if (item.isMaster) {
+              nextVal = Math.max(0.5, Math.min(5.0, nextVal));
+              if (nextVal !== masterKg) setMasterKg(nextVal);
+            } else {
+              nextVal = Math.max(0, nextVal);
+              amt[id] = nextVal;
+              box.textContent = nextVal.toFixed(item.dec);
+            }
+          };
+          var mouseMoveHandler = function(e) { onMove(e.clientY); };
+          var touchMoveHandler = function(e) {
+            if (e.touches.length) {
+              e.preventDefault();
+              onMove(e.touches[0].clientY);
+            }
+          };
+          var onEnd = function() {
+            box.classList.remove('active');
+            window.removeEventListener('mousemove', mouseMoveHandler);
+            window.removeEventListener('mouseup', onEnd);
+            window.removeEventListener('touchmove', touchMoveHandler);
+            window.removeEventListener('touchend', onEnd);
+          };
+          box.addEventListener('mousedown', function(e) {
+            e.preventDefault();
+            onStart(e.clientY);
+            window.addEventListener('mousemove', mouseMoveHandler);
+            window.addEventListener('mouseup', onEnd);
+          });
+          box.addEventListener('touchstart', function(e) {
+            if (e.touches.length) {
+              onStart(e.touches[0].clientY);
+              window.addEventListener('touchmove', touchMoveHandler, { passive: false });
+              window.addEventListener('touchend', onEnd);
+            }
+          }, { passive: true });
+        })(boxes[i]);
+      }
+    }
+
+    document.getElementById('kgSlider').addEventListener('input', function(e) {
+      setMasterKg(parseFloat(e.target.value));
+    });
+
+    function copyIngredients() {
+      var t = uiText[currentLang];
+      var r = RECIPES[currentSheetIdx];
+      var title = (currentLang === 'vi' ? r.tabVi : r.tabRu) + ' (' + masterKg.toFixed(1) + ' kg)';
+      var lines = [title, '-------------------------'];
+      var list = r.ingredients;
+      var amt = amountsBySheet[currentSheetIdx];
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i];
+        lines.push('- ' + item[currentLang].name + ': ' + amt[item.id].toFixed(item.dec) + ' ' + item.unit);
+      }
+      var fullText = lines.join(nl);
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(fullText).then(function() { showToast(t.copiedMsg); }).catch(function() { fallbackCopy(fullText); });
+      } else {
+        fallbackCopy(fullText);
+      }
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(uiText[currentLang].copiedMsg);
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      var el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(function() { el.classList.remove('show'); }, 2400);
+    }
+
+    function handlePrint() {
+      var isMobile = /Android|iPhone|iPad|iPod|Zalo|FBAN|FBAV/i.test(navigator.userAgent);
+      if (isMobile) {
+        document.getElementById('printModal').classList.add('open');
+      } else {
+        window.print();
+      }
+    }
+    function closeModal() {
+      document.getElementById('printModal').classList.remove('open');
+    }
+    function executePrint() {
+      closeModal();
+      setTimeout(function() { window.print(); }, 150);
+    }
+
+    renderTabs();
+    renderPresets();
+    switchSheet(0);
+  </script>
+</body>
+</html>
