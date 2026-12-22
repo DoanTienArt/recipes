@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dăm bông nạc vai heo (Ветчина из свиной шейки)</title>
+  <title>Dăm bông nạc vai heo - Chuẩn V6.5</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -78,11 +78,45 @@
       font-weight: 600;
       cursor: pointer;
     }
+    .print-btn:hover { background: #1e293b; }
+
+    .sheet-panel-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .sheet-tabs-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 4px;
+    }
+    .sheet-tab {
+      background: #e2e8f0;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sheet-tab:hover {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .sheet-tab.active {
+      background: #0f172a;
+      color: #fbbf24;
+      border-color: #0f172a;
+    }
     .slider-panel {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: #ffffff;
       padding: 24px;
-      border-radius: 16px;
+      border-radius: 0 16px 16px 16px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
     }
     .slider-top {
       display: flex;
@@ -146,7 +180,9 @@
       padding: 6px 11px;
       border-radius: 7px;
       cursor: pointer;
+      transition: all 0.15s;
     }
+    .preset-btn:hover { background: rgba(255, 255, 255, 0.24); }
     .preset-btn.active {
       background: #fbbf24;
       color: #0f172a;
@@ -160,6 +196,7 @@
       font-size: 12px;
       cursor: pointer;
     }
+
     .table-header {
       background: #f8fafc;
       border-bottom: 1px solid #e2e8f0;
@@ -190,7 +227,9 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
+    .copy-btn:hover { background: #1d4ed8; }
     .grid-head {
       display: grid;
       grid-template-columns: 2.2fr 1.2fr 2.4fr;
@@ -245,6 +284,7 @@
       cursor: ns-resize;
       user-select: none;
       touch-action: none;
+      transition: transform 0.1s, background 0.1s, color 0.1s;
     }
     .scrub-box.active {
       background: #2563eb;
@@ -261,6 +301,7 @@
       font-size: 13px;
       color: #334155;
     }
+
     .section-card { padding: 20px; }
     .section-heading {
       font-size: 16px;
@@ -278,6 +319,8 @@
       border: 1px solid #e2e8f0;
       border-radius: 12px;
       padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
     }
     .step-title {
       font-size: 12px;
@@ -317,6 +360,7 @@
       font-weight: 600;
       margin-top: 4px;
     }
+
     .notes-list {
       display: flex;
       flex-direction: column;
@@ -337,6 +381,7 @@
       text-transform: uppercase;
       margin-bottom: 4px;
     }
+
     .toast {
       position: fixed;
       bottom: 24px;
@@ -376,12 +421,9 @@
       width: 100%;
       text-align: center;
     }
-    .modal-btns {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      margin-top: 14px;
-    }
+    .modal-box h3 { font-size: 16px; margin-bottom: 8px; color: #0f172a; }
+    .modal-box p { font-size: 13px; color: #475569; margin-bottom: 16px; }
+    .modal-btns { display: flex; gap: 8px; justify-content: center; }
     .modal-btns button {
       padding: 8px 16px;
       border-radius: 8px;
@@ -398,7 +440,10 @@
     }
     @media (max-width: 640px) {
       .grid-head { display: none; }
-      .grid-row { grid-template-columns: 1.6fr 1.1fr; padding: 12px 16px; }
+      .grid-row {
+        grid-template-columns: 1.6fr 1.1fr;
+        padding: 12px 16px;
+      }
       .prep-cell {
         grid-column: 1 / -1;
         font-size: 12px;
@@ -406,11 +451,15 @@
         border-top: 1px dashed #e2e8f0;
         padding-top: 6px;
       }
+      .sheet-tab {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
     }
     @media print {
       body { background: #ffffff; padding: 0; }
-      .slider-panel input[type="range"], .presets-bar, .copy-btn, .print-btn, .lang-group, .table-hint, .modal-overlay { display: none !important; }
-      .slider-panel { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000; padding: 12px; }
+      .slider-panel input[type="range"], .presets-bar, .copy-btn, .print-btn, .lang-group, .table-hint, .modal-overlay, .sheet-tabs-wrap { display: none !important; }
+      .slider-panel { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000; padding: 12px; border-radius: 12px; }
       .kg-num, .slider-title, .kg-unit { color: #000000 !important; }
       .card { box-shadow: none; border: 1px solid #cccccc; }
     }
@@ -429,18 +478,21 @@
       </div>
     </div>
 
-    <div class="slider-panel">
-      <div class="slider-top">
-        <div class="slider-title" id="sliderLabel">KHỐI LƯỢNG THỊT NẠC VAI CỔ HEO CHUẨN</div>
-        <div class="kg-display">
-          <span class="kg-num" id="kgDisplay">1.0</span>
-          <span class="kg-unit">kg</span>
+    <div class="sheet-panel-group">
+      <div class="sheet-tabs-wrap" id="sheetTabs"></div>
+      <div class="slider-panel">
+        <div class="slider-top">
+          <div class="slider-title" id="sliderLabel">KHỐI LƯỢNG THỊT ĐÙI HEO CHUẨN</div>
+          <div class="kg-display">
+            <span class="kg-num" id="kgDisplay">1.0</span>
+            <span class="kg-unit">kg</span>
+          </div>
         </div>
-      </div>
-      <input type="range" id="kgSlider" min="0.5" max="5.0" step="0.1" value="1.0">
-      <div class="presets-bar">
-        <div class="presets-btns" id="presetsContainer"></div>
-        <button class="reset-btn" id="btnReset" onclick="resetRecipe()">Đặt lại tỷ lệ gốc</button>
+        <input type="range" id="kgSlider" min="0.5" max="5.0" step="0.1" value="1.0">
+        <div class="presets-bar">
+          <div class="presets-btns" id="presetsContainer"></div>
+          <button class="reset-btn" id="btnReset" onclick="resetRecipe()">Đặt lại tỷ lệ gốc</button>
+        </div>
       </div>
     </div>
 
@@ -476,7 +528,7 @@
   <div class="modal-overlay" id="printModal">
     <div class="modal-box">
       <h3 id="modalTitle">In phiếu hoặc Lưu PDF</h3>
-      <p id="modalDesc" style="font-size:13px;color:#475569;margin-top:6px;">Nếu trình duyệt trong ứng dụng chặn lệnh in, hãy mở bằng Safari hoặc Chrome rồi nhấn In ngay.</p>
+      <p id="modalDesc">Nếu trình duyệt trong ứng dụng chặn lệnh in, hãy mở bằng Safari hoặc Chrome rồi nhấn In ngay.</p>
       <div class="modal-btns">
         <button class="btn-secondary" id="modalClose" onclick="closeModal()">Đóng</button>
         <button class="btn-primary" id="modalConfirm" onclick="executePrint()">🖨️ In ngay</button>
@@ -487,75 +539,245 @@
   <script>
     var nl = String.fromCharCode(10);
     var currentLang = 'vi';
+    var currentSheetIdx = 0;
     var masterKg = 1.0;
+    var presetValues = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0];
 
-    var recipeData = [
+    var RECIPES = [
       {
-        id: 'pork', isMaster: true, perKg: 1.0, unit: 'kg', step: 0.1, dec: 1,
-        vi: { name: 'Thịt nạc vai cổ heo nguyên tảng', group: 'Nguyên liệu chính', prep: 'Chọn tảng nạc vai cổ có vân mỡ xen kẽ đều, thấm khô bề mặt. Có thể buộc chỉ tạo khối tròn gọn trước khi ủ.' },
-        ru: { name: 'Свиная шейка цельным куском', group: 'Основной ингредиент', prep: 'Выбрать кусок с равномерными жировыми прослойками, обсушить. При желании обвязать кулинарным шпагатом.' }
+        id: 'adjika',
+        tabVi: '1. Vị Adjika cay thơm',
+        tabRu: '1. С сухой аджикой',
+        masterLabelVi: 'KHỐI LƯỢNG THỊT ĐÙI HEO (BIẾN THỂ 1)',
+        masterLabelRu: 'ВЕС СВИНОГО ОКОРОКА (ВАРИАНТ 1)',
+        ingredients: [
+          {
+            id: 'pork_1', isMaster: true, perKg: 1.0, unit: 'kg', step: 0.1, dec: 1,
+            vi: { name: 'Thịt đùi heo (hoặc thịt cắt khối gọn)', group: 'Nguyên liệu chính', prep: 'Lọc bỏ phần thịt vụn lủng lẳng để miếng thịt đều, độ dày khoảng 7-10 cm.' },
+            ru: { name: 'Свиной окорок', group: 'Основной ингредиент', prep: 'Обрезать лишние свисающие части, нарезать ровными кусками толщиной 7-10 см.' }
+          },
+          {
+            id: 'salt_1', perKg: 17.0, unit: 'g', step: 1, dec: 0,
+            vi: { name: 'Muối ăn thường (không dùng muối nitrit)', group: 'Nền muối đường', prep: 'Trộn chung với đường và Adjika khô trước khi xát đều lên mặt thịt.' },
+            ru: { name: 'Соль поваренная обычная (не нитритная)', group: 'Соль и сахар', prep: 'Смешать с сахаром и сухой аджикой перед натиранием мяса.' }
+          },
+          {
+            id: 'sugar_1', perKg: 2.0, unit: 'g', step: 0.5, dec: 1,
+            vi: { name: 'Đường trắng', group: 'Nền muối đường', prep: 'Giúp cân bằng vị mặn và làm dịu hậu vị của thịt.' },
+            ru: { name: 'Сахар', group: 'Соль и сахар', prep: 'Балансирует соленость и смягчает вкус готового окорока.' }
+          },
+          {
+            id: 'adjika_1', perKg: 10.0, unit: 'g', step: 1, dec: 0,
+            vi: { name: 'Gia vị Adjika khô', group: 'Gia vị Biến thể 1', prep: 'Tạo vị cay thơm đậm đà đặc trưng, xát kín khắp bề mặt miếng thịt.' },
+            ru: { name: 'Аджика сухая', group: 'Пряности (вариант 1)', prep: 'Равномерно нанести со всех сторон куска для пикантного вкуса и остроты.' }
+          }
+        ],
+        stepsVi: [
+          {
+            title: 'Giai đoạn 1: Trộn gia vị & Hút chân không',
+            badges: ['❄️ Không nhiệt', '⏱️ 15 phút'],
+            desc: 'Cắt gọn thịt đùi heo dày 7-10 cm. Trộn đều muối ăn, đường và Adjika khô, xát thật đều lên khắp các mặt miếng thịt. Cho vào túi chân không và hút kín không khí.',
+            cue: 'Gia vị phủ đều bề mặt thịt, túi chân không ép sát không còn bọt khí.',
+            warn: 'Không cần tiêm nước muối (shpritsevanie) và không cần dùng muối nitrit.'
+          },
+          {
+            title: 'Giai đoạn 2: Nghỉ ngắn trước khi nấu',
+            badges: ['❄️ Không nhiệt', '⏱️ 2-3 giờ hoặc qua đêm'],
+            desc: 'Nếu nấu ngay trong ngày, để túi thịt nghỉ 2-3 giờ ở nhiệt độ phòng. Hoặc chuẩn bị từ tối hôm trước, cất ngăn mát tủ lạnh qua đêm đến sáng hôm sau mang ra nấu.',
+            cue: 'Muối và gia vị bắt đầu thấm đều ra mặt ngoài trong túi chân không.',
+            warn: 'Phương pháp Sous-vide không cần ủ muối nhiều ngày như phương pháp muối khô.'
+          },
+          {
+            title: 'Giai đoạn 3: Nấu Sous-vide ở 72°C',
+            badges: ['🔥 Lửa nhỏ (72°C)', '⏱️ 4 giờ (7-8 cm) / 5 giờ (10 cm)'],
+            desc: 'Đun nóng nước lên khoảng 60-65°C hoặc đúng 72°C rồi mới thả túi thịt vào. Giữ nhiệt ổn định 72°C trong 4 giờ với miếng dày 7-8 cm, hoặc 5 giờ với miếng dày 10 cm.',
+            cue: 'Nước duy trì đều 72°C suốt thời gian nấu, túi thịt không bị phồng rách.',
+            warn: 'Không thả thịt vào nước lạnh từ đầu vì công thức này không dùng muối nitrit.'
+          },
+          {
+            title: 'Giai đoạn 4: Làm lạnh & Ổn định 24 giờ',
+            badges: ['❄️ Không nhiệt', '⏱️ Tối thiểu 24 giờ'],
+            desc: 'Vớt túi thịt ra làm nguội nhanh khoảng 30 phút rồi đưa vào ngăn mát tủ lạnh nghỉ 24 giờ cho thịt săn chắc và gia vị phân bố đều rồi mới cắt túi thái lát.',
+            cue: 'Lát cắt mọng nước, mềm hơn thịt luộc hay nướng lò thông thường.',
+            warn: 'Phần nước thịt tiết ra trong túi rất thơm, có thể giữ lại nấu cháo hoặc sốt.'
+          }
+        ],
+        stepsRu: [
+          {
+            title: 'Этап 1: Натирка и вакуумирование',
+            badges: ['❄️ Без нагрева', '⏱️ 15 мин'],
+            desc: 'Подготовить ровные куски толщиной 7-10 см. Смешать соль, сахар и сухую аджику, равномерно натереть мясо со всех сторон. Упаковать в вакуумный пакет.',
+            cue: 'Специи равномерно распределены, пакет плотно прилегает к мясу.',
+            warn: 'Шприцевание и нитритная соль в данном рецепте не требуются.'
+          },
+          {
+            title: 'Этап 2: Короткая выдержка',
+            badges: ['❄️ Без нагрева', '⏱️ 2-3 ч или ночь'],
+            desc: 'Оставить на 2-3 часа при комнатной температуре, либо убрать в холодильник на ночь до утренней варки.',
+            cue: 'Мясо готово к загрузке в горячую воду.',
+            warn: 'Длительный посол как с нитритной солью не нужен.'
+          },
+          {
+            title: 'Этап 3: Варка Су вид при 72°C',
+            badges: ['🔥 Низкий жар (72°C)', '⏱️ 4 ч (7-8 см) / 5 ч (10 см)'],
+            desc: 'Загружать пакеты в воду температурой 60-72°C. Готовить при 72°C 4 часа для кусков толщиной 7-8 см или 5 часов для кусков толщиной 10 см.',
+            cue: 'Температура воды стабильно держится на отметке 72°C.',
+            warn: 'Не опускать мясо в холодную воду, так как работаем без нитритной соли.'
+          },
+          {
+            title: 'Этап 4: Охлаждение и стабилизация',
+            badges: ['❄️ Без нагрева', '⏱️ Минимум 24 часа'],
+            desc: 'Охладить пакеты на улице или в холодной воде полчаса, затем убрать в холодильник на сутки до полной стабилизации вкуса и структуры.',
+            cue: 'Мясо сочное, влажное на срезе, аромат аджики ощущается мягко.',
+            warn: 'Выделившийся бульон не выливайте, он отлично подходит для каш и соусов.'
+          }
+        ],
+        notesVi: [
+          { title: 'Không có muối nitrit', body: 'Công thức từ video Доброслав13 dùng 100% muối ăn thường (17 g/kg), không dùng muối nitrit. Màu thịt sau nấu sẽ là màu hồng nhạt pha xám nhẹ, vẫn tươi hơn thịt luộc nước thông thường.' },
+          { title: 'Thời gian tính theo độ dày, không tính theo số kg', body: 'Nhiệt truyền theo khoảng cách ngắn nhất của miếng thịt. Dù nặng 1 kg hay 2 kg, nếu cùng độ dày 7-8 cm thì đều nấu 72°C trong 4 giờ, dày 10 cm nấu 5 giờ.' },
+          { title: 'Bảo quản và tỷ lệ hao hụt', body: 'Túi chân không chưa mở giữ ở ngăn mát +2°C được 1 tháng hoặc cấp đông lâu dài. Hao hụt nước thịt thực tế trong video khoảng 11-16.5% tùy chất lượng thịt.' }
+        ],
+        notesRu: [
+          { title: 'Без нитритной соли', body: 'В рецепте Доброслав13 используется только обычная поваренная соль (17 г/кг). Цвет среза получается промежуточным между серым и розовым.' },
+          { title: 'Режим зависит от толщины куска', body: 'Прогрев идет по толщине, а не по весу. Для кусков 7-8 см режим 72°C и 4 часа, для 10 см 72°C и 5 часов.' },
+          { title: 'Хранение и выход продукта', body: 'В закрытом вакуумном пакете при +2°C хранится 1 месяц, также хорошо переносит заморозку. Потеря веса составляет около 11-16.5%.' }
+        ]
       },
       {
-        id: 'salt_rock', perKg: 10.0, unit: 'g', step: 1, dec: 0,
-        vi: { name: 'Muối đá hạt mịn (muối ăn thường)', group: 'Hỗn hợp ướp muối', prep: 'Trộn đều cùng muối nitrit theo tỷ lệ 1:1 (tổng 20 g muối cho 1 kg thịt).' },
-        ru: { name: 'Соль каменная пищевая', group: 'Посолочная смесь', prep: 'Смешать с нитритной солью 1:1 (итого 20 г соли на 1 кг мяса).' }
-      },
-      {
-        id: 'salt_nitrite', perKg: 10.0, unit: 'g', step: 1, dec: 0,
-        vi: { name: 'Muối nitrit thực phẩm (0.6%)', group: 'Hỗn hợp ướp muối', prep: 'Giúp thịt giữ màu hồng tự nhiên, tạo kết cấu dăm bông và ức chế vi khuẩn có hại.' },
-        ru: { name: 'Соль нитритная пищевая (0.6%)', group: 'Посолочная смесь', prep: 'Сохраняет розовый цвет, формирует структуру ветчины и подавляет бактерии.' }
-      },
-      {
-        id: 'garlic', perKg: 1.25, unit: 'g', step: 0.5, dec: 1,
-        vi: { name: 'Bột tỏi khô', group: 'Gia vị phủ ngoài', prep: 'Trộn vào hỗn hợp gia vị khô để xát sau khi ủ muối 7 ngày.' },
-        ru: { name: 'Чеснок сушеный', group: 'Смесь специй', prep: 'Смешать с остальными сухими специями для натирания после 7 дней посола.' }
-      },
-      {
-        id: 'allspice', perKg: 1.0, unit: 'g', step: 0.5, dec: 1,
-        vi: { name: 'Tiêu thơm nguyên hạt (khoảng 3 hạt/kg)', group: 'Gia vị phủ ngoài', prep: 'Giã mịn bằng cối chày cùng tiêu đen và lá nguyệt quế.' },
-        ru: { name: 'Перец душистый горошком (около 3 горошин/кг)', group: 'Смесь специй', prep: 'Тщательно перетереть в ступке с черным перцем и лавровым листом.' }
-      },
-      {
-        id: 'black_pepper', perKg: 1.25, unit: 'g', step: 0.5, dec: 1,
-        vi: { name: 'Tiêu đen nguyên hạt', group: 'Gia vị phủ ngoài', prep: 'Giã dập mịn để dậy hương thơm cay nồng.' },
-        ru: { name: 'Перец черный горошком', group: 'Смесь специй', prep: 'Растолочь в ступке до мелкого помола для аромата.' }
-      },
-      {
-        id: 'bay_leaf', perKg: 0.5, unit: 'g', step: 0.5, dec: 1,
-        vi: { name: 'Lá nguyệt quế khô (khoảng 1.5 lá/kg)', group: 'Gia vị phủ ngoài', prep: 'Nghiền vụn bằng cối cùng tiêu hạt.' },
-        ru: { name: 'Лавровый лист сухой (около 1.5 листа/кг)', group: 'Смесь специй', prep: 'Перетереть в ступке вместе с горошком перца.' }
-      },
-      {
-        id: 'coriander', perKg: 1.25, unit: 'g', step: 0.5, dec: 1,
-        vi: { name: 'Hạt ngò (rau mùi) hoặc bạch đậu khấu xay', group: 'Gia vị phủ ngoài', prep: 'Trộn chung với hỗn hợp tiêu và lá nguyệt quế.' },
-        ru: { name: 'Кориандр или кардамон молотый', group: 'Смесь специй', prep: 'Добавить к перетертой перечной смеси и перемешать.' }
-      },
-      {
-        id: 'nutmeg', perKg: 1.25, unit: 'g', step: 0.5, dec: 1,
-        vi: { name: 'Hạt nhục đậu khấu xay', group: 'Gia vị phủ ngoài', prep: 'Tạo chiều sâu hương thơm ấm đặc trưng cho thịt nguội.' },
-        ru: { name: 'Мускатный орех молотый', group: 'Смесь специй', prep: 'Придает теплый деликатесный аромат готовой ветчине.' }
-      },
-      {
-        id: 'oregano', perKg: 1.9, unit: 'g', step: 0.5, dec: 1,
-        vi: { name: 'Lá kinh giới cay khô (Oregano)', group: 'Gia vị phủ ngoài', prep: 'Trộn đều cùng toàn bộ gia vị rồi cất hũ kín chờ ngày nướng.' },
-        ru: { name: 'Орегано сушеный', group: 'Смесь специй', prep: 'Соединить со всеми специями и убрать в контейнер до запекания.' }
+        id: 'classic',
+        tabVi: '2. Vị gia vị cơ bản',
+        tabRu: '2. Базовые пряности',
+        masterLabelVi: 'KHỐI LƯỢNG THỊT ĐÙI HEO (BIẾN THỂ 2)',
+        masterLabelRu: 'ВЕС СВИНОГО ОКОРОКА (ВАРИАНТ 2)',
+        ingredients: [
+          {
+            id: 'pork_2', isMaster: true, perKg: 1.0, unit: 'kg', step: 0.1, dec: 1,
+            vi: { name: 'Thịt đùi heo (hoặc thịt cắt khối gọn)', group: 'Nguyên liệu chính', prep: 'Lọc bỏ phần thịt vụn lủng lẳng để miếng thịt đều, độ dày khoảng 7-10 cm.' },
+            ru: { name: 'Свиной окорок', group: 'Основной ингредиент', prep: 'Обрезать лишние свисающие части, нарезать ровными кусками толщиной 7-10 см.' }
+          },
+          {
+            id: 'salt_2', perKg: 17.0, unit: 'g', step: 1, dec: 0,
+            vi: { name: 'Muối ăn thường (không dùng muối nitrit)', group: 'Nền muối đường', prep: 'Trộn đều cùng đường và 4 loại gia vị khô cơ bản.' },
+            ru: { name: 'Соль поваренная обычная (не нитритная)', group: 'Соль и сахар', prep: 'Смешать с сахаром и базовым набором пряностей.' }
+          },
+          {
+            id: 'sugar_2', perKg: 2.0, unit: 'g', step: 0.5, dec: 1,
+            vi: { name: 'Đường trắng', group: 'Nền muối đường', prep: 'Giúp cân bằng vị mặn và làm dịu hậu vị của thịt.' },
+            ru: { name: 'Сахар', group: 'Соль и сахар', prep: 'Балансирует соленость и смягчает вкус готового окорока.' }
+          },
+          {
+            id: 'bp_2', perKg: 2.0, unit: 'g', step: 0.5, dec: 1,
+            vi: { name: 'Tiêu đen xay', group: 'Gia vị Biến thể 2', prep: 'Tạo vị cay ấm dịu nhẹ cho món thịt nguội kẹp bánh mì.' },
+            ru: { name: 'Перец черный молотый', group: 'Пряности (вариант 2)', prep: 'Классическая пряность для бутербродного мяса.' }
+          },
+          {
+            id: 'garlic_2', perKg: 2.0, unit: 'g', step: 0.5, dec: 1,
+            vi: { name: 'Bột tỏi khô', group: 'Gia vị Biến thể 2', prep: 'Tạo hương thơm nền quen thuộc cho thịt heo.' },
+            ru: { name: 'Чеснок сухой', group: 'Пряности (вариант 2)', prep: 'Создает базовый аромат для свинины.' }
+          },
+          {
+            id: 'coriander_2', perKg: 2.0, unit: 'g', step: 0.5, dec: 1,
+            vi: { name: 'Hạt ngò (rau mùi) xay', group: 'Gia vị Biến thể 2', prep: 'Giúp hương thơm thanh và hài hòa hơn.' },
+            ru: { name: 'Кориандр', group: 'Пряности (вариант 2)', prep: 'Придает мягкий пряный аромат.' }
+          },
+          {
+            id: 'ginger_2', perKg: 1.0, unit: 'g', step: 0.5, dec: 1,
+            vi: { name: 'Bột gừng khô', group: 'Gia vị Biến thể 2', prep: 'Khử mùi thịt nhẹ và làm ấm vị.' },
+            ru: { name: 'Имбирь сухой', group: 'Пряности (вариант 2)', prep: 'Освежает вкус и дополняет букет специй.' }
+          }
+        ],
+        stepsVi: [
+          {
+            title: 'Giai đoạn 1: Trộn gia vị & Hút chân không',
+            badges: ['❄️ Không nhiệt', '⏱️ 15 phút'],
+            desc: 'Cắt gọn thịt đùi heo dày 7-10 cm. Trộn muối, đường, tiêu đen xay, bột tỏi khô, hạt ngò và bột gừng khô, xát đều lên mặt thịt rồi hút chân không thật kín.',
+            cue: 'Bề mặt thịt bám đều lớp gia vị cơ bản, túi chân không kín khí.',
+            warn: 'Có thể thêm paprika xông khói nếu muốn tạo màu bề mặt bắt mắt hơn.'
+          },
+          {
+            title: 'Giai đoạn 2: Nghỉ ngắn trước khi nấu',
+            badges: ['❄️ Không nhiệt', '⏱️ 2-3 giờ hoặc qua đêm'],
+            desc: 'Để túi thịt nghỉ 2-3 giờ ở nhiệt độ phòng hoặc cất ngăn mát tủ lạnh qua đêm rồi mang ra nấu vào sáng hôm sau.',
+            cue: 'Thịt sẵn sàng cho vào nồi nước nóng.',
+            warn: 'Không cần ướp muối kéo dài nhiều ngày.'
+          },
+          {
+            title: 'Giai đoạn 3: Nấu Sous-vide ở 72°C',
+            badges: ['🔥 Lửa nhỏ (72°C)', '⏱️ 4 giờ (7-8 cm) / 5 giờ (10 cm)'],
+            desc: 'Cho túi thịt vào nước đã đạt 60-72°C. Duy trì nhiệt độ ổn định 72°C trong 4 giờ (dày 7-8 cm) hoặc 5 giờ (dày 10 cm) bằng thiết bị Sous-vide, nồi nấu chậm hoặc nồi áp suất có chế độ nhiệt.',
+            cue: 'Nước duy trì đều 72°C suốt chu trình nấu.',
+            warn: 'Không thả thịt vào nước lạnh từ đầu do không sử dụng muối nitrit.'
+          },
+          {
+            title: 'Giai đoạn 4: Làm lạnh & Ổn định 24 giờ',
+            badges: ['❄️ Không nhiệt', '⏱️ Tối thiểu 24 giờ'],
+            desc: 'Làm nguội nhanh túi thịt trong 30 phút rồi bảo quản ngăn mát tủ lạnh 24 giờ để thịt săn chắc hoàn toàn trước khi cắt lát kẹp bánh mì hoặc ăn kèm salad.',
+            cue: 'Lát cắt ẩm mềm, vị mặn vừa vặn và thơm nhẹ mùi tỏi tiêu gừng.',
+            warn: 'Không bỏ phần nước thịt tiết ra trong túi vì rất đậm đà gia vị.'
+          }
+        ],
+        stepsRu: [
+          {
+            title: 'Этап 1: Натирка и вакуумирование',
+            badges: ['❄️ Без нагрева', '⏱️ 15 мин'],
+            desc: 'Подготовить ровные куски толщиной 7-10 см. Смешать соль, сахар, черный перец, сухой чеснок, кориандр и сухой имбирь. Натереть мясо и завакуумировать.',
+            cue: 'Смесь равномерно покрывает поверхность куска.',
+            warn: 'При желании можно добавить копченую паприку для более яркого цвета.'
+          },
+          {
+            title: 'Этап 2: Короткая выдержка',
+            badges: ['❄️ Без нагрева', '⏱️ 2-3 ч или ночь'],
+            desc: 'Оставить на 2-3 часа при комнатной температуре либо убрать в холодильник на ночь перед приготовлением.',
+            cue: 'Мясо готово к загрузке в воду.',
+            warn: 'Длительный многодневный посол не требуется.'
+          },
+          {
+            title: 'Этап 3: Варка Су вид при 72°C',
+            badges: ['🔥 Низкий жар (72°C)', '⏱️ 4 ч (7-8 см) / 5 ч (10 см)'],
+            desc: 'Поместить пакеты в воду 60-72°C и готовить при 72°C ровно 4 часа для кусков 7-8 см или 5 часов для кусков 10 см.',
+            cue: 'Стабильная температура воды 72°C на протяжении всей варки.',
+            warn: 'Не начинайте нагрев в холодной воде без нитритной соли.'
+          },
+          {
+            title: 'Этап 4: Охлаждение и стабилизация',
+            badges: ['❄️ Без нагрева', '⏱️ Минимум 24 часа'],
+            desc: 'Охладить пакеты и выдержать в холодильнике сутки до стабилизации структуры перед нарезкой на бутерброды.',
+            cue: 'Плотный влажный срез с легким классическим ароматом специй.',
+            warn: 'Бульон из пакета можно использовать для каш и подлив.'
+          }
+        ],
+        notesVi: [
+          { title: 'Không có muối nitrit', body: 'Công thức từ video Доброслав13 dùng 100% muối ăn thường (17 g/kg), không dùng muối nitrit. Màu thịt sau nấu sẽ là màu hồng nhạt pha xám nhẹ.' },
+          { title: 'Thời gian tính theo độ dày, không tính theo số kg', body: 'Dù nặng 1 kg hay 2 kg, nếu cùng độ dày 7-8 cm thì nấu 72°C trong 4 giờ, dày 10 cm nấu 5 giờ.' },
+          { title: 'Tùy chọn tạo mặt vàng bóng', body: 'Nếu muốn lớp vỏ ngoài bóng đẹp hơn, sau khi nấu có thể quết hỗn hợp 15 g gia vị với 15 ml dầu ăn và 15 ml nước rồi nướng chế độ grill ở lò điện trong 5 phút.' }
+        ],
+        notesRu: [
+          { title: 'Без нитритной соли', body: 'В рецепте Доброслав13 используется только обычная поваренная соль (17 г/кг).' },
+          { title: 'Режим зависит от толщины куска', body: 'Для кусков 7-8 см режим 72°C и 4 часа, для 10 см 72°C и 5 часов.' },
+          { title: 'Покрытие для глянца', body: 'По желанию после варки можно смазать поверхность смесью из 15 г аджики или пряностей, 15 г масла и 15 г воды и запечь под грилем 5 минут.' }
+        ]
       }
     ];
 
-    var currentAmounts = {};
-    function initAmounts() {
-      for (var i = 0; i < recipeData.length; i++) {
-        var item = recipeData[i];
-        currentAmounts[item.id] = +(item.perKg * masterKg).toFixed(item.dec);
+    var amountsBySheet = [{}, {}];
+    function initSheetAmounts(idx) {
+      var list = RECIPES[idx].ingredients;
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i];
+        amountsBySheet[idx][item.id] = +(item.perKg * masterKg).toFixed(item.dec);
       }
     }
-    initAmounts();
+    function initAllAmounts() {
+      for (var s = 0; s < RECIPES.length; s++) {
+        initSheetAmounts(s);
+      }
+    }
+    initAllAmounts();
 
     var uiText = {
       vi: {
         title: 'Dăm bông nạc vai heo',
         printBtn: '🖨️ In phiếu',
-        sliderLabel: 'KHỐI LƯỢNG THỊT NẠC VAI CỔ HEO CHUẨN',
         resetBtn: 'Đặt lại tỷ lệ gốc',
         tableTitle: 'Bảng định lượng nguyên liệu',
         tableHint: '(Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)',
@@ -569,56 +791,11 @@
         modalTitle: 'In phiếu hoặc Lưu PDF',
         modalDesc: 'Nếu trình duyệt trong ứng dụng chặn lệnh in, hãy mở bằng Safari hoặc Chrome rồi nhấn In ngay.',
         modalClose: 'Đóng',
-        modalConfirm: '🖨️ In ngay',
-        steps: [
-          {
-            title: 'Giai đoạn 1: Ướp muối khô & Ủ lạnh 7 ngày',
-            badges: ['❄️ Không nhiệt', '⏱️ 7 ngày (ngăn mát)'],
-            desc: 'Trộn đều muối đá và muối nitrit, xát thật kỹ lên khắp các mặt tảng nạc vai cổ. Bóp nhẹ cho muối bám sâu vào kẽ thịt, bọc thật kín bằng nhiều lớp màng bọc thực phẩm, ghi rõ ngày bắt đầu và ngày kết thúc rồi cất ngăn mát tủ lạnh đúng 7 ngày.',
-            cue: 'Thịt chín muối, giữ nguyên màu hồng tươi hấp dẫn, vân mỡ trắng sáng.',
-            warn: 'Nên dán nhãn ngày ướp để tránh quên làm thịt quá hạn.'
-          },
-          {
-            title: 'Giai đoạn 2: Nghiền gia vị & Áo mặt ngoài',
-            badges: ['❄️ Không nhiệt', '⏱️ 15 phút'],
-            desc: 'Cho tiêu đen hạt, tiêu thơm và lá nguyệt quế vào cối giã thật mịn. Trộn thêm oregano, hạt ngò (hoặc bạch đậu khấu), nhục đậu khấu và bột tỏi khô. Sau 7 ngày ủ, tháo màng bọc thực phẩm và xát đều hỗn hợp gia vị lên toàn bộ tảng thịt.',
-            cue: 'Gia vị bám đều thành lớp thơm mịn quanh bề mặt tảng thịt.',
-            warn: 'Nếu không thích mùi gia vị thảo mộc, có thể giảm bớt hoặc bỏ qua bước xát ngoài.'
-          },
-          {
-            title: 'Giai đoạn 3: Sấy nhiệt thấp trong lò nướng',
-            badges: ['🔥 Lửa nhỏ (70 -> 80°C)', '⏱️ ~4.5 giờ'],
-            desc: 'Đặt thịt vào lò khi lò còn nguội, bật lên 70°C trong đúng 1 giờ đầu. Sau đó tăng lên 80°C và không mở cửa lò trong 2 giờ tiếp theo. Từ giờ thứ 3 bắt đầu đo nhiệt độ tâm thịt bằng nhiệt kế cắm thịt cho đến khi lõi đạt 72 - 74°C thì lấy ra.',
-            cue: 'Nhiệt kế cắm sâu vào giữa tảng thịt báo đúng 72 - 74°C.',
-            warn: 'Không nướng nhiệt cao hơn 80°C vì protein sẽ co đột ngột làm chảy mỡ và mất nước.'
-          },
-          {
-            title: 'Giai đoạn 4: Làm lạnh định hình trước khi thái',
-            badges: ['❄️ Không nhiệt', '⏱️ Tối thiểu 6 giờ'],
-            desc: 'Ngay khi lấy thịt nóng ra khỏi lò, bọc kín lại bằng màng bọc thực phẩm để khóa ẩm. Đưa thẳng vào ngăn mát tủ lạnh ít nhất 6 giờ cho phần mỡ giắt đông nhẹ và khối dăm bông săn chắc hoàn toàn rồi mới thái lát mỏng.',
-            cue: 'Lát cắt phẳng mịn, xen kẽ vân mỡ trắng hồng, mềm mọng và béo dịu.',
-            warn: 'Cắt lúc thịt còn nóng sẽ làm thớ thịt rời và chảy mất phần nước ngọt bên trong.'
-          }
-        ],
-        notes: [
-          {
-            title: 'Khác biệt của thịt nạc vai cổ so với thăn lưng',
-            body: 'Thịt nạc vai cổ có vân mỡ xen kẽ đều nên thành phẩm mềm mọng và béo ngậy hơn thăn lưng. Khi làm lạnh đủ 6 giờ, các vân mỡ này định hình chắc lại giúp lát cắt rất đẹp mà không bị ngấy.'
-          },
-          {
-            title: 'Vai trò của muối nitrit',
-            body: 'Nếu chỉ dùng muối ăn thường (tổng 20 g/kg), thịt vẫn chín nhưng sẽ có màu xám nhạt và không ra đúng kết cấu dăm bông. Muối nitrit giữ màu hồng tự nhiên và hỗ trợ ngăn ngừa vi khuẩn yếm khí nguy hiểm.'
-          },
-          {
-            title: 'Dụng cụ bắt buộc: Nhiệt kế cắm thịt',
-            body: 'Thời gian nướng thay đổi theo độ dày tảng thịt và đặc thù từng lò nướng. Dùng nhiệt kế đo trực tiếp tâm thịt đạt 72 - 74°C là cách duy nhất đảm bảo chín tới chính xác.'
-          }
-        ]
+        modalConfirm: '🖨️ In ngay'
       },
       ru: {
         title: 'Ветчина из свиной шейки',
         printBtn: '🖨️ Печать',
-        sliderLabel: 'ВЕС СВИНОЙ ШЕЙКИ (ОСНОВА)',
         resetBtn: 'Сбросить пропорции',
         tableTitle: 'Матрица ингредиентов',
         tableHint: '(Потяните мышью или пальцем любое число для корректировки по вкусу)',
@@ -632,71 +809,48 @@
         modalTitle: 'Печать или сохранение в PDF',
         modalDesc: 'Если встроенный браузер блокирует печать, откройте страницу в Safari или Chrome и нажмите Печать.',
         modalClose: 'Закрыть',
-        modalConfirm: '🖨️ Печатать',
-        steps: [
-          {
-            title: 'Этап 1: Сухой посол и созревание 7 дней',
-            badges: ['❄️ Без нагрева', '⏱️ 7 дней (холодильник)'],
-            desc: 'Смешать каменную и нитритную соль, тщательно натереть кусок свиной шейки со всех сторон и слегка помять. Плотно завернуть в пищевую пленку, подписать дату начала и окончания, убрать в холодильник ровно на неделю.',
-            cue: 'Мясо просолилось, созрело и сохранило аппетитный розовый цвет и светлый жир.',
-            warn: 'Обязательно промаркируйте дату на пленке, чтобы не передержать мясо.'
-          },
-          {
-            title: 'Этап 2: Подготовка специй и обвалка',
-            badges: ['❄️ Без нагрева', '⏱️ 15 минут'],
-            desc: 'Перетереть в ступке черный перец, душистый перец и лавровый лист. Смешать с орегано, кориандром (или кардамоном), мускатным орехом и сухим чесноком. Через 7 дней развернуть мясо и натереть специями.',
-            cue: 'Ароматная смесь равномерно покрывает поверхность шейки.',
-            warn: 'При желании набор специй можно уменьшить или пропустить этот шаг.'
-          },
-          {
-            title: 'Этап 3: Щадящая термообработка в духовке',
-            badges: ['🔥 Низкий жар (70 -> 80°C)', '⏱️ ~4.5 часа'],
-            desc: 'Поместить мясо в холодную духовку и выставить 70°C на 1 час. Затем повысить температуру до 80°C и пару часов не открывать дверцу. Далее контролировать щупом температуру внутри куска до 72 - 74°C.',
-            cue: 'Термощуп в самой толстой части куска показывает 72 - 74°C.',
-            warn: 'Не повышайте температуру выше 80°C, иначе белок сожмется и вытеснит сок и жир.'
-          },
-          {
-            title: 'Этап 4: Охлаждение для стабилизации структуры',
-            badges: ['❄️ Без нагрева', '⏱️ Минимум 6 часов'],
-            desc: 'Сразу после духовки горячую ветчину накрыть пищевой пленкой и убрать в холодильник минимум на 6 часов. Только после полного охлаждения нарезать тонкими ломтиками.',
-            cue: 'Плотный ровный срез с мраморными прослойками, нежная и сочная текстура.',
-            warn: 'Нарезка в горячем виде приводит к потере сока и рыхлой текстуре.'
-          }
-        ],
-        notes: [
-          {
-            title: 'Особенность ветчины из свиной шейки',
-            body: 'Благодаря жировым прослойкам ветчина из шейки получается более мягкой и сочной по сравнению с карбонатом. После охлаждения в течение 6 часов срез отлично держит форму.'
-          },
-          {
-            title: 'Роль нитритной соли',
-            body: 'Замена на обычную соль (всего 20 г/кг) даст серый цвет и другой вкус. Нитритная соль формирует розовый оттенок и угнетает опасные бактерии, включая ботулизм.'
-          },
-          {
-            title: 'Обязательный инструмент: термощуп',
-            body: 'Время приготовления зависит от толщины куска и особенностей духовки. Только контроль внутренней температуры 72 - 74°C гарантирует точный результат.'
-          }
-        ]
+        modalConfirm: '🖨️ Печатать'
       }
     };
 
-    var presetValues = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0];
+    function renderTabs() {
+      var wrap = document.getElementById('sheetTabs');
+      var html = '';
+      for (var i = 0; i < RECIPES.length; i++) {
+        var r = RECIPES[i];
+        var label = currentLang === 'vi' ? r.tabVi : r.tabRu;
+        var cls = i === currentSheetIdx ? 'sheet-tab active' : 'sheet-tab';
+        html += '<button class="' + cls + '" data-idx="' + i + '" onclick="switchSheet(parseInt(this.getAttribute(&quot;data-idx&quot;), 10))">' + label + '</button>';
+      }
+      wrap.innerHTML = html;
+    }
+
+    function switchSheet(idx) {
+      currentSheetIdx = idx;
+      var r = RECIPES[idx];
+      document.getElementById('sliderLabel').textContent = currentLang === 'vi' ? r.masterLabelVi : r.masterLabelRu;
+      renderTabs();
+      renderIngredients();
+      renderSteps();
+      renderNotes();
+    }
 
     function renderPresets() {
+      var container = document.getElementById('presetsContainer');
       var html = '';
       for (var i = 0; i < presetValues.length; i++) {
         var val = presetValues[i];
-        var activeCls = Math.abs(masterKg - val) < 0.01 ? ' active' : '';
-        html += '<button class="preset-btn' + activeCls + '" data-kg="' + val + '" onclick="setMasterKg(parseFloat(this.getAttribute(&quot;data-kg&quot;)))">' + val.toFixed(1) + ' kg</button>';
+        var cls = Math.abs(masterKg - val) < 0.01 ? 'preset-btn active' : 'preset-btn';
+        html += '<button class="' + cls + '" data-val="' + val + '" onclick="setMasterKg(parseFloat(this.getAttribute(&quot;data-val&quot;)))">' + val.toFixed(1) + ' kg</button>';
       }
-      document.getElementById('presetsContainer').innerHTML = html;
+      container.innerHTML = html;
     }
 
     function setMasterKg(val) {
       masterKg = Math.max(0.5, Math.min(5.0, +val.toFixed(1)));
       document.getElementById('kgSlider').value = masterKg;
       document.getElementById('kgDisplay').textContent = masterKg.toFixed(1);
-      initAmounts();
+      initAllAmounts();
       renderPresets();
       renderIngredients();
     }
@@ -710,9 +864,10 @@
       document.getElementById('btnVi').classList.toggle('active', lang === 'vi');
       document.getElementById('btnRu').classList.toggle('active', lang === 'ru');
       var t = uiText[lang];
+      var r = RECIPES[currentSheetIdx];
       document.getElementById('appTitle').textContent = t.title;
       document.getElementById('btnPrint').textContent = t.printBtn;
-      document.getElementById('sliderLabel').textContent = t.sliderLabel;
+      document.getElementById('sliderLabel').textContent = lang === 'vi' ? r.masterLabelVi : r.masterLabelRu;
       document.getElementById('btnReset').textContent = t.resetBtn;
       document.getElementById('tableTitle').textContent = t.tableTitle;
       document.getElementById('tableHint').textContent = t.tableHint;
@@ -726,116 +881,123 @@
       document.getElementById('modalDesc').textContent = t.modalDesc;
       document.getElementById('modalClose').textContent = t.modalClose;
       document.getElementById('modalConfirm').textContent = t.modalConfirm;
+      renderTabs();
       renderIngredients();
       renderSteps();
       renderNotes();
     }
 
     function renderIngredients() {
+      var body = document.getElementById('ingredientsBody');
+      var list = RECIPES[currentSheetIdx].ingredients;
+      var amt = amountsBySheet[currentSheetIdx];
       var html = '';
-      for (var i = 0; i < recipeData.length; i++) {
-        var item = recipeData[i];
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i];
         var info = item[currentLang];
-        var val = currentAmounts[item.id];
-        html += '<div class="grid-row">' +
-          '<div><div class="ing-name">' + info.name + '</div><span class="ing-group">' + info.group + '</span></div>' +
-          '<div class="qty-cell"><div class="scrub-box" data-id="' + item.id + '">' + val.toFixed(item.dec) + '</div><span class="qty-unit">' + item.unit + '</span></div>' +
-          '<div class="prep-cell">' + info.prep + '</div>' +
-          '</div>';
+        var val = amt[item.id];
+        html += '<div class="grid-row">';
+        html += '<div><div class="ing-name">' + info.name + '</div><span class="ing-group">' + info.group + '</span></div>';
+        html += '<div class="qty-cell"><div class="scrub-box" data-id="' + item.id + '">' + val.toFixed(item.dec) + '</div><span class="qty-unit">' + item.unit + '</span></div>';
+        html += '<div class="prep-cell">' + info.prep + '</div>';
+        html += '</div>';
       }
-      document.getElementById('ingredientsBody').innerHTML = html;
+      body.innerHTML = html;
       attachScrubEvents();
     }
 
     function renderSteps() {
-      var t = uiText[currentLang];
+      var grid = document.getElementById('stepsGrid');
+      var r = RECIPES[currentSheetIdx];
+      var steps = currentLang === 'vi' ? r.stepsVi : r.stepsRu;
       var cueLabel = currentLang === 'vi' ? '👁️ Dấu hiệu: ' : '👁️ Признак: ';
       var warnLabel = currentLang === 'vi' ? '⚠️ Lưu ý: ' : '⚠️ Важно: ';
       var html = '';
-      for (var i = 0; i < t.steps.length; i++) {
-        var s = t.steps[i];
+      for (var i = 0; i < steps.length; i++) {
+        var s = steps[i];
         var badgesHtml = '';
         for (var j = 0; j < s.badges.length; j++) {
           badgesHtml += '<span class="badge">' + s.badges[j] + '</span>';
         }
-        html += '<div class="step-item">' +
-          '<div class="step-title">' + s.title + '</div>' +
-          '<div class="badges-row">' + badgesHtml + '</div>' +
-          '<div class="step-desc">' + s.desc + '</div>' +
-          '<div class="step-cue">' + cueLabel + s.cue + '</div>' +
-          '<div class="step-warn">' + warnLabel + s.warn + '</div>' +
-          '</div>';
+        html += '<div class="step-item">';
+        html += '<div class="step-title">' + s.title + '</div>';
+        html += '<div class="badges-row">' + badgesHtml + '</div>';
+        html += '<div class="step-desc">' + s.desc + '</div>';
+        html += '<div class="step-cue">' + cueLabel + s.cue + '</div>';
+        html += '<div class="step-warn">' + warnLabel + s.warn + '</div>';
+        html += '</div>';
       }
-      document.getElementById('stepsGrid').innerHTML = html;
+      grid.innerHTML = html;
     }
 
     function renderNotes() {
-      var notes = uiText[currentLang].notes;
+      var list = document.getElementById('notesList');
+      var r = RECIPES[currentSheetIdx];
+      var notes = currentLang === 'vi' ? r.notesVi : r.notesRu;
       var html = '';
       for (var i = 0; i < notes.length; i++) {
-        html += '<div class="note-item"><div class="note-title">' + notes[i].title + '</div><div>' + notes[i].body + '</div></div>';
+        var n = notes[i];
+        html += '<div class="note-item"><div class="note-title">' + n.title + '</div><div>' + n.body + '</div></div>';
       }
-      document.getElementById('notesList').innerHTML = html;
-    }
-
-    function findRecipeItem(id) {
-      for (var i = 0; i < recipeData.length; i++) {
-        if (recipeData[i].id === id) return recipeData[i];
-      }
-      return null;
+      list.innerHTML = html;
     }
 
     function attachScrubEvents() {
       var boxes = document.querySelectorAll('.scrub-box');
+      var list = RECIPES[currentSheetIdx].ingredients;
+      var amt = amountsBySheet[currentSheetIdx];
       for (var i = 0; i < boxes.length; i++) {
         (function(box) {
           var startY = 0;
           var startVal = 0;
           var id = box.getAttribute('data-id');
-          var item = findRecipeItem(id);
-          if (!item) return;
-
-          var mm = function(e) { onMove(e.clientY); };
-          var mu = function() { onEnd(); };
-          var tm = function(e) { if (e.touches.length) { e.preventDefault(); onMove(e.touches[0].clientY); } };
-          var tu = function() { onEnd(); };
-
-          function onStart(y) {
-            startY = y;
-            startVal = currentAmounts[id];
-            box.classList.add('active');
+          var item = null;
+          for (var k = 0; k < list.length; k++) {
+            if (list[k].id === id) { item = list[k]; break; }
           }
-          function onMove(y) {
-            var stepsMoved = Math.round((startY - y) / 6);
+          var onStart = function(clientY) {
+            startY = clientY;
+            startVal = amt[id];
+            box.classList.add('active');
+          };
+          var onMove = function(clientY) {
+            var deltaY = startY - clientY;
+            var stepsMoved = Math.round(deltaY / 6);
             var nextVal = +(startVal + stepsMoved * item.step).toFixed(item.dec);
             if (item.isMaster) {
               nextVal = Math.max(0.5, Math.min(5.0, nextVal));
               if (nextVal !== masterKg) setMasterKg(nextVal);
             } else {
               nextVal = Math.max(0, nextVal);
-              currentAmounts[id] = nextVal;
+              amt[id] = nextVal;
               box.textContent = nextVal.toFixed(item.dec);
             }
-          }
-          function onEnd() {
+          };
+          var mouseMoveHandler = function(e) { onMove(e.clientY); };
+          var touchMoveHandler = function(e) {
+            if (e.touches.length) {
+              e.preventDefault();
+              onMove(e.touches[0].clientY);
+            }
+          };
+          var onEnd = function() {
             box.classList.remove('active');
-            window.removeEventListener('mousemove', mm);
-            window.removeEventListener('mouseup', mu);
-            window.removeEventListener('touchmove', tm);
-            window.removeEventListener('touchend', tu);
-          }
-
+            window.removeEventListener('mousemove', mouseMoveHandler);
+            window.removeEventListener('mouseup', onEnd);
+            window.removeEventListener('touchmove', touchMoveHandler);
+            window.removeEventListener('touchend', onEnd);
+          };
           box.addEventListener('mousedown', function(e) {
             e.preventDefault();
             onStart(e.clientY);
-            window.addEventListener('mousemove', mm);
-            window.addEventListener('mouseup', mu);
+            window.addEventListener('mousemove', mouseMoveHandler);
+            window.addEventListener('mouseup', onEnd);
           });
           box.addEventListener('touchstart', function(e) {
             if (e.touches.length) {
               onStart(e.touches[0].clientY);
-              window.addEventListener('touchmove', tm, { passive: false });
-              window.addEventListener('touchend', tu);
+              window.addEventListener('touchmove', touchMoveHandler, { passive: false });
+              window.addEventListener('touchend', onEnd);
             }
           }, { passive: true });
         })(boxes[i]);
@@ -848,18 +1010,18 @@
 
     function copyIngredients() {
       var t = uiText[currentLang];
-      var lines = [t.title + ' (' + masterKg.toFixed(1) + ' kg)', '----------------------------'];
-      for (var i = 0; i < recipeData.length; i++) {
-        var item = recipeData[i];
-        lines.push('- ' + item[currentLang].name + ': ' + currentAmounts[item.id].toFixed(item.dec) + ' ' + item.unit);
+      var r = RECIPES[currentSheetIdx];
+      var title = (currentLang === 'vi' ? r.tabVi : r.tabRu) + ' (' + masterKg.toFixed(1) + ' kg)';
+      var lines = [title, '-------------------------'];
+      var list = r.ingredients;
+      var amt = amountsBySheet[currentSheetIdx];
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i];
+        lines.push('- ' + item[currentLang].name + ': ' + amt[item.id].toFixed(item.dec) + ' ' + item.unit);
       }
       var fullText = lines.join(nl);
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(fullText).then(function() {
-          showToast(t.copiedMsg);
-        }).catch(function() {
-          fallbackCopy(fullText);
-        });
+        navigator.clipboard.writeText(fullText).then(function() { showToast(t.copiedMsg); }).catch(function() { fallbackCopy(fullText); });
       } else {
         fallbackCopy(fullText);
       }
@@ -888,26 +1050,24 @@
     }
 
     function handlePrint() {
-      if (/Android|iPhone|iPad|iPod|Zalo|FBAN|FBAV/i.test(navigator.userAgent)) {
+      var isMobile = /Android|iPhone|iPad|iPod|Zalo|FBAN|FBAV/i.test(navigator.userAgent);
+      if (isMobile) {
         document.getElementById('printModal').classList.add('open');
       } else {
         window.print();
       }
     }
-
     function closeModal() {
       document.getElementById('printModal').classList.remove('open');
     }
-
     function executePrint() {
       closeModal();
       setTimeout(function() { window.print(); }, 150);
     }
 
+    renderTabs();
     renderPresets();
-    renderIngredients();
-    renderSteps();
-    renderNotes();
+    switchSheet(0);
   </script>
 </body>
 </html>
