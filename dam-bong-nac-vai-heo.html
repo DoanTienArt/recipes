@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dăm bông nạc vai heo - Буженина из свинины</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      line-height: 1.5;
+      padding: 16px 12px 48px;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+    .header {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #fff;
+      color: #2563eb;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    .btn-print {
+      border: none;
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .slider-panel {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 24px;
+      border-radius: 16px;
+    }
+    .slider-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .slider-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kg-display {
+      font-size: 40px;
+      font-weight: 900;
+      color: #fbbf24;
+      font-family: monospace;
+      line-height: 1.1;
+    }
+    .kg-unit {
+      font-size: 18px;
+      color: #e2e8f0;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    input[type="range"].kg-slider {
+      width: 100%;
+      height: 10px;
+      accent-color: #f59e0b;
+      cursor: pointer;
+    }
+    .presets-bar {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .presets-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .preset-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 800;
+    }
+    .btn-reset {
+      border: none;
+      background: transparent;
+      color: #93c5fd;
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .section-head {
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .section-hint {
+      font-size: 14px;
+      font-weight: 400;
+      font-style: italic;
+      color: #475569;
+    }
+    .btn-copy {
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ing-head-row {
+      display: grid;
+      grid-template-columns: 2.2fr 1.2fr 2.4fr;
+      padding: 10px 20px;
+      background: #f1f5f9;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .ing-row {
+      display: grid;
+      grid-template-columns: 2.2fr 1.2fr 2.4fr;
+      padding: 12px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      align-items: center;
+      gap: 10px;
+    }
+    .ing-row:last-child {
+      border-bottom: none;
+    }
+    .ing-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .ing-cat {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 11px;
+      background: #f1f5f9;
+      color: #64748b;
+      border-radius: 5px;
+      padding: 1px 7px;
+      font-weight: 600;
+    }
+    .scrub-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .scrub-box {
+      min-width: 76px;
+      text-align: center;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 8px;
+      color: #2563eb;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: monospace;
+      padding: 5px 8px;
+      cursor: ns-resize;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      transition: transform 0.1s ease, background 0.1s ease;
+    }
+    .scrub-box.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+      transform: scale(1.06);
+    }
+    .unit-txt {
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+    }
+    .ing-note {
+      font-size: 13px;
+      color: #334155;
+    }
+    .steps-grid {
+      padding: 16px 20px 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .step-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .step-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #2563eb;
+      text-transform: uppercase;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 8px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+    }
+    .step-desc {
+      font-size: 13px;
+      color: #1e293b;
+    }
+    .step-cue {
+      font-size: 12px;
+      color: #0f766e;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .step-warn {
+      font-size: 12px;
+      color: #b45309;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .notes-list {
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .note-item {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .note-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400e;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 9999;
+    }
+    .toast.show { opacity: 1; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9998;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .modal-text {
+      font-size: 13px;
+      color: #334155;
+      margin-bottom: 14px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    @media (max-width: 720px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .ing-head-row { display: none; }
+      .ing-row { grid-template-columns: 1.6fr 1.1fr; }
+      .ing-note { grid-column: 1 / -1; font-size: 12px; color: #64748b; }
+      .kg-display { font-size: 32px; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slider-panel, .header-actions, .btn-copy, .modal-backdrop, .toast, .section-hint { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card header">
+      <h1 id="pageTitle">Dăm bông nạc vai heo</h1>
+      <div class="header-actions">
+        <div class="lang-switch">
+          <button class="lang-btn active" id="btnVi" data-lang="vi" onclick="setLang(this.getAttribute(&quot;data-lang&quot;))">VI</button>
+          <button class="lang-btn" id="btnRu" data-lang="ru" onclick="setLang(this.getAttribute(&quot;data-lang&quot;))">RU</button>
+        </div>
+        <button class="btn-print" id="btnPrint" onclick="openPrint()">🖨️ In phiếu</button>
+      </div>
+    </header>
+
+    <section class="slider-panel">
+      <div class="slider-top">
+        <div>
+          <div class="slider-label" id="masterLabel">Khối lượng thịt nạc vai cổ heo</div>
+        </div>
+        <div>
+          <span class="kg-display" id="kgDisplay">1.0</span><span class="kg-unit">kg</span>
+        </div>
+      </div>
+      <input type="range" class="kg-slider" id="kgSlider" min="0.5" max="15.0" step="0.1" value="1.0" oninput="onSliderChange(this.value)">
+      <div class="presets-bar">
+        <div class="presets-list" id="presetsList"></div>
+        <button class="btn-reset" id="btnReset" onclick="resetRatio()">Đặt lại tỷ lệ gốc</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <span class="section-title" id="ingTitle">Bảng định lượng nguyên liệu</span>
+          <span class="section-hint" id="ingHint"> (Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)</span>
+        </div>
+        <button class="btn-copy" id="btnCopy" onclick="copyIngredients()">📋 Danh sách nguyên liệu</button>
+      </div>
+      <div class="ing-head-row">
+        <div id="colName">Nguyên liệu</div>
+        <div id="colAmt">Định lượng</div>
+        <div id="colNote">Quy cách sơ chế</div>
+      </div>
+      <div id="ingBody"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <span class="section-title" id="stepsTitle">Quy trình 4 giai đoạn</span>
+      </div>
+      <div class="steps-grid" id="stepsGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <span class="section-title" id="notesTitle">Ghi chú và lưu ý kỹ thuật</span>
+      </div>
+      <div class="notes-list" id="notesList"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-backdrop" id="printModal">
+    <div class="modal-box">
+      <div class="modal-title" id="modalTitle">In phiếu công thức</div>
+      <div class="modal-text" id="modalText">Nếu trình duyệt không mở hộp thoại in tự động, hãy chọn Chia sẻ rồi chọn In hoặc Lưu thành PDF.</div>
+      <div class="modal-actions">
+        <button class="lang-btn" onclick="closePrintModal()" id="modalClose">Đóng</button>
+        <button class="btn-print" onclick="triggerSystemPrint()" id="modalGo">Mở hộp thoại in</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var nl = String.fromCharCode(10);
+    var currentLang = "vi";
+    var currentKg = 1.0;
+    var PRESETS = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0];
+
+    var UI = {
+      vi: {
+        title: "Dăm bông nạc vai heo",
+        masterLabel: "Khối lượng thịt nạc vai cổ heo",
+        printBtn: "🖨️ In phiếu",
+        resetBtn: "Đặt lại tỷ lệ gốc",
+        ingTitle: "Bảng định lượng nguyên liệu",
+        ingHint: " (Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)",
+        copyBtn: "📋 Danh sách nguyên liệu",
+        colName: "Nguyên liệu",
+        colAmt: "Định lượng",
+        colNote: "Quy cách sơ chế",
+        stepsTitle: "Quy trình 4 giai đoạn",
+        notesTitle: "Ghi chú và lưu ý kỹ thuật",
+        copiedMsg: "Đã sao chép danh sách nguyên liệu",
+        resetMsg: "Đã đặt lại tỷ lệ gốc",
+        modalTitle: "In phiếu công thức",
+        modalText: "Nhấn Mở hộp thoại in để in hoặc lưu dưới dạng PDF trên điện thoại và máy tính.",
+        modalClose: "Đóng",
+        modalGo: "Mở hộp thoại in",
+        cueLabel: "👁️ Dấu hiệu: ",
+        warnLabel: "⚠️ Lưu ý: "
+      },
+      ru: {
+        title: "Буженина из свинины",
+        masterLabel: "Вес свиной шейки",
+        printBtn: "🖨️ Печать",
+        resetBtn: "Сбросить пропорции",
+        ingTitle: "Таблица ингредиентов",
+        ingHint: " (Потяните число в ячейке для настройки по вкусу)",
+        copyBtn: "📋 Список ингредиентов",
+        colName: "Ингредиент",
+        colAmt: "Количество",
+        colNote: "Подготовка",
+        stepsTitle: "Процесс приготовления (4 этапа)",
+        notesTitle: "Заметки и технические нюансы",
+        copiedMsg: "Список ингредиентов скопирован",
+        resetMsg: "Пропорции сброшены",
+        modalTitle: "Печать рецепта",
+        modalText: "Нажмите Открыть печать, чтобы распечатать или сохранить документ в PDF.",
+        modalClose: "Закрыть",
+        modalGo: "Открыть печать",
+        cueLabel: "👁️ Признак: ",
+        warnLabel: "⚠️ Важно: "
+      }
+    };
+
+    var INGREDIENTS = [
+      {
+        id: "pork",
+        perKg: 1000,
+        unit: "g",
+        step: 50,
+        dec: 0,
+        catVi: "Nguyên liệu chính",
+        catRu: "Основа",
+        vi: "Thịt nạc vai cổ heo",
+        ru: "Свиная шейка",
+        noteVi: "Nguyên tảng dày 10-13 cm, thấm khô bề mặt",
+        noteRu: "Целым куском толщиной 10-13 см, обсушить поверхность"
+      },
+      {
+        id: "salt",
+        perKg: 17,
+        unit: "g",
+        step: 0.5,
+        dec: 1,
+        catVi: "Nền gia vị",
+        catRu: "База",
+        vi: "Muối ăn",
+        ru: "Соль поваренная",
+        noteVi: "Trộn đều cùng đường và các gia vị khô",
+        noteRu: "Смешать с сахаром и сухими специями"
+      },
+      {
+        id: "sugar",
+        perKg: 2,
+        unit: "g",
+        step: 0.5,
+        dec: 1,
+        catVi: "Nền gia vị",
+        catRu: "База",
+        vi: "Đường cát",
+        ru: "Сахар",
+        noteVi: "Trộn đều cùng muối",
+        noteRu: "Смешать с солью"
+      },
+      {
+        id: "paprika",
+        perKg: 3.5,
+        unit: "g",
+        step: 0.5,
+        dec: 1,
+        catVi: "Gia vị khô",
+        catRu: "Специи",
+        vi: "Ớt ngọt paprika bột",
+        ru: "Паприка молотая",
+        noteVi: "Tạo màu đỏ đẹp cho lớp vỏ nướng",
+        noteRu: "Дает красивый цвет корочке при запекании"
+      },
+      {
+        id: "garlic",
+        perKg: 2.5,
+        unit: "g",
+        step: 0.5,
+        dec: 1,
+        catVi: "Gia vị khô",
+        catRu: "Специи",
+        vi: "Bột tỏi khô",
+        ru: "Чеснок сушеный",
+        noteVi: "Trộn đều vào hỗn hợp xát",
+        noteRu: "Добавить в сухую смесь для натирания"
+      },
+      {
+        id: "coriander",
+        perKg: 2.0,
+        unit: "g",
+        step: 0.5,
+        dec: 1,
+        catVi: "Gia vị khô",
+        catRu: "Специи",
+        vi: "Hạt ngò xay",
+        ru: "Кориандр молотый",
+        noteVi: "Trộn đều vào hỗn hợp xát",
+        noteRu: "Добавить в сухую смесь для натирания"
+      },
+      {
+        id: "blackpepper",
+        perKg: 1.5,
+        unit: "g",
+        step: 0.5,
+        dec: 1,
+        catVi: "Gia vị khô",
+        catRu: "Специи",
+        vi: "Tiêu đen xay",
+        ru: "Перец черный молотый",
+        noteVi: "Trộn đều vào hỗn hợp xát",
+        noteRu: "Добавить в сухую смесь для натирания"
+      },
+      {
+        id: "chili",
+        perKg: 1.0,
+        unit: "g",
+        step: 0.5,
+        dec: 1,
+        catVi: "Gia vị khô",
+        catRu: "Специи",
+        vi: "Ớt cay đỏ xay",
+        ru: "Перец красный острый",
+        noteVi: "Tăng giảm tùy khẩu vị cay",
+        noteRu: "Регулировать по вкусу"
+      },
+      {
+        id: "bayleaf",
+        perKg: 1.0,
+        unit: "g",
+        step: 0.5,
+        dec: 1,
+        catVi: "Gia vị khô",
+        catRu: "Специи",
+        vi: "Lá nguyệt quế",
+        ru: "Лавровый лист",
+        noteVi: "Khoảng 2 lá cho mỗi 1.0 kg thịt",
+        noteRu: "Примерно 2 листа на 1.0 кг мяса"
+      },
+      {
+        id: "oil",
+        perKg: 15,
+        unit: "ml",
+        step: 1,
+        dec: 0,
+        catVi: "Hoàn thiện",
+        catRu: "Финиш",
+        vi: "Dầu ăn",
+        ru: "Растительное масло",
+        noteVi: "Quết đều mặt thịt trước khi nướng 220°C",
+        noteRu: "Смазать поверхность мяса перед запеканием при 220°C"
+      }
+    ];
+
+    var customAmounts = [];
+    for (var i = 0; i < INGREDIENTS.length; i++) {
+      customAmounts.push(INGREDIENTS[i].perKg * currentKg);
+    }
+
+    var STEPS = {
+      vi: [
+        {
+          title: "1. Sơ chế và hút chân không",
+          badges: ["❄️ Không nhiệt", "⏱️ 10 phút"],
+          desc: "Trộn đều muối, đường, paprika, bột tỏi, hạt ngò, tiêu đen và ớt cay. Xát kỹ lên toàn bộ bề mặt tảng thịt. Cho lá nguyệt quế cùng tảng thịt vào túi, rồi hút chân không. Để nghỉ 2-3 giờ ở nhiệt độ phòng hoặc để ngăn mát qua đêm.",
+          cue: "Gia vị bám đều quanh tảng thịt, túi hút sát không còn túi khí.",
+          warn: ""
+        },
+        {
+          title: "2. Nấu Sous-vide",
+          badges: ["🕯️ Lửa âm ỉ", "🌡️ 72°C", "⏱️ 6 giờ"],
+          desc: "Đun nước Sous-vide nóng lên 60-72°C rồi mới thả túi thịt vào. Cài cố định 72°C trong 6 giờ.",
+          cue: "Thịt chín đều, mềm mô liên kết, trong túi có tiết nước thịt.",
+          warn: "Với tảng thịt dày không đều từ 10-13 cm, giữ đủ 6 giờ để phần dày nhất chín mềm."
+        },
+        {
+          title: "3. Ngâm đá và ổn định lạnh",
+          badges: ["❄️ Không nhiệt", "🌡️ 0-4°C", "⏱️ 30 phút ngâm đá + 24 giờ tủ lạnh"],
+          desc: "Vớt nguyên túi kín kèm toàn bộ nước thịt bên trong ngâm nước đá lạnh trong 30 phút, sau đó đưa nguyên túi vào ngăn mát tủ lạnh (2-4°C) trong 24 giờ.",
+          cue: "Khối thịt săn lại, mỡ và dịch thịt bên trong đông nhẹ.",
+          warn: "Không mở túi lúc thịt còn nóng để thịt giữ được độ ẩm khi hạ nhiệt."
+        },
+        {
+          title: "4. Nướng hoàn thiện trước khi ăn",
+          badges: ["🔥🔥🔥 Lửa lớn", "🌡️ 220°C", "⏱️ 15-20 phút"],
+          desc: "Tháo túi, bỏ lá nguyệt quế, thấm khô bề mặt thịt. Quết dầu ăn đều khắp mặt ngoài. Làm nóng trước lò nướng lên 220°C rồi mới cho thịt vào nướng 15-20 phút cho đến khi bề mặt chín vàng chuyển sang màu nâu tối.",
+          cue: "Lớp vỏ nâu tối, bóng nhẹ, dậy mùi thơm của dầu nướng và paprika.",
+          warn: "Quan sát từ phút thứ 15 để tránh phần gia vị bên ngoài bị cháy."
+        }
+      ],
+      ru: [
+        {
+          title: "1. Подготовка и вакуумация",
+          badges: ["❄️ Без нагрева", "⏱️ 10 минут"],
+          desc: "Смешать соль, сахар, паприку, сухой чеснок, кориандр, черный и красный перец. Тщательно натереть всю поверхность куска. Положить лавровый лист вместе с мясом в пакет и завакуумировать. Оставить на 2-3 часа при комнатной температуре или убрать в холодильник на ночь.",
+          cue: "Специи равномерно покрывают мясо, пакет плотно прилегает без воздуха.",
+          warn: ""
+        },
+        {
+          title: "2. Приготовление су-вид",
+          badges: ["🕯️ Слабый нагрев", "🌡️ 72°C", "⏱️ 6 часов"],
+          desc: "Нагреть воду су-вид до 60-72°C и затем опустить пакет с мясом. Установить температуру 72°C на 6 часов.",
+          cue: "Мясо равномерно проготовлено, соединительные ткани мягкие, в пакете есть мясной сок.",
+          warn: "Для куска неравномерной толщины 10-13 см выдерживать полные 6 часов."
+        },
+        {
+          title: "3. Охлаждение и стабилизация",
+          badges: ["❄️ Без нагрева", "🌡️ 0-4°C", "⏱️ 30 мин в ледяной воде + 24 ч в холодильнике"],
+          desc: "Не вскрывая пакет с выделившимся соком, погрузить его в ледяную воду на 30 минут, затем переложить в холодильник (2-4°C) на 24 часа.",
+          cue: "Кусок становится плотным, жир и сок внутри слегка желируются.",
+          warn: "Не вскрывать пакет в горячем виде, чтобы сохранить сочность мяса."
+        },
+        {
+          title: "4. Запекание перед подачей",
+          badges: ["🔥🔥🔥 Высокий жар", "🌡️ 220°C", "⏱️ 15-20 минут"],
+          desc: "Снять пакет, удалить лавровый лист, обсушить поверхность мяса. Равномерно смазать растительным маслом со всех сторон. Предварительно разогреть духовку до 220°C и затем запекать мясо 15-20 минут до темно-коричневой золотистой корочки.",
+          cue: "Темно-коричневая глянцевая корочка, аромат запеченного масла и паприки.",
+          warn: "Контролировать цвет с 15-й минуты, чтобы специи не подгорели."
+        }
+      ]
+    };
+
+    var NOTES = {
+      vi: [
+        {
+          title: "Tác dụng của ngâm nước đá 30 phút",
+          text: "Hạ nhiệt nhanh ngay sau khi lấy ra khỏi nồi 72°C giúp ngắt quá trình chín dư, đưa khối thịt dày nhanh chóng qua vùng nhiệt nguy hiểm xuống dưới 4°C và giữ nguyên cấu trúc ẩm của miếng thịt."
+        },
+        {
+          title: "Xử lý trước khi cho vào lò 220°C",
+          text: "Thấm khô bề mặt bằng giấy bếp trước khi quết dầu ăn giúp lớp vỏ nhanh lên màu nâu đẹp và không bị hấp hơi trong lò."
+        }
+      ],
+      ru: [
+        {
+          title: "Зачем охлаждать в ледяной воде 30 минут",
+          text: "Быстрое охлаждение сразу после 72°C останавливает остаточное приготовление, быстро проводит толстый кусок через опасную температурную зону ниже 4°C и помогает сохранить сочность."
+        },
+        {
+          title: "Подготовка перед духовкой 220°C",
+          text: "Обязательно обсушите мясо бумажным полотенцем перед смазыванием маслом, чтобы получить ровную румяную корочку без эффекта тушения."
+        }
+      ]
+    };
+
+    function formatNum(val, dec) {
+      if (dec === 0) return String(Math.round(val));
+      return (Math.round(val * 10) / 10).toFixed(1);
+    }
+
+    function renderPresets() {
+      var list = document.getElementById("presetsList");
+      var html = "";
+      for (var i = 0; i < PRESETS.length; i++) {
+        var p = PRESETS[i];
+        var cls = (Math.abs(currentKg - p) < 0.01) ? "preset-btn active" : "preset-btn";
+        html += '<button class="' + cls + '" data-kg="' + p + '" onclick="setKg(parseFloat(this.getAttribute(&quot;data-kg&quot;)))">' + p.toFixed(1) + ' kg</button>';
+      }
+      list.innerHTML = html;
+    }
+
+    function renderIngredients() {
+      var body = document.getElementById("ingBody");
+      var html = "";
+      for (var i = 0; i < INGREDIENTS.length; i++) {
+        var item = INGREDIENTS[i];
+        var name = currentLang === "vi" ? item.vi : item.ru;
+        var cat = currentLang === "vi" ? item.catVi : item.catRu;
+        var note = currentLang === "vi" ? item.noteVi : item.noteRu;
+        var valStr = formatNum(customAmounts[i], item.dec);
+        html += '<div class="ing-row">';
+        html += '<div><div class="ing-name">' + name + '</div><span class="ing-cat">' + cat + '</span></div>';
+        html += '<div class="scrub-wrap"><div class="scrub-box" data-idx="' + i + '" onmousedown="startScrub(event, this)" ontouchstart="startScrub(event, this)">' + valStr + '</div><span class="unit-txt">' + item.unit + '</span></div>';
+        html += '<div class="ing-note">' + note + '</div>';
+        html += '</div>';
+      }
+      body.innerHTML = html;
+    }
+
+    function renderSteps() {
+      var grid = document.getElementById("stepsGrid");
+      var t = UI[currentLang];
+      var list = STEPS[currentLang];
+      var html = "";
+      for (var i = 0; i < list.length; i++) {
+        var s = list[i];
+        html += '<div class="step-item">';
+        html += '<div class="step-title">' + s.title + '</div>';
+        html += '<div class="badges">';
+        for (var j = 0; j < s.badges.length; j++) {
+          html += '<span class="badge">' + s.badges[j] + '</span>';
+        }
+        html += '</div>';
+        html += '<div class="step-desc">' + s.desc + '</div>';
+        if (s.cue) {
+          html += '<div class="step-cue">' + t.cueLabel + s.cue + '</div>';
+        }
+        if (s.warn) {
+          html += '<div class="step-warn">' + t.warnLabel + s.warn + '</div>';
+        }
+        html += '</div>';
+      }
+      grid.innerHTML = html;
+    }
+
+    function renderNotes() {
+      var listEl = document.getElementById("notesList");
+      var list = NOTES[currentLang];
+      var html = "";
+      for (var i = 0; i < list.length; i++) {
+        html += '<div class="note-item"><div class="note-title">' + list[i].title + '</div><div>' + list[i].text + '</div></div>';
+      }
+      listEl.innerHTML = html;
+    }
+
+    function renderAll() {
+      var t = UI[currentLang];
+      document.documentElement.lang = currentLang;
+      document.getElementById("pageTitle").textContent = t.title;
+      document.getElementById("masterLabel").textContent = t.masterLabel;
+      document.getElementById("btnPrint").textContent = t.printBtn;
+      document.getElementById("btnReset").textContent = t.resetBtn;
+      document.getElementById("ingTitle").textContent = t.ingTitle;
+      document.getElementById("ingHint").textContent = t.ingHint;
+      document.getElementById("btnCopy").textContent = t.copyBtn;
+      document.getElementById("colName").textContent = t.colName;
+      document.getElementById("colAmt").textContent = t.colAmt;
+      document.getElementById("colNote").textContent = t.colNote;
+      document.getElementById("stepsTitle").textContent = t.stepsTitle;
+      document.getElementById("notesTitle").textContent = t.notesTitle;
+      document.getElementById("modalTitle").textContent = t.modalTitle;
+      document.getElementById("modalText").textContent = t.modalText;
+      document.getElementById("modalClose").textContent = t.modalClose;
+      document.getElementById("modalGo").textContent = t.modalGo;
+      document.getElementById("kgDisplay").textContent = currentKg.toFixed(1);
+      document.getElementById("kgSlider").value = currentKg;
+      document.getElementById("btnVi").className = currentLang === "vi" ? "lang-btn active" : "lang-btn";
+      document.getElementById("btnRu").className = currentLang === "ru" ? "lang-btn active" : "lang-btn";
+      renderPresets();
+      renderIngredients();
+      renderSteps();
+      renderNotes();
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      renderAll();
+    }
+
+    function applyKgScale(newKg) {
+      currentKg = Math.max(0.5, Math.min(15.0, newKg));
+      for (var i = 0; i < INGREDIENTS.length; i++) {
+        customAmounts[i] = INGREDIENTS[i].perKg * currentKg;
+      }
+      renderAll();
+    }
+
+    function onSliderChange(val) {
+      applyKgScale(parseFloat(val));
+    }
+
+    function setKg(val) {
+      applyKgScale(val);
+    }
+
+    function resetRatio() {
+      applyKgScale(currentKg);
+      showToast(UI[currentLang].resetMsg);
+    }
+
+    var scrubState = null;
+
+    function startScrub(e, el) {
+      var idx = parseInt(el.getAttribute("data-idx"), 10);
+      var clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      scrubState = {
+        idx: idx,
+        startY: clientY,
+        startVal: customAmounts[idx],
+        el: el
+      };
+      el.classList.add("active");
+      window.addEventListener("mousemove", moveScrub);
+      window.addEventListener("mouseup", endScrub);
+      window.addEventListener("touchmove", moveScrub, { passive: false });
+      window.addEventListener("touchend", endScrub);
+    }
+
+    function moveScrub(e) {
+      if (!scrubState) return;
+      if (e.cancelable) e.preventDefault();
+      var clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      var dy = scrubState.startY - clientY;
+      var item = INGREDIENTS[scrubState.idx];
+      var steps = Math.round(dy / 8);
+      var nextVal = Math.max(0, scrubState.startVal + steps * item.step);
+      customAmounts[scrubState.idx] = nextVal;
+      scrubState.el.textContent = formatNum(nextVal, item.dec);
+      if (scrubState.idx === 0) {
+        currentKg = Math.max(0.5, Math.min(15.0, nextVal / 1000));
+        document.getElementById("kgDisplay").textContent = currentKg.toFixed(1);
+        document.getElementById("kgSlider").value = currentKg;
+      }
+    }
+
+    function endScrub() {
+      if (!scrubState) return;
+      scrubState.el.classList.remove("active");
+      scrubState = null;
+      window.removeEventListener("mousemove", moveScrub);
+      window.removeEventListener("mouseup", endScrub);
+      window.removeEventListener("touchmove", moveScrub);
+      window.removeEventListener("touchend", endScrub);
+    }
+
+    function showToast(msg) {
+      var toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(function () {
+        toast.classList.remove("show");
+      }, 2000);
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {}
+      document.body.removeChild(ta);
+      showToast(UI[currentLang].copiedMsg);
+    }
+
+    function copyIngredients() {
+      var t = UI[currentLang];
+      var lines = [];
+      lines.push(t.title + " (" + currentKg.toFixed(1) + " kg)");
+      lines.push("------------------------");
+      for (var i = 0; i < INGREDIENTS.length; i++) {
+        var item = INGREDIENTS[i];
+        var name = currentLang === "vi" ? item.vi : item.ru;
+        lines.push("- " + name + ": " + formatNum(customAmounts[i], item.dec) + " " + item.unit);
+      }
+      var text = lines.join(nl);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast(t.copiedMsg);
+        }, function () {
+          fallbackCopy(text);
+        });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function openPrint() {
+      document.getElementById("printModal").classList.add("open");
+    }
+
+    function closePrintModal() {
+      document.getElementById("printModal").classList.remove("open");
+    }
+
+    function triggerSystemPrint() {
+      closePrintModal();
+      setTimeout(function () {
+        window.print();
+      }, 100);
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
