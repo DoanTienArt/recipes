@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moussaka / Мусака</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      line-height: 1.5;
+      padding: 16px 12px 48px;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+    .header {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-switch {
+      display: flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: #ffffff;
+      color: #2563eb;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    .print-btn {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sheet-tabs-wrap {
+      display: flex;
+      gap: 4px;
+      margin-bottom: -16px;
+      padding-left: 0;
+      flex-wrap: wrap;
+      z-index: 2;
+    }
+    .sheet-tab {
+      background: #e2e8f0;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sheet-tab.active {
+      background: #0f172a;
+      color: #fbbf24;
+      border-color: #0f172a;
+    }
+    .slider-panel {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 24px;
+      border-radius: 0 16px 16px 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+    }
+    .slider-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .slider-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+    .slider-value {
+      font-family: monospace;
+      font-size: 40px;
+      font-weight: 900;
+      color: #fbbf24;
+      line-height: 1;
+    }
+    .slider-unit {
+      font-family: monospace;
+      font-size: 18px;
+      color: #e2e8f0;
+      margin-left: 4px;
+    }
+    .reset-btn {
+      background: transparent;
+      border: none;
+      color: #93c5fd;
+      text-decoration: underline;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    input[type="range"].master-slider {
+      width: 100%;
+      height: 10px;
+      accent-color: #f59e0b;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+    .presets-bar {
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .preset-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: monospace;
+      transition: all 0.15s ease;
+    }
+    .preset-btn.active {
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 800;
+    }
+    .table-header {
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .table-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .table-hint {
+      font-size: 14px;
+      font-weight: 400;
+      font-style: italic;
+      color: #475569;
+    }
+    .copy-btn {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ing-head {
+      display: grid;
+      grid-template-columns: 2.2fr 1.2fr 2.4fr;
+      background: #f1f5f9;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .ing-row {
+      display: grid;
+      grid-template-columns: 2.2fr 1.2fr 2.4fr;
+      padding: 12px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      align-items: center;
+      gap: 12px;
+    }
+    .ing-row:last-child {
+      border-bottom: none;
+    }
+    .ing-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .ing-group {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 11px;
+      background: #f1f5f9;
+      color: #64748b;
+      border-radius: 5px;
+      padding: 1px 7px;
+      font-weight: 600;
+    }
+    .scrub-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .scrub-box {
+      min-width: 76px;
+      text-align: center;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 8px;
+      color: #2563eb;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: monospace;
+      padding: 6px 8px;
+      cursor: ns-resize;
+      user-select: none;
+      touch-action: none;
+      transition: transform 0.1s ease, background 0.1s ease;
+    }
+    .scrub-box.active {
+      background: #2563eb;
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+    .scrub-unit {
+      font-family: monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .ing-prep {
+      font-size: 13px;
+      color: #334155;
+    }
+    .section-card {
+      padding: 20px;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .step-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .step-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #2563eb;
+      text-transform: uppercase;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 8px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+    }
+    .step-body {
+      font-size: 13px;
+      color: #1e293b;
+    }
+    .step-cue {
+      font-size: 12px;
+      color: #0f766e;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .step-warn {
+      font-size: 12px;
+      color: #b45309;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .note-item {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .note-head {
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400e;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+    .modal-box h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .modal-box p {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 16px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      z-index: 60;
+    }
+    @media (max-width: 720px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .ing-head {
+        display: none;
+      }
+      .ing-row {
+        grid-template-columns: 1.6fr 1.1fr;
+        padding: 12px 14px;
+        gap: 8px;
+      }
+      .ing-prep {
+        grid-column: 1 / -1;
+        font-size: 12px;
+        color: #64748b;
+      }
+      .header {
+        padding: 16px;
+      }
+      .slider-panel {
+        padding: 18px;
+      }
+      .slider-value {
+        font-size: 34px;
+      }
+    }
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .sheet-tabs-wrap,
+      .slider-panel,
+      .lang-switch,
+      .print-btn,
+      .copy-btn,
+      .table-hint,
+      .modal-overlay,
+      .toast {
+        display: none !important;
+      }
+      .card {
+        border: 1px solid #cbd5e1;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card header">
+      <h1 id="appTitle">Moussaka</h1>
+      <div class="header-actions">
+        <div class="lang-switch">
+          <button class="lang-btn active" id="btnVi" data-lang="vi" onclick="setLang(this.getAttribute(&quot;data-lang&quot;))">VI</button>
+          <button class="lang-btn" id="btnRu" data-lang="ru" onclick="setLang(this.getAttribute(&quot;data-lang&quot;))">RU</button>
+        </div>
+        <button class="print-btn" id="btnPrint" onclick="openPrintModal()">🖨️ In phiếu</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sheet-tabs-wrap" id="sheetTabs"></div>
+      <div class="slider-panel">
+        <div class="slider-top">
+          <div>
+            <div class="slider-label" id="masterLabel">Thịt bò bằm (mốc gốc)</div>
+            <div>
+              <span class="slider-value" id="masterVal">1.0</span><span class="slider-unit">kg</span>
+            </div>
+          </div>
+          <button class="reset-btn" id="btnReset" onclick="resetCurrentSheet()">Đặt lại tỷ lệ gốc</button>
+        </div>
+        <input type="range" class="master-slider" id="masterSlider" min="0.5" max="5.0" step="0.1" value="1.0" oninput="onSliderChange(this.value)">
+        <div class="presets-bar" id="presetsBar"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-header">
+        <div>
+          <span class="table-title" id="tableTitle">Bảng định lượng nguyên liệu</span>
+          <span class="table-hint" id="tableHint">(Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)</span>
+        </div>
+        <button class="copy-btn" id="btnCopy" onclick="copyIngredients()">📋 Danh sách nguyên liệu</button>
+      </div>
+      <div class="ing-head" id="ingHead"></div>
+      <div id="ingBody"></div>
+    </div>
+
+    <div class="card section-card">
+      <div class="section-title" id="stepsTitle">Quy trình 4 giai đoạn</div>
+      <div class="steps-grid" id="stepsGrid"></div>
+    </div>
+
+    <div class="card section-card">
+      <div class="section-title" id="notesTitle">Ghi chú và lưu ý quan trọng</div>
+      <div class="notes-list" id="notesList"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="printModal">
+    <div class="modal-box">
+      <h3 id="modalTitle">In phiếu công thức</h3>
+      <p id="modalDesc">Bấm nút bên dưới để mở hộp thoại in hoặc lưu dưới dạng PDF trên máy tính và điện thoại.</p>
+      <div class="modal-actions">
+        <button class="lang-btn" id="modalClose" onclick="closePrintModal()">Đóng</button>
+        <button class="print-btn" id="modalConfirm" onclick="confirmPrint()">🖨️ In ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    var nl = String.fromCharCode(10);
+    var currentLang = "vi";
+    var currentSheet = 0;
+    var masterKg = 1.0;
+    var PRESETS = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0];
+
+    var RECIPES = [
+      {
+        id: "akis",
+        tabVi: "Truyền thống áp chảo",
+        tabRu: "Классическая (обжарка)",
+        masterLabelVi: "Thịt bò bằm (mốc gốc)",
+        masterLabelRu: "Говяжий фарш (база)",
+        ingredients: [
+          { groupVi: "Rau củ", groupRu: "Овощи", nameVi: "Khoai tây đã luộc sơ", nameRu: "Картофель отварной", perKg: 900, unit: "g", dec: 0, step: 50, prepVi: "Cắt lát dày 1 cm, áp chảo vàng 2 mặt", prepRu: "Нарезать ломтями 1 см, обжарить с двух сторон" },
+          { groupVi: "Rau củ", groupRu: "Овощи", nameVi: "Cà tím", nameRu: "Баклажаны", perKg: 1000, unit: "g", dec: 0, step: 50, prepVi: "Cắt lát, áp chảo xém cạnh", prepRu: "Нарезать кружками, слегка обжарить" },
+          { groupVi: "Rau củ", groupRu: "Овощи", nameVi: "Bí ngòi cỡ vừa", nameRu: "Кабачки цуккини", perKg: 800, unit: "g", dec: 0, step: 50, prepVi: "Cắt lát, áp chảo xém vàng nhẹ", prepRu: "Нарезать кружками, слегка обжарить" },
+          { groupVi: "Rau củ", groupRu: "Овощи", nameVi: "Hành tây cắt lát", nameRu: "Лук репчатый (к овощам)", perKg: 300, unit: "g", dec: 0, step: 20, prepVi: "Thái lát mỏng, xào caramel", prepRu: "Тонко нарезать, карамелизировать" },
+          { groupVi: "Rau củ", groupRu: "Овощи", nameVi: "Dầu ô liu áp chảo rau củ", nameRu: "Оливковое масло для овощей", perKg: 160, unit: "ml", dec: 0, step: 10, prepVi: "Chia đều cho các lượt áp chảo", prepRu: "Распределить на этапы обжарки" },
+          { groupVi: "Rau củ", groupRu: "Овощи", nameVi: "Cỏ xạ hương khô", nameRu: "Тимьян сушеный", perKg: 6, unit: "g", dec: 0, step: 1, prepVi: "Rắc đều mỗi tầng rau củ", prepRu: "Посыпать каждый слой овощей" },
+          { groupVi: "Rau củ", groupRu: "Овощи", nameVi: "Muối nêm rau củ", nameRu: "Соль для овощей", perKg: 12, unit: "g", dec: 0, step: 1, prepVi: "Nêm nhẹ từng tầng rau củ", prepRu: "Посолить каждый слой овощей" },
+          { groupVi: "Rau củ", groupRu: "Овощи", nameVi: "Tiêu đen xay rau củ", nameRu: "Перец черный для овощей", perKg: 4, unit: "g", dec: 0, step: 1, prepVi: "Rắc đều mỗi tầng rau củ", prepRu: "Поперчить каждый слой овощей" },
+          { groupVi: "Thịt bằm", groupRu: "Мясной соус", nameVi: "Thịt bò bằm", nameRu: "Говяжий фарш", perKg: 1000, unit: "g", dec: 0, step: 50, prepVi: "Nguyên liệu gốc để xào sốt", prepRu: "Основной ингредиент для соуса" },
+          { groupVi: "Thịt bằm", groupRu: "Мясной соус", nameVi: "Hành tây băm thô", nameRu: "Лук репчатый (в фарш)", perKg: 300, unit: "g", dec: 0, step: 20, prepVi: "Cắt thô, xào lửa lớn trên chảo cũ", prepRu: "Крупно нарезать, обжарить на сильном огне" },
+          { groupVi: "Thịt bằm", groupRu: "Мясной соус", nameVi: "Dầu ô liu xào thịt", nameRu: "Оливковое масло для фарша", perKg: 60, unit: "ml", dec: 0, step: 10, prepVi: "Dùng xào hành tỏi và gia vị", prepRu: "Для обжарки лука, чеснока и специй" },
+          { groupVi: "Thịt bằm", groupRu: "Мясной соус", nameVi: "Tỏi băm nhỏ", nameRu: "Чеснок", perKg: 10, unit: "g", dec: 0, step: 2, prepVi: "Băm nhỏ, cho vào sau hành", prepRu: "Мелко порубить, добавить к луку" },
+          { groupVi: "Thịt bằm", groupRu: "Мясной соус", nameVi: "Đường cát", nameRu: "Сахар", perKg: 10, unit: "g", dec: 0, step: 2, prepVi: "Cân bằng vị chua cà chua", prepRu: "Для баланса кислотности томатов" },
+          { groupVi: "Thịt bằm", groupRu: "Мясной соус", nameVi: "Nhục đậu khấu xay (thịt)", nameRu: "Мускатный орех (в фарш)", perKg: 3, unit: "g", dec: 1, step: 0.5, prepVi: "Xào thơm cùng cà chua cô đặc", prepRu: "Обжарить вместе с томатной пастой" },
+          { groupVi: "Thịt bằm", groupRu: "Мясной соус", nameVi: "Quế bột", nameRu: "Корица молотая", perKg: 5, unit: "g", dec: 1, step: 0.5, prepVi: "Tạo hương truyền thống Hy Lạp", prepRu: "Придает традиционный греческий аромат" },
+          { groupVi: "Thịt bằm", groupRu: "Мясной соус", nameVi: "Cà chua cô đặc", nameRu: "Томатная паста", perKg: 40, unit: "g", dec: 0, step: 5, prepVi: "Xào cạo đáy chảo khử vị đắng", prepRu: "Обжарить, соскребая со дна от горечи" },
+          { groupVi: "Thịt bằm", groupRu: "Мясной соус", nameVi: "Cà chua đóng hộp thái hạt lựu", nameRu: "Томаты конкассе", perKg: 800, unit: "g", dec: 0, step: 50, prepVi: "Đổ vào om 10-15 phút cho sánh", prepRu: "Тушить 10-15 минут до загустения" },
+          { groupVi: "Béchamel", groupRu: "Бешамель", nameVi: "Bơ lạt", nameRu: "Сливочное масло", perKg: 200, unit: "g", dec: 0, step: 10, prepVi: "Đun chảy ở lửa nhỏ", prepRu: "Растопить на медленном огне" },
+          { groupVi: "Béchamel", groupRu: "Бешамель", nameVi: "Bột mì đa dụng", nameRu: "Пшеничная мука", perKg: 200, unit: "g", dec: 0, step: 10, prepVi: "Khuấy đều với bơ bằng phới lồng", prepRu: "Размешать венчиком с маслом" },
+          { groupVi: "Béchamel", groupRu: "Бешамель", nameVi: "Sữa tươi nguyên kem", nameRu: "Молоко цельное", perKg: 1500, unit: "ml", dec: 0, step: 50, prepVi: "Rót từng đợt nhỏ, khuấy liên tục", prepRu: "Вливать небольшими порциями, мешая" },
+          { groupVi: "Béchamel", groupRu: "Бешамель", nameVi: "Nhục đậu khấu xay (sốt)", nameRu: "Мускатный орех (в соус)", perKg: 2, unit: "g", dec: 1, step: 0.5, prepVi: "Cho vào khi đã nhấc nồi khỏi bếp", prepRu: "Добавить после снятия с огня" },
+          { groupVi: "Béchamel", groupRu: "Бешамель", nameVi: "Phô mai Parmesan bào (trộn sốt)", nameRu: "Пармезан тертый (в соус)", perKg: 200, unit: "g", dec: 0, step: 10, prepVi: "Trộn đều vào sốt béchamel nóng", prepRu: "Вмешать в горячий соус бешамель" },
+          { groupVi: "Béchamel", groupRu: "Бешамель", nameVi: "Lòng đỏ trứng gà", nameRu: "Яичные желтки", perKg: 110, unit: "g", dec: 0, step: 15, prepVi: "Tương đương 6 lòng đỏ cho 1 kg thịt", prepRu: "Около 6 желтков на 1 кг фарша" },
+          { groupVi: "Hoàn thiện", groupRu: "Сборка", nameVi: "Phô mai Parmesan bào (rắc mặt)", nameRu: "Пармезан тертый (сверху)", perKg: 100, unit: "g", dec: 0, step: 10, prepVi: "Rắc đều phủ mặt trước khi nướng", prepRu: "Посыпать сверху перед запеканием" }
+        ],
+        stepsVi: [
+          {
+            title: "Giai đoạn 1: Áp chảo và xếp tầng rau củ",
+            heat: "🔥🔥🔥 Lửa lớn",
+            time: "⏱️ 15 phút",
+            lid: "🍲 Mở vung",
+            body: "Áp chảo khoai tây đã luộc sơ (dày 1 cm) với dầu ô liu cho vàng 2 mặt rồi xếp xuống đáy khay nướng. Dùng chính chảo đó lần lượt xào hành tây thái lát cho caramel hóa, áp chảo bí ngòi rồi đến cà tím. Xếp chồng theo thứ tự khoai tây, hành tây, bí ngòi, cà tím, mỗi tầng đều rắc cỏ xạ hương, muối và tiêu.",
+            cue: "👁️ Dấu hiệu: Các lát rau củ xém vàng nhẹ 2 mặt, mùi thơm cỏ xạ hương dịu.",
+            warn: "⚠️ Lưu ý: Luộc sơ khoai tây trước để khi nướng khoai chín mềm đều cùng các tầng khác."
+          },
+          {
+            title: "Giai đoạn 2: Nấu sốt thịt bằm",
+            heat: "🔥🔥 Lửa vừa",
+            time: "⏱️ 20 phút",
+            lid: "🍲 Mở vung",
+            body: "Dùng lại chảo xào rau củ ở lửa lớn, cho dầu ô liu, hành tây băm thô và tỏi băm vào đảo thơm. Thêm đường, nhục đậu khấu, quế và cà chua cô đặc, dùng thìa gỗ cạo sạch đáy chảo để khử vị đắng. Cho thịt bò bằm vào đảo xém vàng, đổ cà chua đóng hộp vào, hạ lửa nhỏ nấu liu riu 10-15 phút cho sốt sánh đặc rồi nêm muối tiêu.",
+            cue: "👁️ Dấu hiệu: Thịt bò xém cạnh, sốt cà chua cô đặc không còn nước loãng.",
+            warn: "⚠️ Lưu ý: Không để sót nhiều nước lỏng trong sốt thịt vì sẽ làm nhão tầng cà tím."
+          },
+          {
+            title: "Giai đoạn 3: Nấu sốt Béchamel",
+            heat: "🔥 Lửa nhỏ",
+            time: "⏱️ 10 phút",
+            lid: "🍲 Mở vung",
+            body: "Đun chảy bơ trong nồi nhỏ ở lửa nhỏ, cho bột mì vào khuấy đều bằng phới lồng. Rót sữa tươi vào từng đợt nhỏ, khuấy liên tục đến khi sữa thấm hết và mịn hoàn toàn mới rót đợt tiếp theo. Khi sốt bắt đầu sôi nổi bọt bóng mịn thì nhấc khỏi bếp, cho tiêu, nhục đậu khấu, 200 g Parmesan và lòng đỏ trứng vào khuấy đều.",
+            cue: "👁️ Dấu hiệu: Sốt sánh mịn, bóng mượt, không vón cục.",
+            warn: "⚠️ Lưu ý: Bắt buộc phải có lòng đỏ trứng để sốt phồng đẹp và giữ khối khi cắt."
+          },
+          {
+            title: "Giai đoạn 4: Lắp ráp, nướng lò và chờ nguội",
+            heat: "🔥🔥🔥 Lò 200°C",
+            time: "⏱️ 35-40 phút nướng + 1 giờ nguội",
+            lid: "🍲 Không đậy nắp",
+            body: "Làm nóng trước lò nướng ở 200°C (chế độ quạt gió). Trộn 400 g sốt béchamel (với 1 kg thịt) vào chảo thịt bằm để kết dính, trải đều lên tầng rau củ. Phủ toàn bộ phần béchamel còn lại lên mặt, rắc 100 g Parmesan bào. Nướng 35-40 phút đến khi mặt bánh vàng nâu, lấy ra chờ nguội 1 giờ mới cắt miếng.",
+            cue: "👁️ Dấu hiệu: Mặt bánh phồng vàng nâu, mùi phô mai nướng thơm nức.",
+            warn: "⚠️ Lưu ý: Không cắt khi còn quá nóng vì lớp béchamel sẽ bị chảy xệ."
+          }
+        ],
+        stepsRu: [
+          {
+            title: "Этап 1: Обжарка и укладка овощей",
+            heat: "🔥🔥🔥 Сильный огонь",
+            time: "⏱️ 15 мин",
+            lid: "🍲 Без крышки",
+            body: "Обжарить отварной картофель (ломти 1 см) в оливковом масле до румяности и выложить на дно формы. На той же сковороде по очереди карамелизировать лук, слегка обжарить цуккини и баклажаны. Выложить слоями: картофель, лук, цуккини, баклажаны, приправляя каждый слой тимьяном, солью и перцем.",
+            cue: "👁️ Признак: Овощи слегка подрумянены с двух сторон.",
+            warn: "⚠️ Совет: Картофель предварительно отварить для равномерной мягкости."
+          },
+          {
+            title: "Этап 2: Приготовление мясного соуса",
+            heat: "🔥🔥 Средний огонь",
+            time: "⏱️ 20 мин",
+            lid: "🍲 Без крышки",
+            body: "На той же сковороде обжарить крупно нарезанный лук и чеснок. Добавить сахар, мускатный орех, корицу и томатную пасту, соскребая дно деревянной ложкой. Добавить фарш и обжарить до карамелизации. Влить томаты конкассе, убавить огонь и уваривать 10-15 минут, в конце посолить и поперчить.",
+            cue: "👁️ Признак: Соус густой, без лишней жидкости.",
+            warn: "⚠️ Совет: Лишняя влага в фарше размочит овощные слои."
+          },
+          {
+            title: "Этап 3: Приготовление соуса Бешамель",
+            heat: "🔥 Слабый огонь",
+            time: "⏱️ 10 мин",
+            lid: "🍲 Без крышки",
+            body: "Растопить сливочное масло на слабом огне, всыпать муку и размешать венчиком. Вливать молоко небольшими порциями, постоянно мешая до полного исчезновения комочков. Когда соус начнет пузыриться, снять с огня, добавить перец, мускатный орех, пармезан и желтки, тщательно перемешать.",
+            cue: "👁️ Признак: Гладкий кремовый соус без комков.",
+            warn: "⚠️ Совет: Желтки обязательны для пышности и удержания формы."
+          },
+          {
+            title: "Этап 4: Сборка, запекание и охлаждение",
+            heat: "🔥🔥🔥 Духовка 200°C",
+            time: "⏱️ 35-40 мин + 1 ч отдых",
+            lid: "🍲 Без крышки",
+            body: "Разогреть духовку до 200°C (конвекция). Вмешать 400 г соуса бешамель (на 1 кг фарша) прямо в мясной соус для связки и выложить на овощи. Сверху распределить оставшийся бешамель и посыпать пармезаном. Запекать 35-40 минут до золотистой корочки, затем полностью остудить 1 час перед нарезкой.",
+            cue: "👁️ Признак: Золотистая румяная корочка и плотные слои при нарезке.",
+            warn: "⚠️ Совет: Не резать горячим, иначе соус потечет."
+          }
+        ],
+        notesVi: [
+          { title: "Bắt buộc dùng lòng đỏ trứng", text: "Trong phản hồi người đọc, đầu bếp Akis khẳng định không nên bỏ lòng đỏ trứng trong sốt béchamel vì lòng đỏ giúp định hình mặt bánh." },
+          { title: "Không nên cấp đông sau khi nướng", text: "Akis khuyên không nên làm dư rồi cấp đông Moussaka đã nướng chín vì kết cấu và độ béo sau rã đông sẽ bị giảm." }
+        ],
+        notesRu: [
+          { title: "Желтки обязательны", text: "По словам шефа Акиса, желтки в соусе бешамель нельзя исключать, они держат форму и дают нежную структуру." },
+          { title: "Не замораживать готовым", text: "Шеф не рекомендует замораживать уже запеченную мусаку, после разморозки вкус и текстура ухудшаются." }
+        ]
+      },
+      {
+        id: "golfo",
+        tabVi: "Ít dầu, nướng lò",
+        tabRu: "Меньше масла (запекание)",
+        masterLabelVi: "Thịt bò bằm (mốc gốc)",
+        masterLabelRu: "Говяжий фарш (база)",
+        ingredients: [
+          { groupVi: "Rau củ", groupRu: "Овощи", nameVi: "Khoai tây lớn", nameRu: "Картофель крупный", perKg: 530, unit: "g", dec: 0, step: 25, prepVi: "Cắt lát đều độ dày, lót giấy nến nướng lò", prepRu: "Нарезать ровными ломтями, запечь на пергаменте" },
+          { groupVi: "Rau củ", groupRu: "Овощи", nameVi: "Cà tím dài lớn", nameRu: "Баклажаны крупные", perKg: 1000, unit: "g", dec: 0, step: 50, prepVi: "Gọt bớt vỏ, cắt lát vừa phải không quá dày", prepRu: "Частично очистить кожуру, нарезать не толсто" },
+          { groupVi: "Thịt bằm", groupRu: "Мясной соус", nameVi: "Thịt bò bằm đã nấu không dầu", nameRu: "Говяжий фарш (готовый без масла)", perKg: 1000, unit: "g", dec: 0, step: 50, prepVi: "Nấu sẵn với hành, sốt cà chua và gia vị", prepRu: "Приготовлен с луком, томатным соусом и специями" },
+          { groupVi: "Béchamel", groupRu: "Бешамель", nameVi: "Sữa tươi lạnh", nameRu: "Молоко холодное", perKg: 1067, unit: "ml", dec: 0, step: 50, prepVi: "Bắt buộc dùng sữa lạnh để không vón cục", prepRu: "Обязательно холодное, чтобы не было комков" },
+          { groupVi: "Béchamel", groupRu: "Бешамель", nameVi: "Trứng gà nguyên quả", nameRu: "Яйцо куриное", perKg: 75, unit: "g", dec: 0, step: 15, prepVi: "Khoảng 1.3 quả cho 1 kg thịt (1 quả cho 750 g)", prepRu: "Около 1.3 шт на 1 кг фарша" },
+          { groupVi: "Béchamel", groupRu: "Бешамель", nameVi: "Bột semolina mịn", nameRu: "Манная крупа мелкая", perKg: 60, unit: "g", dec: 0, step: 5, prepVi: "Tương đương 4 thìa canh cho 1 kg thịt", prepRu: "Около 4 ст. л. на 1 кг фарша" },
+          { groupVi: "Béchamel", groupRu: "Бешамель", nameVi: "Bột bắp", nameRu: "Кукурузный крахмал", perKg: 40, unit: "g", dec: 0, step: 5, prepVi: "Tương đương 4 thìa canh cho 1 kg thịt", prepRu: "Около 4 ст. л. на 1 кг фарша" },
+          { groupVi: "Béchamel", groupRu: "Бешамель", nameVi: "Muối tinh", nameRu: "Соль", perKg: 4, unit: "g", dec: 0, step: 1, prepVi: "Hòa tan cùng sữa lạnh và trứng", prepRu: "Растворить в холодном молоке с яйцом" },
+          { groupVi: "Béchamel", groupRu: "Бешамель", nameVi: "Dầu ô liu nguyên chất", nameRu: "Оливковое масло", perKg: 40, unit: "ml", dec: 0, step: 5, prepVi: "Lượng dầu duy nhất, cho vào lúc cuối khi tắt bếp", prepRu: "Единственное масло в рецепте, добавить в конце" },
+          { groupVi: "Hoàn thiện", groupRu: "Сборка", nameVi: "Phô mai Kefalotyri hoặc Graviera bào", nameRu: "Сыр Кефалотири или Гравьера", perKg: 120, unit: "g", dec: 0, step: 10, prepVi: "Trộn một phần vào sốt, phần còn lại rắc mặt", prepRu: "Часть в соус, остальное сверху перед запеканием" }
+        ],
+        stepsVi: [
+          {
+            title: "Giai đoạn 1: Nướng rau củ không dầu",
+            heat: "🔥🔥 Lò nóng",
+            time: "⏱️ 20-25 phút",
+            lid: "🍲 Không đậy nắp",
+            body: "Cắt khoai tây và cà tím thành lát đều nhau (gọt bớt vỏ cà tím cho mềm dễ ăn). Trải lên khay lót giấy nến hoặc thảm silicon, không chiên dầu. Nướng riêng hoặc lấy cà tím ra trước nếu chín mềm hơn khoai tây.",
+            cue: "👁️ Dấu hiệu: Cà tím mềm mượt như chiên, khoai tây chín tới không cháy.",
+            warn: "⚠️ Lưu ý: Cắt độ dày đều tay để các lát chín đồng loạt."
+          },
+          {
+            title: "Giai đoạn 2: Nấu sốt thịt không dầu",
+            heat: "🔥🔥 Lửa vừa",
+            time: "⏱️ 15 phút",
+            lid: "🍲 Mở vung",
+            body: "Xào nấu thịt bò bằm không dùng dầu ăn, chỉ kết hợp hành tây, sốt cà chua và gia vị cho đến khi thịt chín mềm và cạn bớt nước. Có thể tận dụng thịt bằm sốt cà chua đã nấu từ hôm trước.",
+            cue: "👁️ Dấu hiệu: Thịt bằm thấm gia vị, ráo nước vừa phải.",
+            warn: "⚠️ Lưu ý: Tránh để sốt quá lỏng làm chảy nước khi nướng khay."
+          },
+          {
+            title: "Giai đoạn 3: Nấu béchamel lạnh 5 phút",
+            heat: "🔥🔥 Lửa vừa",
+            time: "⏱️ 5 phút",
+            lid: "🍲 Mở vung",
+            body: "Cho toàn bộ sữa lạnh, trứng, muối, bột semolina và bột bắp vào nồi khuấy tan trước khi bật bếp. Đặt lên bếp đun và khuấy liên tục khoảng 5 phút đến khi sánh vừa. Tắt bếp, cho dầu ô liu và một ít phô mai bào vào khuấy đều.",
+            cue: "👁️ Dấu hiệu: Kem mịn mượt, không đặc cứng quá mức.",
+            warn: "⚠️ Lưu ý: Tuyệt đối không hòa bột bắp và semolina vào sữa nóng."
+          },
+          {
+            title: "Giai đoạn 4: Xếp tầng và nướng lò",
+            heat: "🔥🔥 Lò 190°C",
+            time: "⏱️ 45 phút",
+            lid: "🍲 Không đậy nắp",
+            body: "Xếp một lớp khoai tây nằm ngang dưới đáy khay, tiếp theo một lớp cà tím đặt dọc. Đổ thịt bằm lên trên, phủ thêm lớp cà tím thứ hai, rắc chút phô mai bào rồi dàn đều sốt béchamel. Rắc nốt phô mai lên mặt và nướng ở 190°C trong 45 phút.",
+            cue: "👁️ Dấu hiệu: Mặt bánh vàng đều, thơm béo mùi phô mai.",
+            warn: "⚠️ Lưu ý: Điều chỉnh thời gian linh hoạt theo nhiệt thực tế của từng lò."
+          }
+        ],
+        stepsRu: [
+          {
+            title: "Этап 1: Запекание овощей без масла",
+            heat: "🔥🔥 Горячая духовка",
+            time: "⏱️ 20-25 мин",
+            lid: "🍲 Без крышки",
+            body: "Нарезать картофель и баклажаны ровными ломтями (часть кожуры с баклажанов лучше снять). Выложить на пергамент или силиконовый коврик без жарки. Если баклажаны приготовятся раньше, вынуть их раньше картофеля.",
+            cue: "👁️ Признак: Баклажаны мягкие, не хуже жареных.",
+            warn: "⚠️ Совет: Соблюдайте одинаковую толщину ломтиков."
+          },
+          {
+            title: "Этап 2: Подготовка фарша без масла",
+            heat: "🔥🔥 Средний огонь",
+            time: "⏱️ 15 мин",
+            lid: "🍲 Без крышки",
+            body: "Приготовить говяжий фарш без масла, только с луком, томатным соусом и специями до мягкости. Можно использовать готовый фарш, приготовленный накануне.",
+            cue: "👁️ Признак: Фарш ароматный, без лишнего соуса.",
+            warn: "⚠️ Совет: Избыток жидкости испортит нижние слои."
+          },
+          {
+            title: "Этап 3: Быстрый бешамель за 5 минут",
+            heat: "🔥🔥 Средний огонь",
+            time: "⏱️ 5 мин",
+            lid: "🍲 Без крышки",
+            body: "Соединить в кастрюле холодное молоко, яйцо, соль, манку и крахмал, размешать до растворения. Поставить на плиту и варить 5 минут до легкого загустения. Снять с огня, вмешать оливковое масло и часть тертого сыра.",
+            cue: "👁️ Признак: Нежный кремовый соус без комков.",
+            warn: "⚠️ Совет: Нельзя размешивать крахмал и манку в горячем молоке."
+          },
+          {
+            title: "Этап 4: Сборка и запекание",
+            heat: "🔥🔥 Духовка 190°C",
+            time: "⏱️ 45 мин",
+            lid: "🍲 Без крышки",
+            body: "Выложить слой картофеля горизонтально, затем слой баклажанов вертикально. Распределить фарш, накрыть вторым слоем баклажанов, посыпать сыром и залить соусом бешамель. Посыпать сыром и запекать при 190°C 45 минут.",
+            cue: "👁️ Признак: Ровная золотистая корочка.",
+            warn: "⚠️ Совет: Ориентируйтесь на особенности вашей духовки."
+          }
+        ],
+        notesVi: [
+          { title: "Toàn bộ dầu của món ăn", text: "Công thức không chiên rau củ và không xào thịt với dầu, lượng dầu ô liu duy nhất được cho vào sốt béchamel sau khi tắt bếp." },
+          { title: "Tiện lợi cho bếp gia đình", text: "Có thể chuẩn bị trước thịt bằm từ ngày hôm trước hoặc rã đông thịt bằm sốt cà chua sẵn để rút ngắn thời gian nấu." }
+        ],
+        notesRu: [
+          { title: "Минимум масла", text: "Овощи не жарятся, фарш готовится без масла, оливковое масло добавляется только в готовый бешамель." },
+          { title: "Удобство для дома", text: "Можно использовать заранее приготовленный или замороженный соус из фарша." }
+        ]
+      }
+    ];
+
+    var amountsBySheet = RECIPES.map(function (r) {
+      return r.ingredients.map(function (item) {
+        return item.perKg * masterKg;
+      });
+    });
+
+    function fmtNum(val, dec) {
+      if (dec > 0) return Number(val).toFixed(dec);
+      return String(Math.round(val));
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById("btnVi").className = "lang-btn" + (lang === "vi" ? " active" : "");
+      document.getElementById("btnRu").className = "lang-btn" + (lang === "ru" ? " active" : "");
+      renderAll();
+    }
+
+    function selectSheet(idx) {
+      currentSheet = Number(idx);
+      renderAll();
+    }
+
+    function onSliderChange(val) {
+      masterKg = Number(val);
+      amountsBySheet[currentSheet] = RECIPES[currentSheet].ingredients.map(function (item) {
+        return item.perKg * masterKg;
+      });
+      renderAll();
+    }
+
+    function setPreset(val) {
+      masterKg = Number(val);
+      document.getElementById("masterSlider").value = masterKg;
+      amountsBySheet[currentSheet] = RECIPES[currentSheet].ingredients.map(function (item) {
+        return item.perKg * masterKg;
+      });
+      renderAll();
+    }
+
+    function resetCurrentSheet() {
+      amountsBySheet[currentSheet] = RECIPES[currentSheet].ingredients.map(function (item) {
+        return item.perKg * masterKg;
+      });
+      renderAll();
+      showToast(currentLang === "vi" ? "Đã đặt lại tỷ lệ gốc" : "Сброшено к исходной пропорции");
+    }
+
+    function renderAll() {
+      var r = RECIPES[currentSheet];
+      var isVi = currentLang === "vi";
+
+      document.getElementById("appTitle").textContent = isVi ? "Moussaka" : "Мусака";
+      document.getElementById("btnPrint").textContent = isVi ? "🖨️ In phiếu" : "🖨️ Печать";
+      document.getElementById("masterLabel").textContent = isVi ? r.masterLabelVi : r.masterLabelRu;
+      document.getElementById("masterVal").textContent = masterKg.toFixed(1);
+      document.getElementById("btnReset").textContent = isVi ? "Đặt lại tỷ lệ gốc" : "Сбросить пропорции";
+      document.getElementById("tableTitle").textContent = isVi ? "Bảng định lượng nguyên liệu" : "Таблица ингредиентов";
+      document.getElementById("tableHint").textContent = isVi ? " (Kéo chuột ở từng ô để thay đổi công thức tùy theo khẩu vị)" : " (Потяните число вверх/вниз для настройки по вкусу)";
+      document.getElementById("btnCopy").textContent = isVi ? "📋 Danh sách nguyên liệu" : "📋 Список покупок";
+      document.getElementById("stepsTitle").textContent = isVi ? "Quy trình 4 giai đoạn" : "Процесс приготовления (4 этапа)";
+      document.getElementById("notesTitle").textContent = isVi ? "Ghi chú và lưu ý quan trọng" : "Важные примечания и советы";
+      document.getElementById("modalTitle").textContent = isVi ? "In phiếu công thức" : "Печать рецепта";
+      document.getElementById("modalDesc").textContent = isVi ? "Bấm nút bên dưới để mở hộp thoại in hoặc lưu dưới dạng PDF trên máy tính và điện thoại." : "Нажмите кнопку ниже, чтобы распечатать или сохранить рецепт в PDF.";
+      document.getElementById("modalClose").textContent = isVi ? "Đóng" : "Закрыть";
+      document.getElementById("modalConfirm").textContent = isVi ? "🖨️ In ngay" : "🖨️ Печатать";
+
+      var tabsHtml = "";
+      for (var i = 0; i < RECIPES.length; i++) {
+        var cls = "sheet-tab" + (i === currentSheet ? " active" : "");
+        var tName = isVi ? RECIPES[i].tabVi : RECIPES[i].tabRu;
+        tabsHtml += "<button class=\"" + cls + "\" data-idx=\"" + i + "\" onclick=\"selectSheet(this.getAttribute(&quot;data-idx&quot;))\">" + tName + "</button>";
+      }
+      document.getElementById("sheetTabs").innerHTML = tabsHtml;
+
+      var presetsHtml = "";
+      for (var p = 0; p < PRESETS.length; p++) {
+        var pv = PRESETS[p];
+        var pCls = "preset-btn" + (Math.abs(masterKg - pv) < 0.01 ? " active" : "");
+        presetsHtml += "<button class=\"" + pCls + "\" data-val=\"" + pv + "\" onclick=\"setPreset(this.getAttribute(&quot;data-val&quot;))\">" + pv.toFixed(1) + " kg</button>";
+      }
+      document.getElementById("presetsBar").innerHTML = presetsHtml;
+
+      document.getElementById("ingHead").innerHTML = isVi
+        ? "<div>Nguyên liệu</div><div>Định lượng</div><div>Quy cách sơ chế</div>"
+        : "<div>Ингредиент</div><div>Количество</div><div>Подготовка</div>";
+
+      var bodyHtml = "";
+      var curAmounts = amountsBySheet[currentSheet];
+      for (var j = 0; j < r.ingredients.length; j++) {
+        var item = r.ingredients[j];
+        var nm = isVi ? item.nameVi : item.nameRu;
+        var grp = isVi ? item.groupVi : item.groupRu;
+        var prep = isVi ? item.prepVi : item.prepRu;
+        var valStr = fmtNum(curAmounts[j], item.dec);
+        bodyHtml += "<div class=\"ing-row\">";
+        bodyHtml += "<div><div class=\"ing-name\">" + nm + "</div><span class=\"ing-group\">" + grp + "</span></div>";
+        bodyHtml += "<div class=\"scrub-wrap\"><div class=\"scrub-box\" data-i=\"" + j + "\" onpointerdown=\"startScrub(event, this)\">" + valStr + "</div><span class=\"scrub-unit\">" + item.unit + "</span></div>";
+        bodyHtml += "<div class=\"ing-prep\">" + prep + "</div>";
+        bodyHtml += "</div>";
+      }
+      document.getElementById("ingBody").innerHTML = bodyHtml;
+
+      var steps = isVi ? r.stepsVi : r.stepsRu;
+      var stepsHtml = "";
+      for (var s = 0; s < steps.length; s++) {
+        var st = steps[s];
+        stepsHtml += "<div class=\"step-item\">";
+        stepsHtml += "<div class=\"step-title\">" + st.title + "</div>";
+        stepsHtml += "<div class=\"badges\">";
+        stepsHtml += "<span class=\"badge\">" + st.heat + "</span>";
+        stepsHtml += "<span class=\"badge\">" + st.time + "</span>";
+        stepsHtml += "<span class=\"badge\">" + st.lid + "</span>";
+        stepsHtml += "</div>";
+        stepsHtml += "<div class=\"step-body\">" + st.body + "</div>";
+        stepsHtml += "<div class=\"step-cue\">" + st.cue + "</div>";
+        stepsHtml += "<div class=\"step-warn\">" + st.warn + "</div>";
+        stepsHtml += "</div>";
+      }
+      document.getElementById("stepsGrid").innerHTML = stepsHtml;
+
+      var notes = isVi ? r.notesVi : r.notesRu;
+      var notesHtml = "";
+      for (var n = 0; n < notes.length; n++) {
+        notesHtml += "<div class=\"note-item\"><div class=\"note-head\">" + notes[n].title + "</div><div>" + notes[n].text + "</div></div>";
+      }
+      document.getElementById("notesList").innerHTML = notesHtml;
+    }
+
+    var scrubState = null;
+    function startScrub(e, el) {
+      var idx = Number(el.getAttribute("data-i"));
+      var item = RECIPES[currentSheet].ingredients[idx];
+      scrubState = {
+        idx: idx,
+        startY: e.clientY,
+        startVal: amountsBySheet[currentSheet][idx],
+        step: item.step,
+        dec: item.dec,
+        el: el
+      };
+      el.className = "scrub-box active";
+      window.addEventListener("pointermove", moveScrub);
+      window.addEventListener("pointerup", endScrub);
+    }
+
+    function moveScrub(e) {
+      if (!scrubState) return;
+      var dy = scrubState.startY - e.clientY;
+      var delta = Math.round(dy / 10) * scrubState.step;
+      var nextVal = Math.max(0, scrubState.startVal + delta);
+      amountsBySheet[currentSheet][scrubState.idx] = nextVal;
+      scrubState.el.textContent = fmtNum(nextVal, scrubState.dec);
+    }
+
+    function endScrub() {
+      if (!scrubState) return;
+      scrubState.el.className = "scrub-box";
+      scrubState = null;
+      window.removeEventListener("pointermove", moveScrub);
+      window.removeEventListener("pointerup", endScrub);
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyIngredients() {
+      var r = RECIPES[currentSheet];
+      var isVi = currentLang === "vi";
+      var curAmounts = amountsBySheet[currentSheet];
+      var lines = [];
+      lines.push((isVi ? r.tabVi : r.tabRu) + " - " + masterKg.toFixed(1) + " kg");
+      for (var i = 0; i < r.ingredients.length; i++) {
+        var it = r.ingredients[i];
+        lines.push("- " + (isVi ? it.nameVi : it.nameRu) + ": " + fmtNum(curAmounts[i], it.dec) + " " + it.unit);
+      }
+      var text = lines.join(nl);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+      } else {
+        fallbackCopy(text);
+      }
+      showToast(isVi ? "Đã sao chép danh sách nguyên liệu" : "Список ингредиентов скопирован");
+    }
+
+    function showToast(msg) {
+      var t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(function () {
+        t.style.display = "none";
+      }, 2200);
+    }
+
+    function openPrintModal() {
+      document.getElementById("printModal").className = "modal-overlay open";
+    }
+
+    function closePrintModal() {
+      document.getElementById("printModal").className = "modal-overlay";
+    }
+
+    function confirmPrint() {
+      closePrintModal();
+      window.print();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
